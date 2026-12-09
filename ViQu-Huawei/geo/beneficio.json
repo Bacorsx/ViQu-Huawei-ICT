@@ -1,0 +1,1279 @@
+{
+ "generado": "2026-11-15T22:09:26+00:00",
+ "franjas_m": [
+  100,
+  300,
+  500,
+  1000
+ ],
+ "pesos": {
+  "educacion": 5,
+  "salud": 5,
+  "agua": 4,
+  "energia": 4,
+  "industria": 3,
+  "puente": 3,
+  "ruta": 2,
+  "vado": 1
+ },
+ "poblacion_region_censo": 817236,
+ "fuentes": [
+  "INE, Censo de Población y Vivienda 2024: cartografía censal (geoparquet R04), n_per por manzana y entidad rural",
+  "OpenStreetMap (ODbL) vía Overpass: activos críticos",
+  "geo/sitio.json y geo/hidro.json (cauces y cuencas)"
+ ],
+ "metodo": "Franja = manzanas/entidades con centroide a ≤ D m del eje del cauce; cuenca = centroide dentro del contorno. Estimación de escritorio: validar con el plan comunal y SENAPRED.",
+ "quebradas": [
+  {
+   "id": "santa-gracia",
+   "nombre": "Quebrada Santa Gracia",
+   "fase": 1,
+   "comuna": "La Serena",
+   "largo_km": 64.5,
+   "franjas": {
+    "100": {
+     "poblacion": 143,
+     "bloques": 4,
+     "urbana": 91,
+     "rural": 52,
+     "por_comuna": {
+      "La Serena": 143
+     }
+    },
+    "300": {
+     "poblacion": 1094,
+     "bloques": 26,
+     "urbana": 792,
+     "rural": 302,
+     "por_comuna": {
+      "La Serena": 1094
+     }
+    },
+    "500": {
+     "poblacion": 1768,
+     "bloques": 41,
+     "urbana": 1132,
+     "rural": 636,
+     "por_comuna": {
+      "La Serena": 1768
+     }
+    },
+    "1000": {
+     "poblacion": 3362,
+     "bloques": 55,
+     "urbana": 1720,
+     "rural": 1642,
+     "por_comuna": {
+      "La Serena": 3362
+     }
+    }
+   },
+   "poblacion_cuenca": 4184,
+   "activos": {
+    "educacion": 4,
+    "salud": 2,
+    "agua": 1,
+    "energia": 1,
+    "industria": 4,
+    "puente": 0,
+    "ruta": 9,
+    "vado": 25
+   },
+   "activos_detalle": [
+    {
+     "clase": "industria",
+     "nombre": "industria",
+     "lat": -29.8992,
+     "lon": -71.186706,
+     "km": 1.29,
+     "distancia_m": 484,
+     "fuente": "OSM way/834821176"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-201",
+     "lat": -29.898182,
+     "lon": -71.180585,
+     "km": 1.81,
+     "distancia_m": 76,
+     "fuente": "OSM way/1116320487"
+    },
+    {
+     "clase": "industria",
+     "nombre": "industria",
+     "lat": -29.896374,
+     "lon": -71.182051,
+     "km": 2.07,
+     "distancia_m": 112,
+     "fuente": "OSM way/834821177"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Colegio F-33 Islón 1905",
+     "lat": -29.89752,
+     "lon": -71.185629,
+     "km": 2.07,
+     "distancia_m": 463,
+     "fuente": "OSM way/994897157"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.893638,
+     "lon": -71.162169,
+     "km": 4.26,
+     "distancia_m": 13,
+     "fuente": "OSM node/1059519691"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.892945,
+     "lon": -71.159436,
+     "km": 4.57,
+     "distancia_m": 0,
+     "fuente": "OSM node/2822008523"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Colegio G-30 El Romero",
+     "lat": -29.891429,
+     "lon": -71.143912,
+     "km": 5.57,
+     "distancia_m": 677,
+     "fuente": "OSM way/553337171"
+    },
+    {
+     "clase": "salud",
+     "nombre": "Posta de Salud Rural El Romero",
+     "lat": -29.889795,
+     "lon": -71.140725,
+     "km": 6.25,
+     "distancia_m": 775,
+     "fuente": "OSM way/1542815127"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-255",
+     "lat": -29.871396,
+     "lon": -71.139825,
+     "km": 7.89,
+     "distancia_m": 363,
+     "fuente": "OSM way/28380938"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.870089,
+     "lon": -71.134323,
+     "km": 8.2,
+     "distancia_m": 0,
+     "fuente": "OSM node/11476675110"
+    },
+    {
+     "clase": "industria",
+     "nombre": "industria",
+     "lat": -29.863174,
+     "lon": -71.127477,
+     "km": 9.01,
+     "distancia_m": 219,
+     "fuente": "OSM way/1236097017"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.85818,
+     "lon": -71.125221,
+     "km": 9.72,
+     "distancia_m": 79,
+     "fuente": "OSM node/11476675108"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.843067,
+     "lon": -71.117801,
+     "km": 11.65,
+     "distancia_m": 0,
+     "fuente": "OSM node/11476675107"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.844152,
+     "lon": -71.118125,
+     "km": 11.65,
+     "distancia_m": 125,
+     "fuente": "OSM way/277830376"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Colegio Lambert",
+     "lat": -29.842993,
+     "lon": -71.119349,
+     "km": 11.65,
+     "distancia_m": 150,
+     "fuente": "OSM way/553338851"
+    },
+    {
+     "clase": "energia",
+     "nombre": "PMGD Parque Fotovoltaico Las Rojas",
+     "lat": -29.84308,
+     "lon": -71.108318,
+     "km": 11.65,
+     "distancia_m": 915,
+     "fuente": "OSM way/948241206"
+    },
+    {
+     "clase": "salud",
+     "nombre": "Posta de Salud Rural PSR Lambert",
+     "lat": -29.841466,
+     "lon": -71.11933,
+     "km": 11.91,
+     "distancia_m": 160,
+     "fuente": "OSM way/277830394"
+    },
+    {
+     "clase": "industria",
+     "nombre": "Planta San Lorenzo",
+     "lat": -29.837419,
+     "lon": -71.100585,
+     "km": 13.4,
+     "distancia_m": 955,
+     "fuente": "OSM way/1236097018"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.813683,
+     "lon": -71.094137,
+     "km": 15.8,
+     "distancia_m": 37,
+     "fuente": "OSM node/8642695808"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.811394,
+     "lon": -71.086433,
+     "km": 16.66,
+     "distancia_m": 388,
+     "fuente": "OSM way/932450500"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.781855,
+     "lon": -71.072692,
+     "km": 20.34,
+     "distancia_m": 83,
+     "fuente": "OSM node/12470997024"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.776521,
+     "lon": -71.062534,
+     "km": 21.64,
+     "distancia_m": 250,
+     "fuente": "OSM way/1448539755"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.774173,
+     "lon": -71.060316,
+     "km": 21.94,
+     "distancia_m": 96,
+     "fuente": "OSM node/11476675106"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.769952,
+     "lon": -71.046213,
+     "km": 23.3,
+     "distancia_m": 0,
+     "fuente": "OSM node/11476675105"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.762621,
+     "lon": -71.043826,
+     "km": 23.88,
+     "distancia_m": 404,
+     "fuente": "OSM way/1448539756"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.765708,
+     "lon": -71.039903,
+     "km": 24.13,
+     "distancia_m": 0,
+     "fuente": "OSM node/11476675104"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.766753,
+     "lon": -71.032506,
+     "km": 24.81,
+     "distancia_m": 70,
+     "fuente": "OSM node/11476675103"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.753567,
+     "lon": -71.028363,
+     "km": 26.45,
+     "distancia_m": 52,
+     "fuente": "OSM node/11476675102"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.746919,
+     "lon": -71.024038,
+     "km": 27.9,
+     "distancia_m": 0,
+     "fuente": "OSM node/11476675099"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.743041,
+     "lon": -71.022694,
+     "km": 28.16,
+     "distancia_m": 218,
+     "fuente": "OSM way/1360647073"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.741191,
+     "lon": -71.02046,
+     "km": 29.36,
+     "distancia_m": 113,
+     "fuente": "OSM node/12594340772"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.735513,
+     "lon": -71.016682,
+     "km": 29.94,
+     "distancia_m": 54,
+     "fuente": "OSM node/11476675096"
+    },
+    {
+     "clase": "agua",
+     "nombre": "agua",
+     "lat": -29.733004,
+     "lon": -71.017736,
+     "km": 30.24,
+     "distancia_m": 210,
+     "fuente": "OSM way/1360485469"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.72545,
+     "lon": -71.011894,
+     "km": 31.13,
+     "distancia_m": 116,
+     "fuente": "OSM node/11476675093"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.707178,
+     "lon": -71.005424,
+     "km": 33.65,
+     "distancia_m": 0,
+     "fuente": "OSM node/12470997570"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.700995,
+     "lon": -70.999505,
+     "km": 35.86,
+     "distancia_m": 37,
+     "fuente": "OSM node/12594426147"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.686438,
+     "lon": -70.988188,
+     "km": 38.84,
+     "distancia_m": 523,
+     "fuente": "OSM way/277830377"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.647479,
+     "lon": -70.972247,
+     "km": 46.01,
+     "distancia_m": 53,
+     "fuente": "OSM node/12470997569"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.645007,
+     "lon": -70.965769,
+     "km": 46.8,
+     "distancia_m": 82,
+     "fuente": "OSM node/12470997567"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.636052,
+     "lon": -70.956673,
+     "km": 49.29,
+     "distancia_m": 66,
+     "fuente": "OSM node/11476675089"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.637207,
+     "lon": -70.956455,
+     "km": 49.29,
+     "distancia_m": 132,
+     "fuente": "OSM way/227956448"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Escuela Almirante Latorre",
+     "lat": -29.636554,
+     "lon": -70.956901,
+     "km": 49.29,
+     "distancia_m": 49,
+     "fuente": "OSM way/1178145843"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.627091,
+     "lon": -70.943288,
+     "km": 51.33,
+     "distancia_m": 146,
+     "fuente": "OSM node/11476675084"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.622939,
+     "lon": -70.940189,
+     "km": 52.47,
+     "distancia_m": 4,
+     "fuente": "OSM node/11476675081"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.57317,
+     "lon": -70.894245,
+     "km": 61.74,
+     "distancia_m": 34,
+     "fuente": "OSM node/12470997238"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.55706,
+     "lon": -70.87626,
+     "km": 64.49,
+     "distancia_m": 71,
+     "fuente": "OSM node/12470997237"
+    }
+   ]
+  },
+  {
+   "id": "marquesa",
+   "nombre": "Quebrada Marquesa",
+   "fase": 2,
+   "comuna": "Vicuña",
+   "largo_km": 49.1,
+   "franjas": {
+    "100": {
+     "poblacion": 72,
+     "bloques": 2,
+     "urbana": 72,
+     "rural": 0,
+     "por_comuna": {
+      "Vicuña": 72
+     }
+    },
+    "300": {
+     "poblacion": 797,
+     "bloques": 19,
+     "urbana": 652,
+     "rural": 145,
+     "por_comuna": {
+      "Vicuña": 797
+     }
+    },
+    "500": {
+     "poblacion": 1331,
+     "bloques": 36,
+     "urbana": 1167,
+     "rural": 164,
+     "por_comuna": {
+      "Vicuña": 1331
+     }
+    },
+    "1000": {
+     "poblacion": 1565,
+     "bloques": 42,
+     "urbana": 1367,
+     "rural": 198,
+     "por_comuna": {
+      "Vicuña": 1565
+     }
+    }
+   },
+   "poblacion_cuenca": 874,
+   "activos": {
+    "educacion": 4,
+    "salud": 1,
+    "agua": 3,
+    "energia": 0,
+    "industria": 3,
+    "puente": 1,
+    "ruta": 2,
+    "vado": 14
+   },
+   "activos_detalle": [
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.795298,
+     "lon": -70.754668,
+     "km": 14.05,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479396049"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Escuela De Viñita Alta",
+     "lat": -29.81195,
+     "lon": -70.795634,
+     "km": 18.84,
+     "distancia_m": 115,
+     "fuente": "OSM node/9204879327"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-205",
+     "lat": -29.783769,
+     "lon": -70.847367,
+     "km": 21.53,
+     "distancia_m": 5099,
+     "fuente": "OSM way/28380678"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.830756,
+     "lon": -70.829273,
+     "km": 23.02,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479396050"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.856654,
+     "lon": -70.831861,
+     "km": 26.27,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479396051"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.862578,
+     "lon": -70.838301,
+     "km": 27.62,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479396053"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.867123,
+     "lon": -70.850109,
+     "km": 28.95,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479396054"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-215",
+     "lat": -29.863647,
+     "lon": -70.863732,
+     "km": 29.54,
+     "distancia_m": 1096,
+     "fuente": "OSM way/800206393"
+    },
+    {
+     "clase": "agua",
+     "nombre": "agua",
+     "lat": -29.883263,
+     "lon": -70.867771,
+     "km": 31.46,
+     "distancia_m": 332,
+     "fuente": "OSM way/1236604400"
+    },
+    {
+     "clase": "industria",
+     "nombre": "Planta Talcuna",
+     "lat": -29.881118,
+     "lon": -70.887204,
+     "km": 33.19,
+     "distancia_m": 483,
+     "fuente": "OSM way/1236346800"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.883756,
+     "lon": -70.882784,
+     "km": 33.31,
+     "distancia_m": 0,
+     "fuente": "OSM node/8601371757"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.887614,
+     "lon": -70.884861,
+     "km": 33.79,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395628"
+    },
+    {
+     "clase": "industria",
+     "nombre": "Planta Don Arturo",
+     "lat": -29.89097,
+     "lon": -70.887226,
+     "km": 34.53,
+     "distancia_m": 195,
+     "fuente": "OSM way/1236604411"
+    },
+    {
+     "clase": "industria",
+     "nombre": "Mina Talcuna",
+     "lat": -29.891747,
+     "lon": -70.888117,
+     "km": 34.59,
+     "distancia_m": 135,
+     "fuente": "OSM way/1236604404"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.889901,
+     "lon": -70.894831,
+     "km": 35.18,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395629"
+    },
+    {
+     "clase": "agua",
+     "nombre": "agua",
+     "lat": -29.886739,
+     "lon": -70.893702,
+     "km": 35.22,
+     "distancia_m": 354,
+     "fuente": "OSM way/1236604394"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.891918,
+     "lon": -70.912765,
+     "km": 37.15,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395630"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.891825,
+     "lon": -70.919248,
+     "km": 37.97,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395631"
+    },
+    {
+     "clase": "agua",
+     "nombre": "agua",
+     "lat": -29.889548,
+     "lon": -70.923054,
+     "km": 38.17,
+     "distancia_m": 313,
+     "fuente": "OSM way/1236346802"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.898626,
+     "lon": -70.924565,
+     "km": 39.04,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395632"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-215",
+     "lat": -29.919884,
+     "lon": -70.930406,
+     "km": 42.64,
+     "distancia_m": 1438,
+     "fuente": "OSM way/242614217"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.923926,
+     "lon": -70.950984,
+     "km": 43.68,
+     "distancia_m": 0,
+     "fuente": "OSM node/11479395633"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.931506,
+     "lon": -70.953914,
+     "km": 44.62,
+     "distancia_m": 145,
+     "fuente": "OSM node/11479395869"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -29.94089,
+     "lon": -70.959323,
+     "km": 45.77,
+     "distancia_m": 0,
+     "fuente": "OSM node/8373480602"
+    },
+    {
+     "clase": "salud",
+     "nombre": "Posta de salud rural talcuna",
+     "lat": -29.953019,
+     "lon": -70.966526,
+     "km": 47.27,
+     "distancia_m": 181,
+     "fuente": "OSM node/11506545748"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Escuela Juan Rendic",
+     "lat": -29.953708,
+     "lon": -70.967139,
+     "km": 47.45,
+     "distancia_m": 167,
+     "fuente": "OSM node/11443570269"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-215",
+     "lat": -29.957781,
+     "lon": -70.96741,
+     "km": 48.0,
+     "distancia_m": 165,
+     "fuente": "OSM way/1116303453"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Jardín Infantil Sueño de Niño",
+     "lat": -29.965207,
+     "lon": -70.973195,
+     "km": 48.8,
+     "distancia_m": 153,
+     "fuente": "OSM node/3630751781"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Escuela Federico Barnes Payne",
+     "lat": -29.965345,
+     "lon": -70.972941,
+     "km": 48.8,
+     "distancia_m": 125,
+     "fuente": "OSM node/9205486283"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-215",
+     "lat": -29.966177,
+     "lon": -70.970967,
+     "km": 48.9,
+     "distancia_m": 74,
+     "fuente": "OSM way/142674072"
+    },
+    {
+     "clase": "puente",
+     "nombre": "Ruta D-215",
+     "lat": -29.966979,
+     "lon": -70.970644,
+     "km": 49.01,
+     "distancia_m": 105,
+     "fuente": "OSM way/142674070"
+    }
+   ]
+  },
+  {
+   "id": "de-talca",
+   "nombre": "Quebrada de Talca",
+   "fase": 2,
+   "comuna": "La Serena",
+   "largo_km": 19.2,
+   "franjas": {
+    "100": {
+     "poblacion": 48,
+     "bloques": 1,
+     "urbana": 48,
+     "rural": 0,
+     "por_comuna": {
+      "La Serena": 48
+     }
+    },
+    "300": {
+     "poblacion": 418,
+     "bloques": 10,
+     "urbana": 300,
+     "rural": 118,
+     "por_comuna": {
+      "La Serena": 418
+     }
+    },
+    "500": {
+     "poblacion": 668,
+     "bloques": 18,
+     "urbana": 550,
+     "rural": 118,
+     "por_comuna": {
+      "La Serena": 668
+     }
+    },
+    "1000": {
+     "poblacion": 974,
+     "bloques": 23,
+     "urbana": 565,
+     "rural": 409,
+     "por_comuna": {
+      "La Serena": 974
+     }
+    }
+   },
+   "poblacion_cuenca": 1016,
+   "activos": {
+    "educacion": 2,
+    "salud": 0,
+    "agua": 0,
+    "energia": 1,
+    "industria": 0,
+    "puente": 2,
+    "ruta": 10,
+    "vado": 7
+   },
+   "activos_detalle": [
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.105961,
+     "lon": -71.119633,
+     "km": 0.07,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616526"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.108543,
+     "lon": -71.11259,
+     "km": 0.98,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616525"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.103761,
+     "lon": -71.107519,
+     "km": 1.65,
+     "distancia_m": 414,
+     "fuente": "OSM way/1148101609"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.10751,
+     "lon": -71.085876,
+     "km": 4.18,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616524"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.107488,
+     "lon": -71.085864,
+     "km": 4.18,
+     "distancia_m": 3,
+     "fuente": "OSM way/1270467355"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.097267,
+     "lon": -71.075186,
+     "km": 6.13,
+     "distancia_m": 487,
+     "fuente": "OSM way/918587281"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.085854,
+     "lon": -71.061978,
+     "km": 8.24,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616523"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.081615,
+     "lon": -71.062989,
+     "km": 8.66,
+     "distancia_m": 166,
+     "fuente": "OSM way/1270467360"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.077736,
+     "lon": -71.058817,
+     "km": 9.23,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616522"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Escuela Los corrales",
+     "lat": -30.053136,
+     "lon": -71.054316,
+     "km": 12.17,
+     "distancia_m": 389,
+     "fuente": "OSM way/786400615"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.049527,
+     "lon": -71.051188,
+     "km": 12.7,
+     "distancia_m": 49,
+     "fuente": "OSM node/12476616724"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.045858,
+     "lon": -71.048389,
+     "km": 13.18,
+     "distancia_m": 19,
+     "fuente": "OSM way/800207329"
+    },
+    {
+     "clase": "energia",
+     "nombre": "PMGD PFV Quebrada de Talca",
+     "lat": -30.027125,
+     "lon": -71.031594,
+     "km": 15.86,
+     "distancia_m": 524,
+     "fuente": "OSM relation/17823034"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.022997,
+     "lon": -71.03716,
+     "km": 16.29,
+     "distancia_m": 0,
+     "fuente": "OSM node/11502822495"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Halley",
+     "lat": -30.010787,
+     "lon": -71.037926,
+     "km": 17.51,
+     "distancia_m": 306,
+     "fuente": "OSM way/28380975"
+    },
+    {
+     "clase": "educacion",
+     "nombre": "Colegio Quebrada De Talca",
+     "lat": -30.008094,
+     "lon": -71.036584,
+     "km": 17.95,
+     "distancia_m": 209,
+     "fuente": "OSM node/11911608064"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Nicolás Copérnico",
+     "lat": -30.0075,
+     "lon": -71.035047,
+     "km": 18.04,
+     "distancia_m": 79,
+     "fuente": "OSM way/1270467353"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.006631,
+     "lon": -71.035577,
+     "km": 18.19,
+     "distancia_m": 124,
+     "fuente": "OSM way/1449253717"
+    },
+    {
+     "clase": "puente",
+     "nombre": "Ruta D-415",
+     "lat": -30.005883,
+     "lon": -71.035482,
+     "km": 18.24,
+     "distancia_m": 125,
+     "fuente": "OSM way/1449253718"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-269",
+     "lat": -30.006667,
+     "lon": -71.023126,
+     "km": 18.28,
+     "distancia_m": 1054,
+     "fuente": "OSM way/792701690"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Camino Internacional Gabriela Mistral",
+     "lat": -30.002537,
+     "lon": -71.022051,
+     "km": 18.32,
+     "distancia_m": 1187,
+     "fuente": "OSM way/1541006933"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Ruta D-415",
+     "lat": -30.004406,
+     "lon": -71.035602,
+     "km": 18.5,
+     "distancia_m": 31,
+     "fuente": "OSM way/792701698"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Camino Internacional Gabriela Mistral",
+     "lat": -30.003022,
+     "lon": -71.035755,
+     "km": 18.63,
+     "distancia_m": 38,
+     "fuente": "OSM way/1449253714"
+    },
+    {
+     "clase": "puente",
+     "nombre": "Camino Internacional Gabriela Mistral",
+     "lat": -30.003188,
+     "lon": -71.035282,
+     "km": 18.63,
+     "distancia_m": 11,
+     "fuente": "OSM way/1449253719"
+    }
+   ]
+  },
+  {
+   "id": "el-arrayan",
+   "nombre": "Quebrada El Arrayán",
+   "fase": 2,
+   "comuna": "Vicuña",
+   "largo_km": 40.6,
+   "franjas": {
+    "100": {
+     "poblacion": 20,
+     "bloques": 1,
+     "urbana": 0,
+     "rural": 20,
+     "por_comuna": {
+      "Vicuña": 20
+     }
+    },
+    "300": {
+     "poblacion": 20,
+     "bloques": 1,
+     "urbana": 0,
+     "rural": 20,
+     "por_comuna": {
+      "Vicuña": 20
+     }
+    },
+    "500": {
+     "poblacion": 44,
+     "bloques": 2,
+     "urbana": 0,
+     "rural": 44,
+     "por_comuna": {
+      "La Serena": 24,
+      "Vicuña": 20
+     }
+    },
+    "1000": {
+     "poblacion": 530,
+     "bloques": 11,
+     "urbana": 307,
+     "rural": 223,
+     "por_comuna": {
+      "Vicuña": 442,
+      "La Serena": 88
+     }
+    }
+   },
+   "poblacion_cuenca": 10854,
+   "activos": {
+    "educacion": 0,
+    "salud": 0,
+    "agua": 0,
+    "energia": 0,
+    "industria": 0,
+    "puente": 0,
+    "ruta": 3,
+    "vado": 9
+   },
+   "activos_detalle": [
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.186413,
+     "lon": -70.967656,
+     "km": 12.82,
+     "distancia_m": 0,
+     "fuente": "OSM node/12478258616"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.175375,
+     "lon": -70.970373,
+     "km": 14.18,
+     "distancia_m": 0,
+     "fuente": "OSM node/12478258618"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.166101,
+     "lon": -70.968308,
+     "km": 15.9,
+     "distancia_m": 0,
+     "fuente": "OSM node/12478258617"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.161114,
+     "lon": -70.977619,
+     "km": 17.16,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476617154"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.155341,
+     "lon": -70.987189,
+     "km": 18.38,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476617155"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.128467,
+     "lon": -70.992175,
+     "km": 22.08,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476617157"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Camino a El Guairabo",
+     "lat": -30.079629,
+     "lon": -71.001606,
+     "km": 32.66,
+     "distancia_m": 778,
+     "fuente": "OSM way/999714118"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Camino a El Guairabo",
+     "lat": -30.058161,
+     "lon": -70.994498,
+     "km": 34.62,
+     "distancia_m": 5,
+     "fuente": "OSM way/999713187"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.043342,
+     "lon": -70.993288,
+     "km": 36.43,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476617158"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.041686,
+     "lon": -70.992133,
+     "km": 36.67,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476617156"
+    },
+    {
+     "clase": "ruta",
+     "nombre": "Camino a El Guairabo",
+     "lat": -30.029432,
+     "lon": -70.99255,
+     "km": 38.27,
+     "distancia_m": 122,
+     "fuente": "OSM way/28380252"
+    },
+    {
+     "clase": "vado",
+     "nombre": "vado",
+     "lat": -30.013379,
+     "lon": -70.986585,
+     "km": 40.58,
+     "distancia_m": 0,
+     "fuente": "OSM node/12476616832"
+    }
+   ]
+  }
+ ]
+}

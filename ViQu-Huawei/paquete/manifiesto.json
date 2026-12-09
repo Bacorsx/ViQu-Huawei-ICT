@@ -1,0 +1,46 @@
+{
+  "creado": "2026-11-12T22:45:02+00:00",
+  "base": {
+    "partes": [
+      "viqu.sql.gz.001",
+      "viqu.sql.gz.002"
+    ],
+    "sha256": "32a485587d2a39165a3c95d9f0baf6797fc89a9ceb4a9efbc361650e62ffdd47",
+    "mb": 50.5,
+    "sin_filas": [
+      "gold_predicciones_hist"
+    ],
+    "formato": "sql.gz"
+  },
+  "modelo": {
+    "entrenado": "2026-11-12T02:52:26+00:00",
+    "horizontes_min": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "motor_ml": "xgboost"
+  },
+  "huella_datos": {
+    "lluvia_horaria": {
+      "filas": 73131,
+      "ultimo": "2026-10-30 03:00:00"
+    },
+    "lluvia_diaria": {
+      "filas": 49605,
+      "ultimo": "2026-11-05"
+    },
+    "caudal_horario": {
+      "filas": 0,
+      "ultimo": null
+    },
+    "evento": {
+      "filas": 11,
+      "ultimo": "2026-07-18"
+    },
+    "estacion_excluida": {
+      "filas": 1
+    }
+  }
+}

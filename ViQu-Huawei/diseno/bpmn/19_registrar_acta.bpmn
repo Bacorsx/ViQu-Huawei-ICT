@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_p19" targetNamespace="http://inacap.cl/ficha-del-vecino" exporter="Ficha del Vecino - generador" exporterVersion="1.0">
+  <bpmn:collaboration id="col_p19">
+    <bpmn:participant id="pool_p19" name="Registrar una acción en el acta del COGRID" processRef="proc_p19" />
+  </bpmn:collaboration>
+  <bpmn:process id="proc_p19" name="Registrar una acción en el acta del COGRID" isExecutable="false">
+    <bpmn:laneSet id="ls_p19">
+      <bpmn:lane id="p19_lane0" name="Operador COGRID o Jefatura">
+        <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>e2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="p19_lane1" name="Central ViQu">
+        <bpmn:flowNodeRef>c1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>c2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>e1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>c3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>c4</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s" name="">
+      <bpmn:outgoing>p19_f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="o1" name="Elegir el paso del protocolo">
+      <bpmn:incoming>p19_f1</bpmn:incoming>
+      <bpmn:outgoing>p19_f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="o2" name="Escribir la acción tomada">
+      <bpmn:incoming>p19_f2</bpmn:incoming>
+      <bpmn:outgoing>p19_f3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="c1" name="Revisar el rol de la sesión">
+      <bpmn:incoming>p19_f3</bpmn:incoming>
+      <bpmn:outgoing>p19_f4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g1" name="¿COGRID o Jefatura?">
+      <bpmn:incoming>p19_f4</bpmn:incoming>
+      <bpmn:outgoing>p19_f5</bpmn:outgoing>
+      <bpmn:outgoing>p19_f7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="c2" name="Rechazar (403)">
+      <bpmn:incoming>p19_f5</bpmn:incoming>
+      <bpmn:outgoing>p19_f6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="e1" name="">
+      <bpmn:incoming>p19_f6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="c3" name="Encadenar con HMAC a la línea anterior">
+      <bpmn:incoming>p19_f7</bpmn:incoming>
+      <bpmn:outgoing>p19_f8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="c4" name="Guardar con hora, usuario y estado">
+      <bpmn:incoming>p19_f8</bpmn:incoming>
+      <bpmn:outgoing>p19_f9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="o3" name="Ver la línea en el acta">
+      <bpmn:incoming>p19_f9</bpmn:incoming>
+      <bpmn:outgoing>p19_f10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="e2" name="">
+      <bpmn:incoming>p19_f10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="p19_f1" name="" sourceRef="s" targetRef="o1" />
+    <bpmn:sequenceFlow id="p19_f2" name="" sourceRef="o1" targetRef="o2" />
+    <bpmn:sequenceFlow id="p19_f3" name="" sourceRef="o2" targetRef="c1" />
+    <bpmn:sequenceFlow id="p19_f4" name="" sourceRef="c1" targetRef="g1" />
+    <bpmn:sequenceFlow id="p19_f5" name="No" sourceRef="g1" targetRef="c2" />
+    <bpmn:sequenceFlow id="p19_f6" name="" sourceRef="c2" targetRef="e1" />
+    <bpmn:sequenceFlow id="p19_f7" name="Sí" sourceRef="g1" targetRef="c3" />
+    <bpmn:sequenceFlow id="p19_f8" name="" sourceRef="c3" targetRef="c4" />
+    <bpmn:sequenceFlow id="p19_f9" name="" sourceRef="c4" targetRef="o3" />
+    <bpmn:sequenceFlow id="p19_f10" name="" sourceRef="o3" targetRef="e2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia_p19">
+    <bpmndi:BPMNPlane id="pl_p19" bpmnElement="col_p19">
+      <bpmndi:BPMNShape id="pool_p19_di" bpmnElement="pool_p19" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="1630" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p19_lane0_di" bpmnElement="p19_lane0" isHorizontal="true">
+        <dc:Bounds x="50" y="20" width="1600" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p19_lane1_di" bpmnElement="p19_lane1" isHorizontal="true">
+        <dc:Bounds x="50" y="180" width="1600" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s_di" bpmnElement="s">
+        <dc:Bounds x="177" y="92" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o1_di" bpmnElement="o1">
+        <dc:Bounds x="305" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o2_di" bpmnElement="o2">
+        <dc:Bounds x="475" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c1_di" bpmnElement="c1">
+        <dc:Bounds x="645" y="240" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
+        <dc:Bounds x="850" y="245" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="770" y="204" width="80" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c2_di" bpmnElement="c2">
+        <dc:Bounds x="985" y="340" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e1_di" bpmnElement="e1">
+        <dc:Bounds x="1197" y="352" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c3_di" bpmnElement="c3">
+        <dc:Bounds x="985" y="240" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c4_di" bpmnElement="c4">
+        <dc:Bounds x="1155" y="240" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o3_di" bpmnElement="o3">
+        <dc:Bounds x="1325" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e2_di" bpmnElement="e2">
+        <dc:Bounds x="1537" y="92" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="p19_f1_di" bpmnElement="p19_f1">
+        <di:waypoint x="213" y="110" />
+        <di:waypoint x="305" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f2_di" bpmnElement="p19_f2">
+        <di:waypoint x="425" y="110" />
+        <di:waypoint x="475" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f3_di" bpmnElement="p19_f3">
+        <di:waypoint x="595" y="110" />
+        <di:waypoint x="620" y="110" />
+        <di:waypoint x="620" y="270" />
+        <di:waypoint x="645" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f4_di" bpmnElement="p19_f4">
+        <di:waypoint x="765" y="270" />
+        <di:waypoint x="850" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f5_di" bpmnElement="p19_f5">
+        <di:waypoint x="875" y="295" />
+        <di:waypoint x="875" y="370" />
+        <di:waypoint x="985" y="370" />
+        <bpmndi:BPMNLabel><dc:Bounds x="881" y="352" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f6_di" bpmnElement="p19_f6">
+        <di:waypoint x="1105" y="370" />
+        <di:waypoint x="1197" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f7_di" bpmnElement="p19_f7">
+        <di:waypoint x="900" y="270" />
+        <di:waypoint x="985" y="270" />
+        <bpmndi:BPMNLabel><dc:Bounds x="906" y="252" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f8_di" bpmnElement="p19_f8">
+        <di:waypoint x="1105" y="270" />
+        <di:waypoint x="1155" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f9_di" bpmnElement="p19_f9">
+        <di:waypoint x="1275" y="270" />
+        <di:waypoint x="1300" y="270" />
+        <di:waypoint x="1300" y="110" />
+        <di:waypoint x="1325" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p19_f10_di" bpmnElement="p19_f10">
+        <di:waypoint x="1445" y="110" />
+        <di:waypoint x="1537" y="110" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,799 @@
+{
+  "motor_ml": "xgboost",
+  "motor_shap": "shap.TreeExplainer",
+  "features": [
+    "nivel_cm",
+    "nivel_lag15",
+    "nivel_lag30",
+    "nivel_lag60",
+    "subida_15min_cm",
+    "subida_30min_cm",
+    "lluvia_15m_mm",
+    "lluvia_30m_mm",
+    "lluvia_1h_mm",
+    "lluvia_3h_mm",
+    "lluvia_6h_mm",
+    "lluvia_24h_mm",
+    "lluvia_72h_mm",
+    "humedad_pct",
+    "vib_nivel",
+    "arriba_nivel_cm",
+    "arriba_subida_15min_cm",
+    "arriba_vib_nivel",
+    "hora_sin",
+    "hora_cos",
+    "lluvia_ant1d_mm",
+    "prob_flujo_regional"
+  ],
+  "horizontes_min": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "validacion": "GroupKFold(5) por bloques de eventos; umbral de la alerta que maximiza F1 en pliegues internos (anidada)",
+  "umbral_regional": {
+    "constante": -17.094,
+    "b_isoterma": 0.005,
+    "b_lluvia_dia": 0.072,
+    "b_lluvia_dia_anterior": 0.209,
+    "isoterma_ref_m": 2500.0,
+    "corte": 0.5,
+    "corte_extremo": 0.9,
+    "fuente": "Mardones (2019), Memoria de Geología, Universidad de Chile, ec. 5.2"
+  },
+  "objetivo_precision": 0.9,
+  "metricas": {
+    "15min": {
+      "modelo_todo": {
+        "MAE": 0.2752721966205907,
+        "RMSE": 0.7728811462289437,
+        "R2": 0.9869884194320276,
+        "NSE": 0.9869884194320276,
+        "PBIAS_pct": -0.2550314572592772,
+        "KGE": 0.9738159497997123
+      },
+      "persistencia_todo": {
+        "MAE": 0.3518965780892096,
+        "RMSE": 0.8046126355280314,
+        "R2": 0.985898077433664,
+        "NSE": 0.985898077433664,
+        "PBIAS_pct": -0.05442729793326875,
+        "KGE": 0.9928876412337847
+      },
+      "modelo_eventos": {
+        "MAE": 0.47155811191834823,
+        "RMSE": 2.0327480204762693,
+        "R2": 0.9840496066820313,
+        "NSE": 0.9840496066820313,
+        "PBIAS_pct": -0.798017197348691,
+        "KGE": 0.967389245067746
+      },
+      "persistencia_eventos": {
+        "MAE": 0.7252263003818537,
+        "RMSE": 2.0311754696996234,
+        "R2": 0.9840742758500883,
+        "NSE": 0.9840742758500883,
+        "PBIAS_pct": -0.554330955436498,
+        "KGE": 0.9902256709554186
+      },
+      "n": 177262,
+      "n_eventos": 22025,
+      "bloques": 69,
+      "banda_90": [
+        -0.6409846635847884,
+        0.8310889368671196
+      ],
+      "umbrales_pliegues_cm": [
+        79.83,
+        79.44,
+        80.98,
+        81.89,
+        81.37
+      ],
+      "alerta_rojo": {
+        "modelo": {
+          "n": 177262,
+          "eventos": 269,
+          "tasa_base": 0.001517527727318884,
+          "matriz": {
+            "VP": 243,
+            "FP": 3,
+            "FN": 26,
+            "VN": 176990
+          },
+          "deteccion_POD": 0.9033457249070632,
+          "tasa_falsos_negativos": 0.09665427509293681,
+          "precision": 0.9878048780487805,
+          "falsas_alarmas_FAR": 0.012195121951219513,
+          "CSI": 0.8933823529411765,
+          "roc_auc": 0.9998560000178109,
+          "pr_auc": 0.9707820825117116
+        },
+        "regresion_sin_ajuste": {
+          "umbral_cm": 80,
+          "n": 177262,
+          "eventos": 269,
+          "tasa_base": 0.001517527727318884,
+          "matriz": {
+            "VP": 247,
+            "FP": 12,
+            "FN": 22,
+            "VN": 176981
+          },
+          "deteccion_POD": 0.9182156133828996,
+          "tasa_falsos_negativos": 0.08178438661710037,
+          "precision": 0.9536679536679536,
+          "falsas_alarmas_FAR": 0.04633204633204633,
+          "CSI": 0.8790035587188612,
+          "roc_auc": 0.9998560000178109,
+          "pr_auc": 0.9707820825117116
+        },
+        "persistencia": {
+          "umbral_cm": 80,
+          "n": 177262,
+          "eventos": 269,
+          "tasa_base": 0.001517527727318884,
+          "matriz": {
+            "VP": 252,
+            "FP": 17,
+            "FN": 17,
+            "VN": 176976
+          },
+          "deteccion_POD": 0.9368029739776952,
+          "tasa_falsos_negativos": 0.06319702602230483,
+          "precision": 0.9368029739776952,
+          "falsas_alarmas_FAR": 0.06319702602230483,
+          "CSI": 0.8811188811188811,
+          "roc_auc": 0.999860347741894,
+          "pr_auc": 0.9746893708333414
+        }
+      },
+      "alerta_por_origen": {
+        "sinteticas": {
+          "n": 95419,
+          "eventos": 182,
+          "tasa_base": 0.001907376937507205,
+          "matriz": {
+            "VP": 162,
+            "FP": 3,
+            "FN": 20,
+            "VN": 95234
+          },
+          "deteccion_POD": 0.8901098901098901,
+          "tasa_falsos_negativos": 0.10989010989010989,
+          "precision": 0.9818181818181818,
+          "falsas_alarmas_FAR": 0.01818181818181818,
+          "CSI": 0.8756756756756757,
+          "roc_auc": 0.9998340750149396,
+          "pr_auc": 0.9631018793440685
+        },
+        "historicas_ceaza": {
+          "n": 81843,
+          "eventos": 87,
+          "tasa_base": 0.0010630108866977017,
+          "matriz": {
+            "VP": 81,
+            "FP": 0,
+            "FN": 6,
+            "VN": 81756
+          },
+          "deteccion_POD": 0.9310344827586207,
+          "tasa_falsos_negativos": 0.06896551724137931,
+          "precision": 1.0,
+          "falsas_alarmas_FAR": 0.0,
+          "CSI": 0.9310344827586207,
+          "roc_auc": 0.9999912832858976,
+          "pr_auc": 0.993412030835966
+        }
+      },
+      "criterios": {
+        "NSE": {
+          "valor": 0.984,
+          "referencia": ">= 0.75",
+          "cumple": true
+        },
+        "KGE": {
+          "valor": 0.9674,
+          "referencia": ">= 0.7",
+          "cumple": true
+        },
+        "PBIAS_abs_pct": {
+          "valor": 0.798,
+          "referencia": "< 10.0",
+          "cumple": true
+        },
+        "tasa_falsos_negativos": {
+          "valor": 0.0967,
+          "referencia": "< 0.05",
+          "cumple": false
+        },
+        "precision": {
+          "valor": 0.9878,
+          "referencia": ">= 0.9",
+          "cumple": true
+        },
+        "roc_auc": {
+          "valor": 0.9999,
+          "referencia": "> 0.92",
+          "cumple": true
+        },
+        "pr_auc": {
+          "valor": 0.9708,
+          "referencia": ">= 0.5",
+          "cumple": true
+        }
+      },
+      "umbral_alerta": 80.8153108550225
+    },
+    "30min": {
+      "modelo_todo": {
+        "MAE": 0.3202518296630362,
+        "RMSE": 1.0367639462797567,
+        "R2": 0.9766100805904935,
+        "NSE": 0.9766100805904935,
+        "PBIAS_pct": -0.3742738515878361,
+        "KGE": 0.9606919697904144
+      },
+      "persistencia_todo": {
+        "MAE": 0.4671385048017169,
+        "RMSE": 1.1925812077811984,
+        "R2": 0.9690511243170035,
+        "NSE": 0.9690511243170035,
+        "PBIAS_pct": -0.10106670502602805,
+        "KGE": 0.9844290746340473
+      },
+      "modelo_eventos": {
+        "MAE": 0.7487242551393887,
+        "RMSE": 2.8115850885650873,
+        "R2": 0.9694115532558609,
+        "NSE": 0.9694115532558609,
+        "PBIAS_pct": -1.1807158835321163,
+        "KGE": 0.9501785968731169
+      },
+      "persistencia_eventos": {
+        "MAE": 1.3199861507246324,
+        "RMSE": 3.162409362048036,
+        "R2": 0.9613017669412539,
+        "NSE": 0.9613017669412539,
+        "PBIAS_pct": -0.998608134934579,
+        "KGE": 0.9781605369062115
+      },
+      "n": 177256,
+      "n_eventos": 22025,
+      "bloques": 69,
+      "banda_90": [
+        -1.024399343233713,
+        1.454799819264744
+      ],
+      "umbrales_pliegues_cm": [
+        78.96,
+        80.1,
+        80.93,
+        81.26,
+        83.29
+      ],
+      "alerta_rojo": {
+        "modelo": {
+          "n": 177256,
+          "eventos": 269,
+          "tasa_base": 0.0015175790946427765,
+          "matriz": {
+            "VP": 223,
+            "FP": 12,
+            "FN": 46,
+            "VN": 176975
+          },
+          "deteccion_POD": 0.828996282527881,
+          "tasa_falsos_negativos": 0.17100371747211895,
+          "precision": 0.948936170212766,
+          "falsas_alarmas_FAR": 0.05106382978723404,
+          "CSI": 0.7935943060498221,
+          "roc_auc": 0.9997725244054743,
+          "pr_auc": 0.9469182776915065
+        },
+        "regresion_sin_ajuste": {
+          "umbral_cm": 80,
+          "n": 177256,
+          "eventos": 269,
+          "tasa_base": 0.0015175790946427765,
+          "matriz": {
+            "VP": 232,
+            "FP": 15,
+            "FN": 37,
+            "VN": 176972
+          },
+          "deteccion_POD": 0.862453531598513,
+          "tasa_falsos_negativos": 0.137546468401487,
+          "precision": 0.9392712550607287,
+          "falsas_alarmas_FAR": 0.06072874493927125,
+          "CSI": 0.8169014084507042,
+          "roc_auc": 0.9997725244054743,
+          "pr_auc": 0.9469182776915065
+        },
+        "persistencia": {
+          "umbral_cm": 80,
+          "n": 177256,
+          "eventos": 269,
+          "tasa_base": 0.0015175790946427765,
+          "matriz": {
+            "VP": 238,
+            "FP": 31,
+            "FN": 31,
+            "VN": 176956
+          },
+          "deteccion_POD": 0.8847583643122676,
+          "tasa_falsos_negativos": 0.11524163568773234,
+          "precision": 0.8847583643122676,
+          "falsas_alarmas_FAR": 0.11524163568773234,
+          "CSI": 0.7933333333333333,
+          "roc_auc": 0.9997679454876898,
+          "pr_auc": 0.9488806841805328
+        }
+      },
+      "alerta_por_origen": {
+        "sinteticas": {
+          "n": 95419,
+          "eventos": 182,
+          "tasa_base": 0.001907376937507205,
+          "matriz": {
+            "VP": 145,
+            "FP": 9,
+            "FN": 37,
+            "VN": 95228
+          },
+          "deteccion_POD": 0.7967032967032966,
+          "tasa_falsos_negativos": 0.2032967032967033,
+          "precision": 0.9415584415584416,
+          "falsas_alarmas_FAR": 0.05844155844155844,
+          "CSI": 0.7591623036649214,
+          "roc_auc": 0.9997391123844078,
+          "pr_auc": 0.9354334207112629
+        },
+        "historicas_ceaza": {
+          "n": 81837,
+          "eventos": 87,
+          "tasa_base": 0.0010630888229040654,
+          "matriz": {
+            "VP": 78,
+            "FP": 3,
+            "FN": 9,
+            "VN": 81747
+          },
+          "deteccion_POD": 0.896551724137931,
+          "tasa_falsos_negativos": 0.10344827586206896,
+          "precision": 0.9629629629629629,
+          "falsas_alarmas_FAR": 0.037037037037037035,
+          "CSI": 0.8666666666666667,
+          "roc_auc": 0.9999755351681957,
+          "pr_auc": 0.9804029008498034
+        }
+      },
+      "criterios": {
+        "NSE": {
+          "valor": 0.9694,
+          "referencia": ">= 0.75",
+          "cumple": true
+        },
+        "KGE": {
+          "valor": 0.9502,
+          "referencia": ">= 0.7",
+          "cumple": true
+        },
+        "PBIAS_abs_pct": {
+          "valor": 1.1807,
+          "referencia": "< 10.0",
+          "cumple": true
+        },
+        "tasa_falsos_negativos": {
+          "valor": 0.171,
+          "referencia": "< 0.05",
+          "cumple": false
+        },
+        "precision": {
+          "valor": 0.9489,
+          "referencia": ">= 0.9",
+          "cumple": true
+        },
+        "roc_auc": {
+          "valor": 0.9998,
+          "referencia": "> 0.92",
+          "cumple": true
+        },
+        "pr_auc": {
+          "valor": 0.9469,
+          "referencia": ">= 0.5",
+          "cumple": true
+        }
+      },
+      "umbral_alerta": 80.21280512141713
+    },
+    "60min": {
+      "modelo_todo": {
+        "MAE": 0.4238405275905351,
+        "RMSE": 1.6187073964114642,
+        "R2": 0.9430719472737724,
+        "NSE": 0.9430719472737724,
+        "PBIAS_pct": -0.853791555117631,
+        "KGE": 0.9186772316511064
+      },
+      "persistencia_todo": {
+        "MAE": 0.6276919570540433,
+        "RMSE": 1.8665605567323014,
+        "R2": 0.9243038493735571,
+        "NSE": 0.9243038493735571,
+        "PBIAS_pct": -0.14939102674525,
+        "KGE": 0.9620015028158657
+      },
+      "modelo_eventos": {
+        "MAE": 1.5080578646386382,
+        "RMSE": 4.4984256262884115,
+        "R2": 0.921439666475119,
+        "NSE": 0.921439666475119,
+        "PBIAS_pct": -2.7081427569489707,
+        "KGE": 0.8951271454011768
+      },
+      "persistencia_eventos": {
+        "MAE": 2.420923278215304,
+        "RMSE": 5.128764776970994,
+        "R2": 0.8978807087493086,
+        "NSE": 0.8978807087493086,
+        "PBIAS_pct": -1.6071397954591078,
+        "KGE": 0.9466227136171783
+      },
+      "n": 177244,
+      "n_eventos": 22025,
+      "bloques": 69,
+      "banda_90": [
+        -2.1677329855429943,
+        3.9569421348340867
+      ],
+      "umbrales_pliegues_cm": [
+        79.44,
+        80.57,
+        79.54,
+        88.72,
+        86.45
+      ],
+      "alerta_rojo": {
+        "modelo": {
+          "n": 177244,
+          "eventos": 269,
+          "tasa_base": 0.0015176818397237707,
+          "matriz": {
+            "VP": 177,
+            "FP": 12,
+            "FN": 92,
+            "VN": 176963
+          },
+          "deteccion_POD": 0.6579925650557621,
+          "tasa_falsos_negativos": 0.3420074349442379,
+          "precision": 0.9365079365079365,
+          "falsas_alarmas_FAR": 0.06349206349206349,
+          "CSI": 0.6298932384341637,
+          "roc_auc": 0.9995101906208793,
+          "pr_auc": 0.8875496941337064
+        },
+        "regresion_sin_ajuste": {
+          "umbral_cm": 80,
+          "n": 177244,
+          "eventos": 269,
+          "tasa_base": 0.0015176818397237707,
+          "matriz": {
+            "VP": 202,
+            "FP": 20,
+            "FN": 67,
+            "VN": 176955
+          },
+          "deteccion_POD": 0.7509293680297398,
+          "tasa_falsos_negativos": 0.24907063197026022,
+          "precision": 0.9099099099099099,
+          "falsas_alarmas_FAR": 0.09009009009009009,
+          "CSI": 0.698961937716263,
+          "roc_auc": 0.9995101906208793,
+          "pr_auc": 0.8875496941337064
+        },
+        "persistencia": {
+          "umbral_cm": 80,
+          "n": 177244,
+          "eventos": 269,
+          "tasa_base": 0.0015176818397237707,
+          "matriz": {
+            "VP": 214,
+            "FP": 55,
+            "FN": 55,
+            "VN": 176920
+          },
+          "deteccion_POD": 0.7955390334572491,
+          "tasa_falsos_negativos": 0.20446096654275092,
+          "precision": 0.7955390334572491,
+          "falsas_alarmas_FAR": 0.20446096654275092,
+          "CSI": 0.6604938271604939,
+          "roc_auc": 0.9994674231495743,
+          "pr_auc": 0.8925384103754673
+        }
+      },
+      "alerta_por_origen": {
+        "sinteticas": {
+          "n": 95419,
+          "eventos": 182,
+          "tasa_base": 0.001907376937507205,
+          "matriz": {
+            "VP": 122,
+            "FP": 7,
+            "FN": 60,
+            "VN": 95230
+          },
+          "deteccion_POD": 0.6703296703296703,
+          "tasa_falsos_negativos": 0.32967032967032966,
+          "precision": 0.9457364341085271,
+          "falsas_alarmas_FAR": 0.05426356589147287,
+          "CSI": 0.6455026455026455,
+          "roc_auc": 0.9995598603230091,
+          "pr_auc": 0.8922437159937605
+        },
+        "historicas_ceaza": {
+          "n": 81825,
+          "eventos": 87,
+          "tasa_base": 0.0010632447296058663,
+          "matriz": {
+            "VP": 55,
+            "FP": 5,
+            "FN": 32,
+            "VN": 81733
+          },
+          "deteccion_POD": 0.632183908045977,
+          "tasa_falsos_negativos": 0.367816091954023,
+          "precision": 0.9166666666666666,
+          "falsas_alarmas_FAR": 0.08333333333333333,
+          "CSI": 0.5978260869565217,
+          "roc_auc": 0.9997664249917665,
+          "pr_auc": 0.8866492280025033
+        }
+      },
+      "criterios": {
+        "NSE": {
+          "valor": 0.9214,
+          "referencia": ">= 0.75",
+          "cumple": true
+        },
+        "KGE": {
+          "valor": 0.8951,
+          "referencia": ">= 0.7",
+          "cumple": true
+        },
+        "PBIAS_abs_pct": {
+          "valor": 2.7081,
+          "referencia": "< 10.0",
+          "cumple": true
+        },
+        "tasa_falsos_negativos": {
+          "valor": 0.342,
+          "referencia": "< 0.05",
+          "cumple": false
+        },
+        "precision": {
+          "valor": 0.9365,
+          "referencia": ">= 0.9",
+          "cumple": true
+        },
+        "roc_auc": {
+          "valor": 0.9995,
+          "referencia": "> 0.92",
+          "cumple": true
+        },
+        "pr_auc": {
+          "valor": 0.8875,
+          "referencia": ">= 0.5",
+          "cumple": true
+        }
+      },
+      "umbral_alerta": 78.1562160923307
+    },
+    "120min": {
+      "modelo_todo": {
+        "MAE": 0.6415616281531991,
+        "RMSE": 2.746783170317784,
+        "R2": 0.8363614306101955,
+        "NSE": 0.8363614306101955,
+        "PBIAS_pct": -1.4861145022667015,
+        "KGE": 0.846017743934416
+      },
+      "persistencia_todo": {
+        "MAE": 0.9604131098743793,
+        "RMSE": 3.0763610195768054,
+        "R2": 0.7947366001321214,
+        "NSE": 0.7947366001321214,
+        "PBIAS_pct": -0.22685428219597292,
+        "KGE": 0.8970281567512103
+      },
+      "modelo_eventos": {
+        "MAE": 3.025137316129354,
+        "RMSE": 7.698005154967419,
+        "R2": 0.769726580722861,
+        "NSE": 0.769726580722861,
+        "PBIAS_pct": -4.782589167322381,
+        "KGE": 0.795583094424948
+      },
+      "persistencia_eventos": {
+        "MAE": 4.347421054414879,
+        "RMSE": 8.537366764947725,
+        "R2": 0.7167725822699043,
+        "NSE": 0.7167725822699043,
+        "PBIAS_pct": -1.9145798514473371,
+        "KGE": 0.857840352168348
+      },
+      "n": 177224,
+      "n_eventos": 22025,
+      "bloques": 69,
+      "banda_90": [
+        -4.63847895679005,
+        8.747787125297059
+      ],
+      "umbrales_pliegues_cm": [
+        78.54,
+        76.33,
+        80.31,
+        98.01,
+        96.79
+      ],
+      "alerta_rojo": {
+        "modelo": {
+          "n": 177224,
+          "eventos": 269,
+          "tasa_base": 0.001517853112445267,
+          "matriz": {
+            "VP": 95,
+            "FP": 9,
+            "FN": 174,
+            "VN": 176946
+          },
+          "deteccion_POD": 0.35315985130111527,
+          "tasa_falsos_negativos": 0.6468401486988847,
+          "precision": 0.9134615384615384,
+          "falsas_alarmas_FAR": 0.08653846153846154,
+          "CSI": 0.34172661870503596,
+          "roc_auc": 0.9975056561436503,
+          "pr_auc": 0.678169156531273
+        },
+        "regresion_sin_ajuste": {
+          "umbral_cm": 80,
+          "n": 177224,
+          "eventos": 269,
+          "tasa_base": 0.001517853112445267,
+          "matriz": {
+            "VP": 155,
+            "FP": 46,
+            "FN": 114,
+            "VN": 176909
+          },
+          "deteccion_POD": 0.5762081784386617,
+          "tasa_falsos_negativos": 0.42379182156133827,
+          "precision": 0.7711442786069652,
+          "falsas_alarmas_FAR": 0.22885572139303484,
+          "CSI": 0.49206349206349204,
+          "roc_auc": 0.9975056561436503,
+          "pr_auc": 0.678169156531273
+        },
+        "persistencia": {
+          "umbral_cm": 80,
+          "n": 177224,
+          "eventos": 269,
+          "tasa_base": 0.001517853112445267,
+          "matriz": {
+            "VP": 166,
+            "FP": 103,
+            "FN": 103,
+            "VN": 176852
+          },
+          "deteccion_POD": 0.6171003717472119,
+          "tasa_falsos_negativos": 0.3828996282527881,
+          "precision": 0.6171003717472119,
+          "falsas_alarmas_FAR": 0.3828996282527881,
+          "CSI": 0.44623655913978494,
+          "roc_auc": 0.9961040648500412,
+          "pr_auc": 0.7080429362638868
+        }
+      },
+      "alerta_por_origen": {
+        "sinteticas": {
+          "n": 95419,
+          "eventos": 182,
+          "tasa_base": 0.001907376937507205,
+          "matriz": {
+            "VP": 62,
+            "FP": 2,
+            "FN": 120,
+            "VN": 95235
+          },
+          "deteccion_POD": 0.34065934065934067,
+          "tasa_falsos_negativos": 0.6593406593406593,
+          "precision": 0.96875,
+          "falsas_alarmas_FAR": 0.03125,
+          "CSI": 0.33695652173913043,
+          "roc_auc": 0.9985650604212718,
+          "pr_auc": 0.7413553990020063
+        },
+        "historicas_ceaza": {
+          "n": 81805,
+          "eventos": 87,
+          "tasa_base": 0.0010635046757533158,
+          "matriz": {
+            "VP": 33,
+            "FP": 7,
+            "FN": 54,
+            "VN": 81711
+          },
+          "deteccion_POD": 0.3793103448275862,
+          "tasa_falsos_negativos": 0.6206896551724138,
+          "precision": 0.825,
+          "falsas_alarmas_FAR": 0.175,
+          "CSI": 0.35106382978723405,
+          "roc_auc": 0.9976663507498312,
+          "pr_auc": 0.5861951651095483
+        }
+      },
+      "criterios": {
+        "NSE": {
+          "valor": 0.7697,
+          "referencia": ">= 0.75",
+          "cumple": true
+        },
+        "KGE": {
+          "valor": 0.7956,
+          "referencia": ">= 0.7",
+          "cumple": true
+        },
+        "PBIAS_abs_pct": {
+          "valor": 4.7826,
+          "referencia": "< 10.0",
+          "cumple": true
+        },
+        "tasa_falsos_negativos": {
+          "valor": 0.6468,
+          "referencia": "< 0.05",
+          "cumple": false
+        },
+        "precision": {
+          "valor": 0.9135,
+          "referencia": ">= 0.9",
+          "cumple": true
+        },
+        "roc_auc": {
+          "valor": 0.9975,
+          "referencia": "> 0.92",
+          "cumple": true
+        },
+        "pr_auc": {
+          "valor": 0.6782,
+          "referencia": ">= 0.5",
+          "cumple": true
+        }
+      },
+      "umbral_alerta": 77.58472616930659
+    }
+  },
+  "entrenado": "2026-11-12T02:52:26+00:00",
+  "huella_datos": {
+    "lluvia_horaria": {
+      "filas": 73131,
+      "ultimo": "2026-10-30 03:00:00"
+    },
+    "lluvia_diaria": {
+      "filas": 49605,
+      "ultimo": "2026-11-05"
+    },
+    "caudal_horario": {
+      "filas": 0,
+      "ultimo": null
+    },
+    "evento": {
+      "filas": 11,
+      "ultimo": "2026-07-18"
+    },
+    "estacion_excluida": {
+      "filas": 1
+    }
+  },
+  "nota": "Nivel simulado: tormentas sintéticas + hietogramas reales de CEAZA-Met (2004–2026). No son resultados de terreno: el ML se valida con historiales y el terreno valida enlace, energía y Kalman."
+}

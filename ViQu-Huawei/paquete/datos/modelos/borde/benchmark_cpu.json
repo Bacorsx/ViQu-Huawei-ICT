@@ -1,0 +1,11 @@
+{
+ "dispositivo": "CPU",
+ "mindspore": "2.11.0",
+ "maquina": "Windows-11-10.0.26200-SP0",
+ "lote": 1,
+ "repeticiones": 1000,
+ "ms_por_inferencia_mindspore": 0.2738,
+ "ms_por_inferencia_numpy": 0.0113,
+ "diferencia_max_cm": 1.1920928955078125e-07,
+ "parametros": 1216
+}

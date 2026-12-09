@@ -1,0 +1,29 @@
+# Gateway (terreno): Reticulum, verificación de tramas, capa crítica y archivos Parquet (sin base de datos)
+numpy>=1.26
+pandas>=2.2
+cryptography>=42        # Reticulum la usa para cifrar; también los certificados del enlace mTLS
+rns>=1.0                # Reticulum
+pyserial>=3.5           # RNode por USB
+pyarrow>=15             # Bronze local y cuarentena del gateway en Parquet
+openpyxl>=3.1           # leer planillas de la DGA (herramientas/descarga_dga.py)
+
+# Central: la ÚNICA base de datos es PostgreSQL
+psycopg[binary]>=3.2
+scipy>=1.11
+scikit-learn==1.9.1     # misma versión con que se entrenó el modelo de paquete/ (los .pkl dependen de ella)
+# xgboost: misma versión con que se entrenó el modelo de paquete/. En Linux x86_64 se usa xgboost-cpu (el mismo código
+# sin el soporte de GPU, que arrastra ~300 MB de librerías NVIDIA que la app no usa).
+xgboost==3.4.1 ; platform_system != "Linux" or platform_machine != "x86_64"
+xgboost-cpu==3.4.1 ; platform_system == "Linux" and platform_machine == "x86_64"
+shap>=0.45              # opcional: sin él se calculan valores de Shapley exactos
+fastapi>=0.110
+uvicorn>=0.29
+
+# Iniciador: ventana nativa (WebView2 en Windows, GTK/Qt en Linux) que muestra la pantalla React del iniciador
+pywebview>=5.3
+
+# Opcional: código QR de la página de cumplimiento SUBTEL (herramientas/generar_qr_subtel.py)
+# qrcode[pil]>=7.4
+
+# Desarrollo: pruebas (python -m pytest pruebas)
+pytest>=8.0

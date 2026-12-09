@@ -1,0 +1,163 @@
+{
+  "motor": "scikit-learn MLPRegressor",
+  "calculado": "2026-12-05T21:20:50+00:00",
+  "validacion": "anidada: StratifiedGroupKFold(5) externo × StratifiedGroupKFold(3) interno por bloques de eventos; umbral F-beta (beta = 1.0) elegido solo con pliegues internos; sin rojo para aprender → umbral físico; IC 95 % por remuestreo de bloques",
+  "filas": 149567,
+  "bloques": 59,
+  "bloques_con_crecida": 3,
+  "metricas": {
+    "15min": {
+      "MAE_cm": 0.2943131834040616,
+      "precision": 0.9359430604982206,
+      "deteccion": 0.9813432835820896,
+      "CSI": 0.9195804195804196,
+      "pr_auc": 0.9933255437427715,
+      "instantes_rojo": 268,
+      "umbrales_por_pliegue_cm": [
+        78.69361619144715,
+        79.28840496550276,
+        79.5059501253817,
+        75.18610660652585,
+        77.42050211032033
+      ],
+      "ic95": {
+        "precision": [
+          0.5,
+          0.9510869565217391
+        ],
+        "deteccion": [
+          0.16666666666666666,
+          1.0
+        ],
+        "bloques": 59
+      },
+      "otros_pliegues": {
+        "precision": 0.9773584905660377,
+        "deteccion": 0.9664179104477612,
+        "CSI": 0.9452554744525548
+      },
+      "optimista": {
+        "precision": 0.9776119402985075,
+        "deteccion": 0.9776119402985075,
+        "CSI": 0.9562043795620438
+      }
+    },
+    "30min": {
+      "MAE_cm": 0.3363297606475978,
+      "precision": 0.9656488549618321,
+      "deteccion": 0.9440298507462687,
+      "CSI": 0.9133574007220217,
+      "pr_auc": 0.9878680417137138,
+      "instantes_rojo": 268,
+      "umbrales_por_pliegue_cm": [
+        80.44851151480289,
+        78.8871578415215,
+        80.0620868204134,
+        76.53744759271895,
+        81.23267604936272
+      ],
+      "ic95": {
+        "precision": [
+          0.9550561797752809,
+          0.9880952380952381
+        ],
+        "deteccion": [
+          0.0,
+          0.9714285714285714
+        ],
+        "bloques": 59
+      },
+      "otros_pliegues": {
+        "precision": 0.9845559845559846,
+        "deteccion": 0.9514925373134329,
+        "CSI": 0.9375
+      },
+      "optimista": {
+        "precision": 0.9846153846153847,
+        "deteccion": 0.9552238805970149,
+        "CSI": 0.9411764705882353
+      }
+    },
+    "60min": {
+      "MAE_cm": 0.42951199588078504,
+      "precision": 0.8446601941747572,
+      "deteccion": 0.9738805970149254,
+      "CSI": 0.8259493670886076,
+      "pr_auc": 0.9787853181963283,
+      "instantes_rojo": 268,
+      "umbrales_por_pliegue_cm": [
+        77.4689602938893,
+        81.38334766465556,
+        77.81151461187943,
+        68.48514873165803,
+        66.13610661345254
+      ],
+      "ic95": {
+        "precision": [
+          0.0,
+          0.8838383838383839
+        ],
+        "deteccion": [
+          0.0,
+          1.0
+        ],
+        "bloques": 59
+      },
+      "otros_pliegues": {
+        "precision": 0.935361216730038,
+        "deteccion": 0.917910447761194,
+        "CSI": 0.8631578947368421
+      },
+      "optimista": {
+        "precision": 0.9405204460966543,
+        "deteccion": 0.9440298507462687,
+        "CSI": 0.8908450704225352
+      }
+    },
+    "120min": {
+      "MAE_cm": 0.6838832537001556,
+      "precision": 0.6923076923076923,
+      "deteccion": 0.8395522388059702,
+      "CSI": 0.6114130434782609,
+      "pr_auc": 0.8843838641570626,
+      "instantes_rojo": 268,
+      "umbrales_por_pliegue_cm": [
+        74.59856183282598,
+        77.57652307572911,
+        62.086506230789915,
+        68.94381299081674,
+        57.70525375443828
+      ],
+      "ic95": {
+        "precision": [
+          0.0,
+          0.8673325499412455
+        ],
+        "deteccion": [
+          0.0,
+          0.9142857142857143
+        ],
+        "bloques": 59
+      },
+      "otros_pliegues": {
+        "precision": 0.8432203389830508,
+        "deteccion": 0.7425373134328358,
+        "CSI": 0.6524590163934426
+      },
+      "optimista": {
+        "precision": 0.8744588744588745,
+        "deteccion": 0.753731343283582,
+        "CSI": 0.6801346801346801
+      }
+    }
+  },
+  "por_evento": {
+    "crecidas": 6,
+    "crecidas_anticipadas": 4,
+    "anticipacion_mediana_min": 62.5,
+    "bloques_sin_rojo": 112,
+    "bloques_con_falsa_alarma": 0
+  },
+  "segundos": 372.4,
+  "nota": "Nivel simulado salvo que la Gold traiga datos de terreno (config.MODO = 'terreno'). Con pocas crecidas los IC son anchos: informar la cifra junto a su intervalo."
+}

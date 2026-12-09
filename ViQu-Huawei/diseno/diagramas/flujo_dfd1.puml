@@ -1,0 +1,37 @@
+@startuml
+title ViQu-Huawei - Dirección del dato (DFD nivel 1): de la lluvia al acta
+left to right direction
+rectangle "Nodos sensores" as N
+rectangle "Fuentes oficiales" as F
+rectangle "Operador COGRID / Jefatura" as O
+rectangle "Huawei Cloud IoTDA" as I
+usecase "1\nMedir y firmar\n(nodo)" as P1
+usecase "2\nVerificar y decidir\nel semáforo (gateway)" as P2
+usecase "3\nPronosticar y explicar\nen el borde (Ascend)" as P3
+usecase "4\nConsolidar\nBronce → Plata → Oro" as P4
+usecase "5\nPredecir en la central\n(XGBoost + SHAP)" as P5
+usecase "6\nPresentar por rol\ny sugerir protocolo" as P6
+usecase "7\nRegistrar en el acta\n(encadenada)" as P7
+database "D1 Bronce local\n(Parquet + cola)" as D1
+database "D2 Base Medallón\n(PostgreSQL / RDS)" as D2
+database "D3 Registro de alertas\n(HMAC)" as D3
+database "D4 Acta del COGRID\n(HMAC)" as D4
+N --> P1 : nivel, lluvia, vibración, cable
+P1 --> P2 : trama de 24 B firmada
+P2 --> D1 : trama válida
+P2 --> P3 : variables del sitio
+P3 --> P2 : pronóstico 15–120 min + explicación
+P2 --> D3 : cambio de estado
+P2 ..> I : copia de estado (MQTT/TLS)
+I ..> P2 : variables deseadas (sombra)
+D1 --> P4 : reenvío mTLS
+F --> P4 : lluvia y caudal
+P4 --> D2 : serie de 5 min, alertas
+D2 --> P5 : historia
+P5 --> D2 : previsión
+D2 --> P6 : estado, series, previsión
+D3 --> P6 : alertas
+P6 --> O : semáforo, mapa, explicación, pasos
+O --> P7 : acción tomada
+P7 --> D4 : línea encadenada
+@enduml

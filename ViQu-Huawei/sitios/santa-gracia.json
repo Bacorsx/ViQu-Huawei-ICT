@@ -1,0 +1,15 @@
+{
+ "id": "santa-gracia",
+ "nombre": "Quebrada Santa Gracia (La Serena, Coquimbo)",
+ "region": "Coquimbo",
+ "tipo_fenomeno": "pluvial",
+ "umbral_regional": "coquimbo-mardones-2019",
+ "isoterma": {"conservadora_m": 3000, "max_valida_m": 3500, "banda_sin_pronostico_m": [2000, 3500], "lluvia_min_mm": 10},
+ "celeridad_m_s": 5.0,
+ "alerta": {
+  "amarillo": {"nivel_cm": 40, "subida_15min_cm": 10, "lluvia_1h_mm": 5},
+  "rojo": {"nivel_cm": 80, "subida_15min_cm": 25, "lluvia_1h_mm": 12}
+ },
+ "descripcion": "Sitio piloto. Semiárido con temporales frontales de invierno; los aluviones los desencadena la lluvia intensa con el suelo cargado y la isoterma alta.",
+ "fuente": "Valores de referencia del proyecto (config.py) hasta medir la sección y el desfase en terreno."
+}

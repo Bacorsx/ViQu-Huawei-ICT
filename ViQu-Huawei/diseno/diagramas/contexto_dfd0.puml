@@ -1,0 +1,28 @@
+@startuml
+title ViQu-Huawei - Diagrama de contexto (DFD nivel 0)
+left to right direction
+rectangle "Quebrada\n(lluvia, nivel, vibración)" as Q
+rectangle "Operador COGRID" as Op
+rectangle "Jefatura / encargado\ncomunal de emergencias" as Jef
+rectangle "SENAPRED" as Sen
+rectangle "Científico / analista" as Cie
+rectangle "Técnico de terreno" as Tec
+rectangle "Fuentes oficiales\n(CEAZA-Met, DGA, DMC)" as Fue
+rectangle "Huawei Cloud\n(IoTDA, ModelArts, OBS)" as Hw
+rectangle "Otra institución\n(API con clave)" as Ext
+usecase "0\nViQu-Huawei" as P0
+Q --> P0 : mediciones firmadas (LoRa)
+Fue --> P0 : lluvia y caudal históricos y en vivo
+P0 --> Op : semáforo, pronóstico, explicación, protocolo
+Op --> P0 : acciones en el acta
+P0 --> Jef : resumen y decisión pendiente
+Jef --> P0 : decisión registrada, escenarios
+P0 --> Sen : registro del operador (vía COGRID)
+P0 --> Cie : series, calidad, auditoría, métricas
+P0 --> Tec : estado de nodos y enlaces
+Tec --> P0 : variables del sitio, nodos, verificación
+P0 --> Hw : copia de estados, Bronce, datos de entrenamiento
+Hw --> P0 : variables deseadas (sombra), borde.mindir
+P0 --> Ext : series y alertas sin datos personales
+note bottom of P0 : ViQu no avisa a la población: sugiere y registra (Ley 21.364).
+@enduml

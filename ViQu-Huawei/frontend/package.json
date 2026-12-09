@@ -1,0 +1,36 @@
+{
+  "name": "viqu-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ViQu (Vigía de Quebrada) · visualizador por rol e iniciador. Solo presenta lo que entrega el servidor Medallón.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "contrato": "node scripts/contrato.mjs",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.80.7",
+    "@tanstack/react-table": "8.21.3",
+    "@turf/bbox": "7.2.0",
+    "@turf/helpers": "7.2.0",
+    "@turf/nearest-point-on-line": "7.2.0",
+    "echarts": "5.6.0",
+    "lucide-react": "0.511.0",
+    "maplibre-gl": "5.6.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zustand": "5.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.10",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "@vitejs/plugin-react": "4.5.2",
+    "openapi-typescript": "7.8.0",
+    "tailwindcss": "4.1.10",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}

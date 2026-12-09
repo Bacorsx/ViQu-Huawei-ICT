@@ -1,0 +1,64 @@
+/* Estilo tomado de la página de diseño de FichaDelVecino.
+   VOICE: documento técnico sobrio, para el equipo, el jurado y el COGRID.
+   IDEA: carpeta de diseño que revisa lo ya programado.
+   PICTURE: los diagramas mismos, dibujados a mano en SVG, uno por sección.
+   COLOUR and TYPE: blanco, tinta #101418, pizarra; un azul para el camino de la evidencia; Manrope.
+   LAYOUT: conclusión arriba, índice horizontal, una sección por entregable. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#55606b,#9aa6b2);
+--line:light-dark(#d5dbe1,#2c343c);--card:light-dark(#f5f7f9,#171d23);--acc:light-dark(#0b63c4,#6db3ff);
+--hi:light-dark(#ffd84a,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+.lead{font-size:17px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.key{display:inline-block;background:var(--hi);padding:2px 10px;border-radius:4px;font-weight:700}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc);outline:none;color:var(--acc)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+section{border-top:1px solid var(--line)}
+figure{margin:18px 0 0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:80ch}
+.dg{display:block;width:100%;height:auto;color:var(--ink);background:var(--card);border-radius:10px}
+.wide{overflow-x:auto}.wide .dg{min-width:900px}
+.dg text{font-family:Manrope,sans-serif;font-size:12px;fill:currentColor}
+.dg .t{font-weight:700;font-size:13px}.dg .s{font-size:11px;fill:var(--mut)}.dg .lbl{font-size:11px}
+.dg .box{fill:var(--bg);stroke:currentColor;stroke-width:1.2}
+.dg .proc{fill:var(--bg);stroke:currentColor;stroke-width:2}
+.dg .ln{stroke:currentColor;stroke-width:1.2;fill:none}
+.dg .dash{stroke:currentColor;stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+.dg .hot{stroke:var(--acc);stroke-width:2;fill:none}
+.dg .hotb{fill:var(--bg);stroke:var(--acc);stroke-width:2}
+.dg text.hott{fill:var(--acc);font-weight:700}
+.dg .lane{fill:none;stroke:var(--line);stroke-width:1.2}
+.dg .gw{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.dg .dot{fill:currentColor}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td b{font-weight:700}
+.ok{color:var(--acc);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}
+.cls{background:var(--card);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.cls h4{margin:0 0 6px;font-size:15px}.cls h4 small{font-weight:400;color:var(--mut);font-size:12px}
+.cls ul{margin:0;padding-left:16px}.cls .rel{margin-top:6px;color:var(--mut);font-size:12.5px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.steps li{background:var(--card);border-radius:10px;padding:10px 14px 10px 52px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.done{border-color:var(--acc);color:var(--acc)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.tag.part{border-color:light-dark(#8a5a00,#f0b84a);color:light-dark(#8a5a00,#f0b84a)}
+.tag.prop{border-color:var(--acc);color:var(--acc);border-style:dashed}
+.tag.hip{border-color:light-dark(#a1312b,#ff8f85);color:light-dark(#a1312b,#ff8f85)}
+.tag.done{border-color:light-dark(#1d7a3a,#6fd08f);color:light-dark(#1d7a3a,#6fd08f)}
+main a{color:var(--acc)}
+.dg .lbl{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}

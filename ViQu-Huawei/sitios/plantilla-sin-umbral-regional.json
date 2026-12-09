@@ -1,0 +1,15 @@
+{
+ "id": "plantilla-sin-umbral-regional",
+ "nombre": "Plantilla: sitio nuevo sin umbral regional publicado",
+ "region": "por definir",
+ "tipo_fenomeno": "pluvial",
+ "umbral_regional": null,
+ "isoterma": {"conservadora_m": 3000, "max_valida_m": 3500, "banda_sin_pronostico_m": [2000, 3500], "lluvia_min_mm": 10},
+ "celeridad_m_s": 5.0,
+ "alerta": {
+  "amarillo": {"nivel_cm": 40, "subida_15min_cm": 10, "lluvia_1h_mm": 5},
+  "rojo": {"nivel_cm": 80, "subida_15min_cm": 25, "lluvia_1h_mm": 12}
+ },
+ "descripcion": "Copiar este archivo con otro id para un sitio nuevo y cambiar cada valor según docs/MANUAL_SITIOS.md. No es un sitio real.",
+ "fuente": "Plantilla."
+}

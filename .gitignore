@@ -1,0 +1,14 @@
+# Datos del equipo (nombres y contactos): nunca al repositorio público
+datos_equipo.json
+
+# Datos de las corridas locales del programa (se crean al instalar o al correr las pruebas)
+ViQu-Huawei/datos/
+
+# Caché y sistema
+__pycache__/
+*.log
+Thumbs.db
+desktop.ini
+*.lnk
+# registros de entrenamiento e inferencia: los pide la etapa regional
+!ViQu-Huawei/paquete/registros/*.log

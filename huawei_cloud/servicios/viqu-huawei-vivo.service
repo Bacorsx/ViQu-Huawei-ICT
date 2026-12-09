@@ -1,0 +1,22 @@
+# Procesamiento continuo de lo que mandan los gateways: Bronze → Silver → Gold → predicción, cada 5 min.
+[Unit]
+Description=ViQu-Huawei - Silver/Gold y predicción cada 5 min
+After=viqu-huawei-api.service
+
+[Service]
+User=@USUARIO@
+Group=@USUARIO@
+WorkingDirectory=@APP@
+EnvironmentFile=@ETC@/viqu.env
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+ExecStart=@PY@ -m central.pipeline vivo --cada 300
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=@APP@
+
+[Install]
+WantedBy=multi-user.target

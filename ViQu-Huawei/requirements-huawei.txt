@@ -1,0 +1,10 @@
+# Dependencias opcionales de la rama ViQu-Huawei (docs/HUAWEI.md). ViQu funciona sin ellas.
+# Copia de estados a Huawei Cloud IoTDA (gateway/huawei_iotda.py)
+paho-mqtt>=2.0
+# Caché compartida en Huawei Cloud DCS for Redis (comun/cache.py, VIQU_REDIS_URL)
+redis>=5.0
+# Entrenamiento con MindSpore (central/modelo_borde.py --motor mindspore): Python 3.9–3.11; en el PC de desarrollo
+# (Python 3.15) no se instala. En la Orange Pi AIpro / Atlas usar la versión de la imagen de Huawei junto con CANN.
+# mindspore
+# Inferencia en Ascend o CPU (gateway/inferencia_borde.py): MindSpore Lite, versión acorde a CANN de la placa
+# mindspore-lite

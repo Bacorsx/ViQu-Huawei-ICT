@@ -1,0 +1,29 @@
+{
+ "catastrofico": {
+  "nombre": "Catastrófico",
+  "texto": "Tormenta intensa con aluvión: peligro en la quebrada. Se informa al COGRID.",
+  "inicio": "2000-09-18T04:15:00+00:00",
+  "fin": "2000-09-18T16:15:00+00:00",
+  "nivel_max_cm": 202.3,
+  "pasos": 144,
+  "origen": "Historia de entrenamiento: nivel simulado (simulacion/hidrologia.py) con lluvia sintética o real de CEAZA-Met, procesada por la central; previsión = predicción fuera de pliegue del modelo (versión 20261113T001227Z-82f4b7fb)."
+ },
+ "intermedio": {
+  "nombre": "Intermedio",
+  "texto": "Lluvia moderada: la quebrada pasa a atención. El equipo de turno vigila.",
+  "inicio": "2000-12-07T15:20:00+00:00",
+  "fin": "2000-12-08T03:20:00+00:00",
+  "nivel_max_cm": 44.1,
+  "pasos": 144,
+  "origen": "Historia de entrenamiento: nivel simulado (simulacion/hidrologia.py) con lluvia sintética o real de CEAZA-Met, procesada por la central; previsión = predicción fuera de pliegue del modelo (versión 20261113T001227Z-82f4b7fb)."
+ },
+ "normal": {
+  "nombre": "Normal",
+  "texto": "Lluvia débil: la quebrada sube unos centímetros y vuelve. Nada que hacer.",
+  "inicio": "2001-02-13T12:45:00+00:00",
+  "fin": "2001-02-14T00:45:00+00:00",
+  "nivel_max_cm": 13.1,
+  "pasos": 144,
+  "origen": "Historia de entrenamiento: nivel simulado (simulacion/hidrologia.py) con lluvia sintética o real de CEAZA-Met, procesada por la central; previsión = predicción fuera de pliegue del modelo (versión 20261113T001227Z-82f4b7fb)."
+ }
+}

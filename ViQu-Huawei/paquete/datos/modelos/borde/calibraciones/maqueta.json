@@ -1,0 +1,296 @@
+{
+  "perfil": "maqueta",
+  "modelo_base": "MindSpore 2.11.0",
+  "modelo_entrenado": "2026-11-20T17:38:05+00:00",
+  "fecha": "2026-11-20T17:38:49+00:00",
+  "fuente": "400 sesiones de la maqueta virtual (simulacion/maqueta.py)",
+  "metodo": "por horizonte, el mejor modo (escala | umbral | recta | residual) según el CSI fuera de pliegue (validación cruzada de 5 pliegues por sesión); Δsitio = a·Δmodelo·escala + b (+ ridge); umbral F-beta; se adopta solo si suma más (anticipadas − falsas alarmas) fuera de pliegue; 20 % de sesiones de prueba aparte",
+  "modos": {
+    "15": "residual",
+    "30": "residual",
+    "60": "residual",
+    "120": "residual"
+  },
+  "csi_fuera_de_pliegue": {
+    "15": {
+      "escala": 0.55,
+      "umbral": 0.564,
+      "recta": 0.577,
+      "residual": 0.643
+    },
+    "30": {
+      "escala": 0.281,
+      "umbral": 0.273,
+      "recta": 0.258,
+      "residual": 0.381
+    },
+    "60": {
+      "escala": 0.095,
+      "umbral": 0.097,
+      "recta": 0.078,
+      "residual": 0.122
+    },
+    "120": {
+      "escala": 0.016,
+      "umbral": 0.054,
+      "recta": 0.052,
+      "residual": 0.064
+    }
+  },
+  "adoptada": false,
+  "seleccion_por_crecida": {
+    "sin_calibrar": 24,
+    "calibrado": 10
+  },
+  "horizontes": {
+    "15": {
+      "modo": "residual",
+      "a": 0.5086328776754188,
+      "b": -0.638361714663501,
+      "umbral_cm": 11.174,
+      "residual": {
+        "variables": [
+          "nivel_cm",
+          "subida_15min_cm",
+          "subida_30min_cm",
+          "lluvia_15m_mm",
+          "lluvia_1h_mm",
+          "arriba_nivel_cm",
+          "arriba_subida_15min_cm",
+          "vib_nivel"
+        ],
+        "coef": [
+          -0.05047320094741051,
+          0.01159021824689551,
+          -0.011159764775180154,
+          0.49722654157023427,
+          -0.08919613456737414,
+          0.2853813126103121,
+          0.049124851125551164,
+          2.4010595649545663
+        ]
+      }
+    },
+    "30": {
+      "modo": "residual",
+      "a": 0.28930660395004787,
+      "b": -0.8430753579746061,
+      "umbral_cm": 9.558,
+      "residual": {
+        "variables": [
+          "nivel_cm",
+          "subida_15min_cm",
+          "subida_30min_cm",
+          "lluvia_15m_mm",
+          "lluvia_1h_mm",
+          "arriba_nivel_cm",
+          "arriba_subida_15min_cm",
+          "vib_nivel"
+        ],
+        "coef": [
+          -0.09800260466458466,
+          -0.001485615231478688,
+          -0.01295414322654424,
+          0.8011830919904869,
+          -0.14418785325752417,
+          0.5016858849426833,
+          0.006652798370922702,
+          -2.056342112879162
+        ]
+      }
+    },
+    "60": {
+      "modo": "residual",
+      "a": -0.029033810301997053,
+      "b": -0.5443098008525921,
+      "umbral_cm": 5.701,
+      "residual": {
+        "variables": [
+          "nivel_cm",
+          "subida_15min_cm",
+          "subida_30min_cm",
+          "lluvia_15m_mm",
+          "lluvia_1h_mm",
+          "arriba_nivel_cm",
+          "arriba_subida_15min_cm",
+          "vib_nivel"
+        ],
+        "coef": [
+          -0.15397495162064528,
+          -0.016253329397702798,
+          -0.002735517099460399,
+          0.6674714484312967,
+          -0.13455963532113646,
+          0.7210197142213683,
+          -0.1572035440787895,
+          -3.6547959615536056
+        ]
+      }
+    },
+    "120": {
+      "modo": "residual",
+      "a": 0.05772638431200067,
+      "b": 0.44466848365245093,
+      "umbral_cm": 3.167,
+      "residual": {
+        "variables": [
+          "nivel_cm",
+          "subida_15min_cm",
+          "subida_30min_cm",
+          "lluvia_15m_mm",
+          "lluvia_1h_mm",
+          "arriba_nivel_cm",
+          "arriba_subida_15min_cm",
+          "vib_nivel"
+        ],
+        "coef": [
+          -0.14067492830944456,
+          -0.0026484536405009173,
+          -0.007988007890617238,
+          -0.05353412625578537,
+          -0.16485788261355572,
+          0.6787041799841952,
+          -0.2541745301199466,
+          -2.6715121004346614
+        ]
+      }
+    }
+  },
+  "validacion": {
+    "sin_calibrar": {
+      "por_horizonte": {
+        "15": {
+          "etiqueta": "30 s (≈ 15 min)",
+          "precision": 0.6675603217158177,
+          "deteccion": 0.8355704697986577,
+          "CSI": 0.590047393364929,
+          "instantes_rojo": 298,
+          "MAE_cm": 0.6595116817262044
+        },
+        "30": {
+          "etiqueta": "60 s (≈ 30 min)",
+          "precision": 0.3903002309468822,
+          "deteccion": 0.5671140939597316,
+          "CSI": 0.30071174377224197,
+          "instantes_rojo": 298,
+          "MAE_cm": 1.2801426861014613
+        },
+        "60": {
+          "etiqueta": "2 min (≈ 60 min)",
+          "precision": 0.12757201646090535,
+          "deteccion": 0.2080536912751678,
+          "CSI": 0.08587257617728532,
+          "instantes_rojo": 298,
+          "MAE_cm": 2.4186142702118514
+        },
+        "120": {
+          "etiqueta": "4 min (≈ 120 min)",
+          "precision": 0.003278688524590164,
+          "deteccion": 0.0035587188612099642,
+          "CSI": 0.0017094017094017094,
+          "instantes_rojo": 281,
+          "MAE_cm": 3.1513121723070756
+        }
+      },
+      "crecidas": 19,
+      "crecidas_anticipadas": 18,
+      "anticipacion_mediana_s": 45.0,
+      "anticipacion_s": [
+        10.0,
+        55.0,
+        5.0,
+        5.0,
+        35.0,
+        55.0,
+        0.0,
+        90.0,
+        25.0,
+        50.0,
+        60.0,
+        30.0,
+        45.0,
+        60.0,
+        5.0,
+        120.0,
+        5.0,
+        55.0,
+        55.0
+      ],
+      "sesiones_sin_rojo": 61,
+      "falsas_alarmas": 16
+    },
+    "calibrado": {
+      "por_horizonte": {
+        "15": {
+          "etiqueta": "30 s (≈ 15 min)",
+          "precision": 0.8172043010752689,
+          "deteccion": 0.7651006711409396,
+          "CSI": 0.6532951289398281,
+          "instantes_rojo": 298,
+          "MAE_cm": 0.5529023683114191
+        },
+        "30": {
+          "etiqueta": "60 s (≈ 30 min)",
+          "precision": 0.5432098765432098,
+          "deteccion": 0.5906040268456376,
+          "CSI": 0.39461883408071746,
+          "instantes_rojo": 298,
+          "MAE_cm": 1.1071265111822097
+        },
+        "60": {
+          "etiqueta": "2 min (≈ 60 min)",
+          "precision": 0.18421052631578946,
+          "deteccion": 0.28187919463087246,
+          "CSI": 0.1253731343283582,
+          "instantes_rojo": 298,
+          "MAE_cm": 2.032981111499564
+        },
+        "120": {
+          "etiqueta": "4 min (≈ 120 min)",
+          "precision": 0.07142857142857142,
+          "deteccion": 0.4555160142348754,
+          "CSI": 0.06580976863753213,
+          "instantes_rojo": 281,
+          "MAE_cm": 2.6420690864188776
+        }
+      },
+      "crecidas": 19,
+      "crecidas_anticipadas": 19,
+      "anticipacion_mediana_s": 40.0,
+      "anticipacion_s": [
+        35.0,
+        65.0,
+        10.0,
+        20.0,
+        65.0,
+        65.0,
+        30.0,
+        25.0,
+        40.0,
+        85.0,
+        75.0,
+        10.0,
+        75.0,
+        60.0,
+        5.0,
+        5.0,
+        5.0,
+        65.0,
+        55.0
+      ],
+      "sesiones_sin_rojo": 61,
+      "falsas_alarmas": 21
+    },
+    "guion": {
+      "sin_calibrar": {
+        "anticipacion_s": 45.0,
+        "rojo_real_s": 260.0
+      },
+      "calibrado": {
+        "anticipacion_s": 15.0,
+        "rojo_real_s": 260.0
+      }
+    }
+  },
+  "nota": "Sesiones simuladas con la física de la maqueta salvo las grabadas por el gateway: con la maqueta física, recalibrar con sus sesiones (--bronze)."
+}

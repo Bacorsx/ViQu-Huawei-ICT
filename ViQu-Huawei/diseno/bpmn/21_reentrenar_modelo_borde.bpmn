@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_p21" targetNamespace="http://inacap.cl/ficha-del-vecino" exporter="Ficha del Vecino - generador" exporterVersion="1.0">
+  <bpmn:collaboration id="col_p21">
+    <bpmn:participant id="pool_p21" name="Reentrenar y validar el modelo de borde" processRef="proc_p21" />
+  </bpmn:collaboration>
+  <bpmn:process id="proc_p21" name="Reentrenar y validar el modelo de borde" isExecutable="false">
+    <bpmn:laneSet id="ls_p21">
+      <bpmn:lane id="p21_lane0" name="Científico / equipo">
+        <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>e1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="p21_lane1" name="ModelArts (MindSpore) o PC">
+        <bpmn:flowNodeRef>m1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>m2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="p21_lane2" name="Gateway de borde">
+        <bpmn:flowNodeRef>w1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>w2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>e2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s" name="Nueva temporada de datos">
+      <bpmn:outgoing>p21_f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="t1" name="Exportar la tabla de entrenamiento (parquet)">
+      <bpmn:incoming>p21_f1</bpmn:incoming>
+      <bpmn:outgoing>p21_f2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="m1" name="Validación anidada (--anidada)">
+      <bpmn:incoming>p21_f2</bpmn:incoming>
+      <bpmn:outgoing>p21_f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g1" name="¿Mejora sin perder detección del rojo?">
+      <bpmn:incoming>p21_f3</bpmn:incoming>
+      <bpmn:outgoing>p21_f4</bpmn:outgoing>
+      <bpmn:outgoing>p21_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="t2" name="Conservar el modelo actual">
+      <bpmn:incoming>p21_f4</bpmn:incoming>
+      <bpmn:outgoing>p21_f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="e1" name="">
+      <bpmn:incoming>p21_f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="m2" name="Entrenar con MindSpore y exportar borde.mindir">
+      <bpmn:incoming>p21_f6</bpmn:incoming>
+      <bpmn:outgoing>p21_f7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="t3" name="Registrar métricas, número de crecidas y versión">
+      <bpmn:incoming>p21_f7</bpmn:incoming>
+      <bpmn:outgoing>p21_f8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="w1" name="Copiar borde.npz y borde.mindir">
+      <bpmn:incoming>p21_f8</bpmn:incoming>
+      <bpmn:outgoing>p21_f9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="w2" name="Reiniciar y comparar latencia Ascend y numpy">
+      <bpmn:incoming>p21_f9</bpmn:incoming>
+      <bpmn:outgoing>p21_f10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="e2" name="">
+      <bpmn:incoming>p21_f10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="p21_f1" name="" sourceRef="s" targetRef="t1" />
+    <bpmn:sequenceFlow id="p21_f2" name="" sourceRef="t1" targetRef="m1" />
+    <bpmn:sequenceFlow id="p21_f3" name="" sourceRef="m1" targetRef="g1" />
+    <bpmn:sequenceFlow id="p21_f4" name="No" sourceRef="g1" targetRef="t2" />
+    <bpmn:sequenceFlow id="p21_f5" name="" sourceRef="t2" targetRef="e1" />
+    <bpmn:sequenceFlow id="p21_f6" name="Sí" sourceRef="g1" targetRef="m2" />
+    <bpmn:sequenceFlow id="p21_f7" name="" sourceRef="m2" targetRef="t3" />
+    <bpmn:sequenceFlow id="p21_f8" name="" sourceRef="t3" targetRef="w1" />
+    <bpmn:sequenceFlow id="p21_f9" name="" sourceRef="w1" targetRef="w2" />
+    <bpmn:sequenceFlow id="p21_f10" name="" sourceRef="w2" targetRef="e2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia_p21">
+    <bpmndi:BPMNPlane id="pl_p21" bpmnElement="col_p21">
+      <bpmndi:BPMNShape id="pool_p21_di" bpmnElement="pool_p21" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="1630" height="580" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p21_lane0_di" bpmnElement="p21_lane0" isHorizontal="true">
+        <dc:Bounds x="50" y="20" width="1600" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p21_lane1_di" bpmnElement="p21_lane1" isHorizontal="true">
+        <dc:Bounds x="50" y="280" width="1600" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p21_lane2_di" bpmnElement="p21_lane2" isHorizontal="true">
+        <dc:Bounds x="50" y="440" width="1600" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s_di" bpmnElement="s">
+        <dc:Bounds x="177" y="92" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="145" y="132" width="100" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t1_di" bpmnElement="t1">
+        <dc:Bounds x="305" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="m1_di" bpmnElement="m1">
+        <dc:Bounds x="475" y="340" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
+        <dc:Bounds x="680" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="600" y="44" width="80" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t2_di" bpmnElement="t2">
+        <dc:Bounds x="815" y="180" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e1_di" bpmnElement="e1">
+        <dc:Bounds x="1027" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="m2_di" bpmnElement="m2">
+        <dc:Bounds x="815" y="340" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t3_di" bpmnElement="t3">
+        <dc:Bounds x="985" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w1_di" bpmnElement="w1">
+        <dc:Bounds x="1155" y="500" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w2_di" bpmnElement="w2">
+        <dc:Bounds x="1325" y="500" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e2_di" bpmnElement="e2">
+        <dc:Bounds x="1537" y="512" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="p21_f1_di" bpmnElement="p21_f1">
+        <di:waypoint x="213" y="110" />
+        <di:waypoint x="305" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f2_di" bpmnElement="p21_f2">
+        <di:waypoint x="425" y="110" />
+        <di:waypoint x="450" y="110" />
+        <di:waypoint x="450" y="370" />
+        <di:waypoint x="475" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f3_di" bpmnElement="p21_f3">
+        <di:waypoint x="595" y="370" />
+        <di:waypoint x="620" y="370" />
+        <di:waypoint x="620" y="110" />
+        <di:waypoint x="680" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f4_di" bpmnElement="p21_f4">
+        <di:waypoint x="705" y="135" />
+        <di:waypoint x="705" y="210" />
+        <di:waypoint x="815" y="210" />
+        <bpmndi:BPMNLabel><dc:Bounds x="711" y="192" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f5_di" bpmnElement="p21_f5">
+        <di:waypoint x="935" y="210" />
+        <di:waypoint x="1027" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f6_di" bpmnElement="p21_f6">
+        <di:waypoint x="705" y="135" />
+        <di:waypoint x="705" y="370" />
+        <di:waypoint x="815" y="370" />
+        <bpmndi:BPMNLabel><dc:Bounds x="711" y="352" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f7_di" bpmnElement="p21_f7">
+        <di:waypoint x="935" y="370" />
+        <di:waypoint x="960" y="370" />
+        <di:waypoint x="960" y="110" />
+        <di:waypoint x="985" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f8_di" bpmnElement="p21_f8">
+        <di:waypoint x="1105" y="110" />
+        <di:waypoint x="1130" y="110" />
+        <di:waypoint x="1130" y="530" />
+        <di:waypoint x="1155" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f9_di" bpmnElement="p21_f9">
+        <di:waypoint x="1275" y="530" />
+        <di:waypoint x="1325" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p21_f10_di" bpmnElement="p21_f10">
+        <di:waypoint x="1445" y="530" />
+        <di:waypoint x="1537" y="530" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

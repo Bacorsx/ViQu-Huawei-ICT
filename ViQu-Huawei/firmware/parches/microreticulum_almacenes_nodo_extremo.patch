@@ -1,0 +1,30 @@
+diff --git a/src/microReticulum/Transport.cpp b/src/microReticulum/Transport.cpp
+index 89b5238..a63c8b4 100644
+--- a/src/microReticulum/Transport.cpp
++++ b/src/microReticulum/Transport.cpp
+@@ -377,9 +377,10 @@ DestinationEntry empty_destination_entry;
+ 	//p thread.start()
+ 
+ 	// Load transport-related data
+-	if (Reticulum::transport_enabled()) {
+-		INFO("Transport mode is enabled");
+-
++	// PARCHE edgeiot: los almacenes de rutas, destinos conocidos y hashes se inician
++	// también en nodos sin transporte (extremos). Sin esto, un nodo extremo no puede
++	// recordar la identidad del destino ni la ruta aprendida por solicitud de ruta.
++	{
+ 		// Read in path table
+ 		//read_path_table();
+ #if defined(RNS_USE_FS) && RNS_PERSIST_PATHS
+@@ -433,6 +434,11 @@ DestinationEntry empty_destination_entry;
+ 		}
+ #endif // RNS_USE_FS && RNS_PERSIST_HASHLIST
+ 
++	}
++
++	if (Reticulum::transport_enabled()) {
++		INFO("Transport mode is enabled");
++
+ 		// CBA The following write and clean is very resource intensive so skip at startup
+ 		// and let a later (optimized) scheduled write and clean take care of it.
+ 		// Write path table back and clean caches in case any entries are invalid

@@ -1,0 +1,17 @@
+{
+  "_ayuda": "Copia este archivo como credenciales.json en esta misma carpeta y pega tus claves. credenciales.json NO se sube a git. Detalle en docs/CREDENCIALES.md",
+  "dmc": {
+    "usuario": "tu-correo@ejemplo.cl",
+    "token": "PEGAR_AQUI_TU_APIKEY_DE_LA_DMC"
+  },
+  "open_meteo": {
+    "apikey": ""
+  },
+  "postgres": {
+    "url": "postgresql://vigia_huawei:CLAVE@127.0.0.1:5432/viqu_huawei",
+    "url_prueba": "postgresql://vigia_huawei:CLAVE@127.0.0.1:5432/viqu_huawei_prueba",
+    "superusuario": "postgres",
+    "superusuario_clave": "",
+    "servicio": "postgresql-17"
+  }
+}

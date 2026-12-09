@@ -1,0 +1,2643 @@
+{
+ "fase": "piloto",
+ "generado": "2026-11-12T23:23:00+00:00",
+ "supuestos": {
+  "lora": {
+   "frecuencia_mhz": 915.0,
+   "ancho_banda_khz": 125,
+   "sf": 10,
+   "cr": 5,
+   "potencia_dbm": 17,
+   "ganancia_antena_dbi": 3.0,
+   "perdida_cable_db": 0.5
+  },
+  "red": {
+   "margen_min_db": 10.0,
+   "saltos_max": 3,
+   "distancia_max_km": 25.0,
+   "radio_candidatos_km": 15.0,
+   "celda_candidatos_m": 300.0,
+   "candidatos_max": 60,
+   "antena": {
+    "sensor": {
+     "altura_m": 3.0,
+     "ganancia_dbi": 3.0
+    },
+    "relay": {
+     "altura_m": 6.0,
+     "ganancia_dbi": 5.0
+    },
+    "gateway": {
+     "altura_m": 6.0,
+     "ganancia_dbi": 5.0
+    }
+   }
+  },
+  "metodo": "Deygout (ITU-R P.526) sobre Copernicus GLO-30"
+ },
+ "central": {
+  "nombre": "Central (INACAP La Serena)",
+  "lat": -29.9063735,
+  "lon": -71.2669885
+ },
+ "gateways": [
+  {
+   "id": 0,
+   "rol": "gateway",
+   "nombre": "GW Edge (Cerro Grande, 513 m)",
+   "lat": -29.938475,
+   "lon": -71.223505,
+   "cota_m": 513
+  }
+ ],
+ "repetidores": [
+  {
+   "lat": -29.9069667,
+   "lon": -71.1108381,
+   "cota_m": 581.0,
+   "nombre": "N02 Repetidor (Cerro Rosario)",
+   "rol": "relay",
+   "id": 2,
+   "via": [],
+   "gateway": 0
+  }
+ ],
+ "sensores": [
+  {
+   "id": 1,
+   "nombre": "N01 Sensor Q. Santa Gracia · aguas arriba (Valle Lambert)",
+   "lat": -29.852686,
+   "lon": -71.121605,
+   "quebrada": "Quebrada Santa Gracia",
+   "posicion": "cabecera",
+   "ilustrativo": false,
+   "rol": "sensor",
+   "cota_m": 180
+  },
+  {
+   "id": 3,
+   "nombre": "N03 Sensor Q. Santa Gracia · salida (Islón)",
+   "lat": -29.893974,
+   "lon": -71.170437,
+   "quebrada": "Quebrada Santa Gracia",
+   "posicion": "salida",
+   "ilustrativo": false,
+   "rol": "sensor",
+   "cota_m": 88
+  }
+ ],
+ "enlaces": [
+  {
+   "a": 0,
+   "b": 2,
+   "d_km": 11.41,
+   "perdida_db": 1.7,
+   "linea_de_vista": false,
+   "rssi_dbm": -88.5,
+   "snr_db": 28.5,
+   "margen_db": 43.5,
+   "usado": true,
+   "cerrado": true,
+   "perfil": [
+    {
+     "km": 0.0,
+     "terreno_m": 516.0,
+     "linea_m": 522.0,
+     "fresnel_inf_m": 522.0
+    },
+    {
+     "km": 0.15,
+     "terreno_m": 501.1,
+     "linea_m": 523.0,
+     "fresnel_inf_m": 518.8
+    },
+    {
+     "km": 0.3,
+     "terreno_m": 438.9,
+     "linea_m": 523.9,
+     "fresnel_inf_m": 518.0
+    },
+    {
+     "km": 0.42,
+     "terreno_m": 374.1,
+     "linea_m": 524.6,
+     "fresnel_inf_m": 517.7
+    },
+    {
+     "km": 0.57,
+     "terreno_m": 316.5,
+     "linea_m": 525.6,
+     "fresnel_inf_m": 517.6
+    },
+    {
+     "km": 0.721,
+     "terreno_m": 255.4,
+     "linea_m": 526.5,
+     "fresnel_inf_m": 517.6
+    },
+    {
+     "km": 0.841,
+     "terreno_m": 227.7,
+     "linea_m": 527.3,
+     "fresnel_inf_m": 517.7
+    },
+    {
+     "km": 0.991,
+     "terreno_m": 204.7,
+     "linea_m": 528.2,
+     "fresnel_inf_m": 517.9
+    },
+    {
+     "km": 1.141,
+     "terreno_m": 183.6,
+     "linea_m": 529.2,
+     "fresnel_inf_m": 518.1
+    },
+    {
+     "km": 1.291,
+     "terreno_m": 181.6,
+     "linea_m": 530.1,
+     "fresnel_inf_m": 518.5
+    },
+    {
+     "km": 1.441,
+     "terreno_m": 162.0,
+     "linea_m": 531.0,
+     "fresnel_inf_m": 518.8
+    },
+    {
+     "km": 1.561,
+     "terreno_m": 168.9,
+     "linea_m": 531.8,
+     "fresnel_inf_m": 519.2
+    },
+    {
+     "km": 1.711,
+     "terreno_m": 159.6,
+     "linea_m": 532.7,
+     "fresnel_inf_m": 519.6
+    },
+    {
+     "km": 1.862,
+     "terreno_m": 149.6,
+     "linea_m": 533.7,
+     "fresnel_inf_m": 520.1
+    },
+    {
+     "km": 1.982,
+     "terreno_m": 150.1,
+     "linea_m": 534.4,
+     "fresnel_inf_m": 520.5
+    },
+    {
+     "km": 2.132,
+     "terreno_m": 150.7,
+     "linea_m": 535.4,
+     "fresnel_inf_m": 521.1
+    },
+    {
+     "km": 2.282,
+     "terreno_m": 150.5,
+     "linea_m": 536.3,
+     "fresnel_inf_m": 521.6
+    },
+    {
+     "km": 2.432,
+     "terreno_m": 149.9,
+     "linea_m": 537.2,
+     "fresnel_inf_m": 522.2
+    },
+    {
+     "km": 2.582,
+     "terreno_m": 150.1,
+     "linea_m": 538.2,
+     "fresnel_inf_m": 522.8
+    },
+    {
+     "km": 2.702,
+     "terreno_m": 151.3,
+     "linea_m": 538.9,
+     "fresnel_inf_m": 523.3
+    },
+    {
+     "km": 2.852,
+     "terreno_m": 152.3,
+     "linea_m": 539.9,
+     "fresnel_inf_m": 524.0
+    },
+    {
+     "km": 3.002,
+     "terreno_m": 151.4,
+     "linea_m": 540.8,
+     "fresnel_inf_m": 524.7
+    },
+    {
+     "km": 3.123,
+     "terreno_m": 152.1,
+     "linea_m": 541.6,
+     "fresnel_inf_m": 525.2
+    },
+    {
+     "km": 3.273,
+     "terreno_m": 153.5,
+     "linea_m": 542.5,
+     "fresnel_inf_m": 525.9
+    },
+    {
+     "km": 3.423,
+     "terreno_m": 153.8,
+     "linea_m": 543.4,
+     "fresnel_inf_m": 526.6
+    },
+    {
+     "km": 3.573,
+     "terreno_m": 154.6,
+     "linea_m": 544.4,
+     "fresnel_inf_m": 527.4
+    },
+    {
+     "km": 3.723,
+     "terreno_m": 154.5,
+     "linea_m": 545.3,
+     "fresnel_inf_m": 528.1
+    },
+    {
+     "km": 3.843,
+     "terreno_m": 154.9,
+     "linea_m": 546.1,
+     "fresnel_inf_m": 528.7
+    },
+    {
+     "km": 3.993,
+     "terreno_m": 155.4,
+     "linea_m": 547.0,
+     "fresnel_inf_m": 529.5
+    },
+    {
+     "km": 4.143,
+     "terreno_m": 156.1,
+     "linea_m": 548.0,
+     "fresnel_inf_m": 530.3
+    },
+    {
+     "km": 4.263,
+     "terreno_m": 158.0,
+     "linea_m": 548.7,
+     "fresnel_inf_m": 530.9
+    },
+    {
+     "km": 4.414,
+     "terreno_m": 157.4,
+     "linea_m": 549.6,
+     "fresnel_inf_m": 531.8
+    },
+    {
+     "km": 4.564,
+     "terreno_m": 158.2,
+     "linea_m": 550.6,
+     "fresnel_inf_m": 532.6
+    },
+    {
+     "km": 4.714,
+     "terreno_m": 159.8,
+     "linea_m": 551.5,
+     "fresnel_inf_m": 533.5
+    },
+    {
+     "km": 4.864,
+     "terreno_m": 145.4,
+     "linea_m": 552.5,
+     "fresnel_inf_m": 534.3
+    },
+    {
+     "km": 4.984,
+     "terreno_m": 114.9,
+     "linea_m": 553.2,
+     "fresnel_inf_m": 535.0
+    },
+    {
+     "km": 5.134,
+     "terreno_m": 103.3,
+     "linea_m": 554.2,
+     "fresnel_inf_m": 535.9
+    },
+    {
+     "km": 5.284,
+     "terreno_m": 101.1,
+     "linea_m": 555.1,
+     "fresnel_inf_m": 536.8
+    },
+    {
+     "km": 5.404,
+     "terreno_m": 102.1,
+     "linea_m": 555.8,
+     "fresnel_inf_m": 537.5
+    },
+    {
+     "km": 5.555,
+     "terreno_m": 79.1,
+     "linea_m": 556.8,
+     "fresnel_inf_m": 538.4
+    },
+    {
+     "km": 5.705,
+     "terreno_m": 80.4,
+     "linea_m": 557.7,
+     "fresnel_inf_m": 539.4
+    },
+    {
+     "km": 5.855,
+     "terreno_m": 79.9,
+     "linea_m": 558.7,
+     "fresnel_inf_m": 540.3
+    },
+    {
+     "km": 6.005,
+     "terreno_m": 78.6,
+     "linea_m": 559.6,
+     "fresnel_inf_m": 541.3
+    },
+    {
+     "km": 6.125,
+     "terreno_m": 80.8,
+     "linea_m": 560.4,
+     "fresnel_inf_m": 542.1
+    },
+    {
+     "km": 6.275,
+     "terreno_m": 82.7,
+     "linea_m": 561.3,
+     "fresnel_inf_m": 543.0
+    },
+    {
+     "km": 6.425,
+     "terreno_m": 83.4,
+     "linea_m": 562.2,
+     "fresnel_inf_m": 544.0
+    },
+    {
+     "km": 6.545,
+     "terreno_m": 84.4,
+     "linea_m": 563.0,
+     "fresnel_inf_m": 544.8
+    },
+    {
+     "km": 6.695,
+     "terreno_m": 85.6,
+     "linea_m": 563.9,
+     "fresnel_inf_m": 545.9
+    },
+    {
+     "km": 6.846,
+     "terreno_m": 100.5,
+     "linea_m": 564.9,
+     "fresnel_inf_m": 546.9
+    },
+    {
+     "km": 6.996,
+     "terreno_m": 109.5,
+     "linea_m": 565.8,
+     "fresnel_inf_m": 547.9
+    },
+    {
+     "km": 7.146,
+     "terreno_m": 111.5,
+     "linea_m": 566.7,
+     "fresnel_inf_m": 549.0
+    },
+    {
+     "km": 7.266,
+     "terreno_m": 111.9,
+     "linea_m": 567.5,
+     "fresnel_inf_m": 549.8
+    },
+    {
+     "km": 7.416,
+     "terreno_m": 112.4,
+     "linea_m": 568.4,
+     "fresnel_inf_m": 550.9
+    },
+    {
+     "km": 7.566,
+     "terreno_m": 113.9,
+     "linea_m": 569.4,
+     "fresnel_inf_m": 552.0
+    },
+    {
+     "km": 7.686,
+     "terreno_m": 114.9,
+     "linea_m": 570.1,
+     "fresnel_inf_m": 552.9
+    },
+    {
+     "km": 7.836,
+     "terreno_m": 135.4,
+     "linea_m": 571.1,
+     "fresnel_inf_m": 554.0
+    },
+    {
+     "km": 7.986,
+     "terreno_m": 179.2,
+     "linea_m": 572.0,
+     "fresnel_inf_m": 555.2
+    },
+    {
+     "km": 8.137,
+     "terreno_m": 184.6,
+     "linea_m": 572.9,
+     "fresnel_inf_m": 556.3
+    },
+    {
+     "km": 8.287,
+     "terreno_m": 196.2,
+     "linea_m": 573.9,
+     "fresnel_inf_m": 557.5
+    },
+    {
+     "km": 8.407,
+     "terreno_m": 202.9,
+     "linea_m": 574.6,
+     "fresnel_inf_m": 558.5
+    },
+    {
+     "km": 8.557,
+     "terreno_m": 224.1,
+     "linea_m": 575.6,
+     "fresnel_inf_m": 559.7
+    },
+    {
+     "km": 8.707,
+     "terreno_m": 218.7,
+     "linea_m": 576.5,
+     "fresnel_inf_m": 560.9
+    },
+    {
+     "km": 8.827,
+     "terreno_m": 224.9,
+     "linea_m": 577.3,
+     "fresnel_inf_m": 561.9
+    },
+    {
+     "km": 8.977,
+     "terreno_m": 280.4,
+     "linea_m": 578.2,
+     "fresnel_inf_m": 563.2
+    },
+    {
+     "km": 9.127,
+     "terreno_m": 289.6,
+     "linea_m": 579.1,
+     "fresnel_inf_m": 564.5
+    },
+    {
+     "km": 9.278,
+     "terreno_m": 354.0,
+     "linea_m": 580.1,
+     "fresnel_inf_m": 565.8
+    },
+    {
+     "km": 9.428,
+     "terreno_m": 351.9,
+     "linea_m": 581.0,
+     "fresnel_inf_m": 567.1
+    },
+    {
+     "km": 9.548,
+     "terreno_m": 377.1,
+     "linea_m": 581.8,
+     "fresnel_inf_m": 568.2
+    },
+    {
+     "km": 9.698,
+     "terreno_m": 427.5,
+     "linea_m": 582.7,
+     "fresnel_inf_m": 569.6
+    },
+    {
+     "km": 9.848,
+     "terreno_m": 442.5,
+     "linea_m": 583.7,
+     "fresnel_inf_m": 571.0
+    },
+    {
+     "km": 9.968,
+     "terreno_m": 431.7,
+     "linea_m": 584.4,
+     "fresnel_inf_m": 572.2
+    },
+    {
+     "km": 10.118,
+     "terreno_m": 419.6,
+     "linea_m": 585.3,
+     "fresnel_inf_m": 573.7
+    },
+    {
+     "km": 10.268,
+     "terreno_m": 397.2,
+     "linea_m": 586.3,
+     "fresnel_inf_m": 575.3
+    },
+    {
+     "km": 10.418,
+     "terreno_m": 452.2,
+     "linea_m": 587.2,
+     "fresnel_inf_m": 576.9
+    },
+    {
+     "km": 10.569,
+     "terreno_m": 453.8,
+     "linea_m": 588.2,
+     "fresnel_inf_m": 578.6
+    },
+    {
+     "km": 10.689,
+     "terreno_m": 453.8,
+     "linea_m": 588.9,
+     "fresnel_inf_m": 580.0
+    },
+    {
+     "km": 10.839,
+     "terreno_m": 415.1,
+     "linea_m": 589.9,
+     "fresnel_inf_m": 581.9
+    },
+    {
+     "km": 10.989,
+     "terreno_m": 400.6,
+     "linea_m": 590.8,
+     "fresnel_inf_m": 583.9
+    },
+    {
+     "km": 11.109,
+     "terreno_m": 440.0,
+     "linea_m": 591.5,
+     "fresnel_inf_m": 585.7
+    },
+    {
+     "km": 11.259,
+     "terreno_m": 513.6,
+     "linea_m": 592.5,
+     "fresnel_inf_m": 588.3
+    },
+    {
+     "km": 11.409,
+     "terreno_m": 587.4,
+     "linea_m": 593.4,
+     "fresnel_inf_m": 593.4
+    }
+   ],
+   "despeje_fresnel": 3.14
+  },
+  {
+   "a": 0,
+   "b": 1,
+   "d_km": 13.69,
+   "perdida_db": 1.2,
+   "linea_de_vista": false,
+   "rssi_dbm": -91.6,
+   "snr_db": 25.4,
+   "margen_db": 40.4,
+   "usado": true,
+   "cerrado": true,
+   "perfil": [
+    {
+     "km": 0.0,
+     "terreno_m": 516.0,
+     "linea_m": 522.0,
+     "fresnel_inf_m": 522.0
+    },
+    {
+     "km": 0.18,
+     "terreno_m": 506.1,
+     "linea_m": 517.6,
+     "fresnel_inf_m": 513.0
+    },
+    {
+     "km": 0.33,
+     "terreno_m": 428.1,
+     "linea_m": 513.8,
+     "fresnel_inf_m": 507.7
+    },
+    {
+     "km": 0.51,
+     "terreno_m": 345.6,
+     "linea_m": 509.4,
+     "fresnel_inf_m": 501.8
+    },
+    {
+     "km": 0.691,
+     "terreno_m": 267.2,
+     "linea_m": 504.9,
+     "fresnel_inf_m": 496.1
+    },
+    {
+     "km": 0.841,
+     "terreno_m": 242.1,
+     "linea_m": 501.2,
+     "fresnel_inf_m": 491.5
+    },
+    {
+     "km": 1.021,
+     "terreno_m": 190.8,
+     "linea_m": 496.7,
+     "fresnel_inf_m": 486.2
+    },
+    {
+     "km": 1.201,
+     "terreno_m": 163.2,
+     "linea_m": 492.3,
+     "fresnel_inf_m": 480.9
+    },
+    {
+     "km": 1.381,
+     "terreno_m": 148.4,
+     "linea_m": 487.8,
+     "fresnel_inf_m": 475.7
+    },
+    {
+     "km": 1.531,
+     "terreno_m": 147.1,
+     "linea_m": 484.1,
+     "fresnel_inf_m": 471.4
+    },
+    {
+     "km": 1.712,
+     "terreno_m": 136.8,
+     "linea_m": 479.6,
+     "fresnel_inf_m": 466.3
+    },
+    {
+     "km": 1.892,
+     "terreno_m": 142.0,
+     "linea_m": 475.2,
+     "fresnel_inf_m": 461.3
+    },
+    {
+     "km": 2.042,
+     "terreno_m": 141.5,
+     "linea_m": 471.5,
+     "fresnel_inf_m": 457.1
+    },
+    {
+     "km": 2.222,
+     "terreno_m": 142.6,
+     "linea_m": 467.0,
+     "fresnel_inf_m": 452.2
+    },
+    {
+     "km": 2.402,
+     "terreno_m": 142.4,
+     "linea_m": 462.5,
+     "fresnel_inf_m": 447.2
+    },
+    {
+     "km": 2.582,
+     "terreno_m": 142.7,
+     "linea_m": 458.1,
+     "fresnel_inf_m": 442.3
+    },
+    {
+     "km": 2.733,
+     "terreno_m": 143.3,
+     "linea_m": 454.4,
+     "fresnel_inf_m": 438.3
+    },
+    {
+     "km": 2.913,
+     "terreno_m": 144.1,
+     "linea_m": 449.9,
+     "fresnel_inf_m": 433.4
+    },
+    {
+     "km": 3.093,
+     "terreno_m": 143.9,
+     "linea_m": 445.4,
+     "fresnel_inf_m": 428.6
+    },
+    {
+     "km": 3.243,
+     "terreno_m": 144.0,
+     "linea_m": 441.7,
+     "fresnel_inf_m": 424.6
+    },
+    {
+     "km": 3.423,
+     "terreno_m": 143.5,
+     "linea_m": 437.2,
+     "fresnel_inf_m": 419.8
+    },
+    {
+     "km": 3.603,
+     "terreno_m": 143.5,
+     "linea_m": 432.8,
+     "fresnel_inf_m": 415.1
+    },
+    {
+     "km": 3.753,
+     "terreno_m": 143.9,
+     "linea_m": 429.1,
+     "fresnel_inf_m": 411.1
+    },
+    {
+     "km": 3.934,
+     "terreno_m": 133.7,
+     "linea_m": 424.6,
+     "fresnel_inf_m": 406.4
+    },
+    {
+     "km": 4.114,
+     "terreno_m": 80.9,
+     "linea_m": 420.1,
+     "fresnel_inf_m": 401.7
+    },
+    {
+     "km": 4.264,
+     "terreno_m": 70.9,
+     "linea_m": 416.4,
+     "fresnel_inf_m": 397.8
+    },
+    {
+     "km": 4.444,
+     "terreno_m": 57.1,
+     "linea_m": 412.0,
+     "fresnel_inf_m": 393.1
+    },
+    {
+     "km": 4.624,
+     "terreno_m": 57.8,
+     "linea_m": 407.5,
+     "fresnel_inf_m": 388.5
+    },
+    {
+     "km": 4.804,
+     "terreno_m": 57.5,
+     "linea_m": 403.0,
+     "fresnel_inf_m": 383.9
+    },
+    {
+     "km": 4.955,
+     "terreno_m": 59.6,
+     "linea_m": 399.3,
+     "fresnel_inf_m": 380.0
+    },
+    {
+     "km": 5.135,
+     "terreno_m": 56.4,
+     "linea_m": 394.9,
+     "fresnel_inf_m": 375.4
+    },
+    {
+     "km": 5.315,
+     "terreno_m": 57.8,
+     "linea_m": 390.4,
+     "fresnel_inf_m": 370.8
+    },
+    {
+     "km": 5.465,
+     "terreno_m": 61.6,
+     "linea_m": 386.7,
+     "fresnel_inf_m": 367.0
+    },
+    {
+     "km": 5.645,
+     "terreno_m": 64.6,
+     "linea_m": 382.2,
+     "fresnel_inf_m": 362.4
+    },
+    {
+     "km": 5.825,
+     "terreno_m": 69.6,
+     "linea_m": 377.8,
+     "fresnel_inf_m": 357.9
+    },
+    {
+     "km": 6.006,
+     "terreno_m": 75.4,
+     "linea_m": 373.3,
+     "fresnel_inf_m": 353.4
+    },
+    {
+     "km": 6.156,
+     "terreno_m": 83.3,
+     "linea_m": 369.6,
+     "fresnel_inf_m": 349.6
+    },
+    {
+     "km": 6.336,
+     "terreno_m": 121.0,
+     "linea_m": 365.1,
+     "fresnel_inf_m": 345.1
+    },
+    {
+     "km": 6.516,
+     "terreno_m": 145.3,
+     "linea_m": 360.7,
+     "fresnel_inf_m": 340.6
+    },
+    {
+     "km": 6.666,
+     "terreno_m": 110.6,
+     "linea_m": 356.9,
+     "fresnel_inf_m": 336.8
+    },
+    {
+     "km": 6.846,
+     "terreno_m": 98.2,
+     "linea_m": 352.5,
+     "fresnel_inf_m": 332.4
+    },
+    {
+     "km": 7.027,
+     "terreno_m": 89.8,
+     "linea_m": 348.0,
+     "fresnel_inf_m": 327.9
+    },
+    {
+     "km": 7.177,
+     "terreno_m": 102.8,
+     "linea_m": 344.3,
+     "fresnel_inf_m": 324.2
+    },
+    {
+     "km": 7.357,
+     "terreno_m": 132.0,
+     "linea_m": 339.8,
+     "fresnel_inf_m": 319.8
+    },
+    {
+     "km": 7.537,
+     "terreno_m": 117.6,
+     "linea_m": 335.4,
+     "fresnel_inf_m": 315.4
+    },
+    {
+     "km": 7.687,
+     "terreno_m": 147.4,
+     "linea_m": 331.7,
+     "fresnel_inf_m": 311.7
+    },
+    {
+     "km": 7.867,
+     "terreno_m": 154.2,
+     "linea_m": 327.2,
+     "fresnel_inf_m": 307.3
+    },
+    {
+     "km": 8.047,
+     "terreno_m": 155.9,
+     "linea_m": 322.7,
+     "fresnel_inf_m": 302.9
+    },
+    {
+     "km": 8.228,
+     "terreno_m": 157.2,
+     "linea_m": 318.3,
+     "fresnel_inf_m": 298.6
+    },
+    {
+     "km": 8.378,
+     "terreno_m": 159.1,
+     "linea_m": 314.6,
+     "fresnel_inf_m": 295.0
+    },
+    {
+     "km": 8.558,
+     "terreno_m": 163.4,
+     "linea_m": 310.1,
+     "fresnel_inf_m": 290.6
+    },
+    {
+     "km": 8.738,
+     "terreno_m": 167.6,
+     "linea_m": 305.6,
+     "fresnel_inf_m": 286.3
+    },
+    {
+     "km": 8.888,
+     "terreno_m": 169.1,
+     "linea_m": 301.9,
+     "fresnel_inf_m": 282.7
+    },
+    {
+     "km": 9.068,
+     "terreno_m": 169.4,
+     "linea_m": 297.5,
+     "fresnel_inf_m": 278.4
+    },
+    {
+     "km": 9.249,
+     "terreno_m": 170.2,
+     "linea_m": 293.0,
+     "fresnel_inf_m": 274.2
+    },
+    {
+     "km": 9.429,
+     "terreno_m": 184.3,
+     "linea_m": 288.5,
+     "fresnel_inf_m": 269.9
+    },
+    {
+     "km": 9.579,
+     "terreno_m": 192.9,
+     "linea_m": 284.8,
+     "fresnel_inf_m": 266.4
+    },
+    {
+     "km": 9.759,
+     "terreno_m": 173.9,
+     "linea_m": 280.4,
+     "fresnel_inf_m": 262.2
+    },
+    {
+     "km": 9.939,
+     "terreno_m": 148.0,
+     "linea_m": 275.9,
+     "fresnel_inf_m": 258.0
+    },
+    {
+     "km": 10.089,
+     "terreno_m": 163.6,
+     "linea_m": 272.2,
+     "fresnel_inf_m": 254.5
+    },
+    {
+     "km": 10.27,
+     "terreno_m": 155.5,
+     "linea_m": 267.7,
+     "fresnel_inf_m": 250.3
+    },
+    {
+     "km": 10.45,
+     "terreno_m": 174.4,
+     "linea_m": 263.2,
+     "fresnel_inf_m": 246.2
+    },
+    {
+     "km": 10.6,
+     "terreno_m": 188.7,
+     "linea_m": 259.5,
+     "fresnel_inf_m": 242.7
+    },
+    {
+     "km": 10.78,
+     "terreno_m": 192.9,
+     "linea_m": 255.1,
+     "fresnel_inf_m": 238.6
+    },
+    {
+     "km": 10.96,
+     "terreno_m": 196.9,
+     "linea_m": 250.6,
+     "fresnel_inf_m": 234.5
+    },
+    {
+     "km": 11.11,
+     "terreno_m": 199.4,
+     "linea_m": 246.9,
+     "fresnel_inf_m": 231.2
+    },
+    {
+     "km": 11.29,
+     "terreno_m": 201.6,
+     "linea_m": 242.4,
+     "fresnel_inf_m": 227.1
+    },
+    {
+     "km": 11.471,
+     "terreno_m": 196.8,
+     "linea_m": 238.0,
+     "fresnel_inf_m": 223.1
+    },
+    {
+     "km": 11.651,
+     "terreno_m": 193.0,
+     "linea_m": 233.5,
+     "fresnel_inf_m": 219.2
+    },
+    {
+     "km": 11.801,
+     "terreno_m": 193.6,
+     "linea_m": 229.8,
+     "fresnel_inf_m": 215.9
+    },
+    {
+     "km": 11.981,
+     "terreno_m": 194.6,
+     "linea_m": 225.3,
+     "fresnel_inf_m": 212.0
+    },
+    {
+     "km": 12.161,
+     "terreno_m": 195.3,
+     "linea_m": 220.9,
+     "fresnel_inf_m": 208.2
+    },
+    {
+     "km": 12.311,
+     "terreno_m": 198.5,
+     "linea_m": 217.1,
+     "fresnel_inf_m": 205.0
+    },
+    {
+     "km": 12.492,
+     "terreno_m": 193.7,
+     "linea_m": 212.7,
+     "fresnel_inf_m": 201.3
+    },
+    {
+     "km": 12.672,
+     "terreno_m": 187.2,
+     "linea_m": 208.2,
+     "fresnel_inf_m": 197.7
+    },
+    {
+     "km": 12.852,
+     "terreno_m": 169.8,
+     "linea_m": 203.8,
+     "fresnel_inf_m": 194.1
+    },
+    {
+     "km": 13.002,
+     "terreno_m": 172.3,
+     "linea_m": 200.0,
+     "fresnel_inf_m": 191.2
+    },
+    {
+     "km": 13.182,
+     "terreno_m": 174.5,
+     "linea_m": 195.6,
+     "fresnel_inf_m": 188.0
+    },
+    {
+     "km": 13.362,
+     "terreno_m": 176.9,
+     "linea_m": 191.1,
+     "fresnel_inf_m": 185.0
+    },
+    {
+     "km": 13.513,
+     "terreno_m": 178.2,
+     "linea_m": 187.4,
+     "fresnel_inf_m": 182.8
+    },
+    {
+     "km": 13.693,
+     "terreno_m": 179.9,
+     "linea_m": 182.9,
+     "fresnel_inf_m": 182.9
+    }
+   ],
+   "despeje_fresnel": 0.93
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "d_km": 7.12,
+   "perdida_db": 26.6,
+   "linea_de_vista": false,
+   "rssi_dbm": -111.3,
+   "snr_db": 5.7,
+   "margen_db": 20.7,
+   "usado": true,
+   "cerrado": true,
+   "perfil": [
+    {
+     "km": 0.0,
+     "terreno_m": 516.0,
+     "linea_m": 522.0,
+     "fresnel_inf_m": 522.0
+    },
+    {
+     "km": 0.09,
+     "terreno_m": 516.0,
+     "linea_m": 516.6,
+     "fresnel_inf_m": 513.3
+    },
+    {
+     "km": 0.18,
+     "terreno_m": 506.0,
+     "linea_m": 511.1,
+     "fresnel_inf_m": 506.5
+    },
+    {
+     "km": 0.27,
+     "terreno_m": 457.5,
+     "linea_m": 505.6,
+     "fresnel_inf_m": 500.1
+    },
+    {
+     "km": 0.36,
+     "terreno_m": 419.6,
+     "linea_m": 500.2,
+     "fresnel_inf_m": 493.8
+    },
+    {
+     "km": 0.45,
+     "terreno_m": 380.2,
+     "linea_m": 494.7,
+     "fresnel_inf_m": 487.7
+    },
+    {
+     "km": 0.54,
+     "terreno_m": 327.3,
+     "linea_m": 489.3,
+     "fresnel_inf_m": 481.6
+    },
+    {
+     "km": 0.631,
+     "terreno_m": 292.8,
+     "linea_m": 483.8,
+     "fresnel_inf_m": 475.6
+    },
+    {
+     "km": 0.721,
+     "terreno_m": 256.7,
+     "linea_m": 478.3,
+     "fresnel_inf_m": 469.6
+    },
+    {
+     "km": 0.811,
+     "terreno_m": 246.2,
+     "linea_m": 472.9,
+     "fresnel_inf_m": 463.7
+    },
+    {
+     "km": 0.901,
+     "terreno_m": 222.8,
+     "linea_m": 467.4,
+     "fresnel_inf_m": 457.8
+    },
+    {
+     "km": 0.991,
+     "terreno_m": 196.9,
+     "linea_m": 462.0,
+     "fresnel_inf_m": 451.9
+    },
+    {
+     "km": 1.081,
+     "terreno_m": 178.4,
+     "linea_m": 456.5,
+     "fresnel_inf_m": 446.1
+    },
+    {
+     "km": 1.171,
+     "terreno_m": 168.1,
+     "linea_m": 451.0,
+     "fresnel_inf_m": 440.3
+    },
+    {
+     "km": 1.231,
+     "terreno_m": 156.6,
+     "linea_m": 447.4,
+     "fresnel_inf_m": 436.4
+    },
+    {
+     "km": 1.321,
+     "terreno_m": 152.6,
+     "linea_m": 441.9,
+     "fresnel_inf_m": 430.7
+    },
+    {
+     "km": 1.411,
+     "terreno_m": 147.0,
+     "linea_m": 436.5,
+     "fresnel_inf_m": 424.9
+    },
+    {
+     "km": 1.501,
+     "terreno_m": 146.1,
+     "linea_m": 431.0,
+     "fresnel_inf_m": 419.2
+    },
+    {
+     "km": 1.591,
+     "terreno_m": 145.0,
+     "linea_m": 425.6,
+     "fresnel_inf_m": 413.5
+    },
+    {
+     "km": 1.682,
+     "terreno_m": 138.7,
+     "linea_m": 420.1,
+     "fresnel_inf_m": 407.8
+    },
+    {
+     "km": 1.772,
+     "terreno_m": 134.0,
+     "linea_m": 414.6,
+     "fresnel_inf_m": 402.1
+    },
+    {
+     "km": 1.862,
+     "terreno_m": 141.2,
+     "linea_m": 409.2,
+     "fresnel_inf_m": 396.4
+    },
+    {
+     "km": 1.952,
+     "terreno_m": 140.6,
+     "linea_m": 403.7,
+     "fresnel_inf_m": 390.8
+    },
+    {
+     "km": 2.042,
+     "terreno_m": 140.7,
+     "linea_m": 398.3,
+     "fresnel_inf_m": 385.2
+    },
+    {
+     "km": 2.132,
+     "terreno_m": 140.7,
+     "linea_m": 392.8,
+     "fresnel_inf_m": 379.5
+    },
+    {
+     "km": 2.222,
+     "terreno_m": 141.8,
+     "linea_m": 387.3,
+     "fresnel_inf_m": 373.9
+    },
+    {
+     "km": 2.312,
+     "terreno_m": 142.8,
+     "linea_m": 381.9,
+     "fresnel_inf_m": 368.3
+    },
+    {
+     "km": 2.402,
+     "terreno_m": 141.5,
+     "linea_m": 376.4,
+     "fresnel_inf_m": 362.7
+    },
+    {
+     "km": 2.492,
+     "terreno_m": 142.0,
+     "linea_m": 371.0,
+     "fresnel_inf_m": 357.1
+    },
+    {
+     "km": 2.582,
+     "terreno_m": 141.9,
+     "linea_m": 365.5,
+     "fresnel_inf_m": 351.6
+    },
+    {
+     "km": 2.672,
+     "terreno_m": 142.8,
+     "linea_m": 360.0,
+     "fresnel_inf_m": 346.0
+    },
+    {
+     "km": 2.763,
+     "terreno_m": 142.2,
+     "linea_m": 354.6,
+     "fresnel_inf_m": 340.5
+    },
+    {
+     "km": 2.853,
+     "terreno_m": 142.7,
+     "linea_m": 349.1,
+     "fresnel_inf_m": 334.9
+    },
+    {
+     "km": 2.943,
+     "terreno_m": 142.7,
+     "linea_m": 343.7,
+     "fresnel_inf_m": 329.4
+    },
+    {
+     "km": 3.033,
+     "terreno_m": 143.0,
+     "linea_m": 338.2,
+     "fresnel_inf_m": 323.9
+    },
+    {
+     "km": 3.123,
+     "terreno_m": 143.6,
+     "linea_m": 332.8,
+     "fresnel_inf_m": 318.4
+    },
+    {
+     "km": 3.213,
+     "terreno_m": 142.5,
+     "linea_m": 327.3,
+     "fresnel_inf_m": 312.9
+    },
+    {
+     "km": 3.303,
+     "terreno_m": 142.4,
+     "linea_m": 321.8,
+     "fresnel_inf_m": 307.4
+    },
+    {
+     "km": 3.393,
+     "terreno_m": 142.4,
+     "linea_m": 316.4,
+     "fresnel_inf_m": 301.9
+    },
+    {
+     "km": 3.483,
+     "terreno_m": 141.9,
+     "linea_m": 310.9,
+     "fresnel_inf_m": 296.4
+    },
+    {
+     "km": 3.543,
+     "terreno_m": 141.9,
+     "linea_m": 307.3,
+     "fresnel_inf_m": 292.8
+    },
+    {
+     "km": 3.633,
+     "terreno_m": 142.2,
+     "linea_m": 301.8,
+     "fresnel_inf_m": 287.3
+    },
+    {
+     "km": 3.723,
+     "terreno_m": 142.2,
+     "linea_m": 296.4,
+     "fresnel_inf_m": 281.9
+    },
+    {
+     "km": 3.813,
+     "terreno_m": 137.3,
+     "linea_m": 290.9,
+     "fresnel_inf_m": 276.4
+    },
+    {
+     "km": 3.904,
+     "terreno_m": 132.5,
+     "linea_m": 285.4,
+     "fresnel_inf_m": 271.0
+    },
+    {
+     "km": 3.994,
+     "terreno_m": 119.8,
+     "linea_m": 280.0,
+     "fresnel_inf_m": 265.6
+    },
+    {
+     "km": 4.084,
+     "terreno_m": 85.6,
+     "linea_m": 274.5,
+     "fresnel_inf_m": 260.2
+    },
+    {
+     "km": 4.174,
+     "terreno_m": 76.8,
+     "linea_m": 269.1,
+     "fresnel_inf_m": 254.8
+    },
+    {
+     "km": 4.264,
+     "terreno_m": 69.5,
+     "linea_m": 263.6,
+     "fresnel_inf_m": 249.4
+    },
+    {
+     "km": 4.354,
+     "terreno_m": 57.2,
+     "linea_m": 258.1,
+     "fresnel_inf_m": 244.0
+    },
+    {
+     "km": 4.444,
+     "terreno_m": 55.4,
+     "linea_m": 252.7,
+     "fresnel_inf_m": 238.6
+    },
+    {
+     "km": 4.534,
+     "terreno_m": 56.1,
+     "linea_m": 247.2,
+     "fresnel_inf_m": 233.3
+    },
+    {
+     "km": 4.624,
+     "terreno_m": 55.7,
+     "linea_m": 241.8,
+     "fresnel_inf_m": 227.9
+    },
+    {
+     "km": 4.714,
+     "terreno_m": 54.1,
+     "linea_m": 236.3,
+     "fresnel_inf_m": 222.6
+    },
+    {
+     "km": 4.804,
+     "terreno_m": 55.5,
+     "linea_m": 230.8,
+     "fresnel_inf_m": 217.3
+    },
+    {
+     "km": 4.894,
+     "terreno_m": 56.6,
+     "linea_m": 225.4,
+     "fresnel_inf_m": 211.9
+    },
+    {
+     "km": 4.985,
+     "terreno_m": 57.4,
+     "linea_m": 219.9,
+     "fresnel_inf_m": 206.6
+    },
+    {
+     "km": 5.075,
+     "terreno_m": 54.9,
+     "linea_m": 214.5,
+     "fresnel_inf_m": 201.4
+    },
+    {
+     "km": 5.165,
+     "terreno_m": 54.7,
+     "linea_m": 209.0,
+     "fresnel_inf_m": 196.1
+    },
+    {
+     "km": 5.255,
+     "terreno_m": 55.9,
+     "linea_m": 203.5,
+     "fresnel_inf_m": 190.8
+    },
+    {
+     "km": 5.345,
+     "terreno_m": 56.5,
+     "linea_m": 198.1,
+     "fresnel_inf_m": 185.5
+    },
+    {
+     "km": 5.435,
+     "terreno_m": 59.4,
+     "linea_m": 192.6,
+     "fresnel_inf_m": 180.3
+    },
+    {
+     "km": 5.525,
+     "terreno_m": 62.7,
+     "linea_m": 187.2,
+     "fresnel_inf_m": 175.1
+    },
+    {
+     "km": 5.615,
+     "terreno_m": 61.9,
+     "linea_m": 181.7,
+     "fresnel_inf_m": 169.9
+    },
+    {
+     "km": 5.705,
+     "terreno_m": 63.9,
+     "linea_m": 176.2,
+     "fresnel_inf_m": 164.7
+    },
+    {
+     "km": 5.795,
+     "terreno_m": 68.7,
+     "linea_m": 170.8,
+     "fresnel_inf_m": 159.5
+    },
+    {
+     "km": 5.885,
+     "terreno_m": 66.9,
+     "linea_m": 165.3,
+     "fresnel_inf_m": 154.4
+    },
+    {
+     "km": 5.945,
+     "terreno_m": 66.4,
+     "linea_m": 161.7,
+     "fresnel_inf_m": 150.9
+    },
+    {
+     "km": 6.036,
+     "terreno_m": 80.1,
+     "linea_m": 156.2,
+     "fresnel_inf_m": 145.8
+    },
+    {
+     "km": 6.126,
+     "terreno_m": 80.4,
+     "linea_m": 150.8,
+     "fresnel_inf_m": 140.7
+    },
+    {
+     "km": 6.216,
+     "terreno_m": 86.0,
+     "linea_m": 145.3,
+     "fresnel_inf_m": 135.7
+    },
+    {
+     "km": 6.306,
+     "terreno_m": 110.0,
+     "linea_m": 139.8,
+     "fresnel_inf_m": 130.6
+    },
+    {
+     "km": 6.396,
+     "terreno_m": 137.3,
+     "linea_m": 134.4,
+     "fresnel_inf_m": 125.6
+    },
+    {
+     "km": 6.486,
+     "terreno_m": 142.6,
+     "linea_m": 128.9,
+     "fresnel_inf_m": 120.7
+    },
+    {
+     "km": 6.576,
+     "terreno_m": 134.8,
+     "linea_m": 123.5,
+     "fresnel_inf_m": 115.8
+    },
+    {
+     "km": 6.666,
+     "terreno_m": 110.2,
+     "linea_m": 118.0,
+     "fresnel_inf_m": 111.0
+    },
+    {
+     "km": 6.756,
+     "terreno_m": 96.2,
+     "linea_m": 112.5,
+     "fresnel_inf_m": 106.2
+    },
+    {
+     "km": 6.846,
+     "terreno_m": 95.5,
+     "linea_m": 107.1,
+     "fresnel_inf_m": 101.5
+    },
+    {
+     "km": 6.936,
+     "terreno_m": 93.1,
+     "linea_m": 101.6,
+     "fresnel_inf_m": 97.1
+    },
+    {
+     "km": 7.026,
+     "terreno_m": 87.9,
+     "linea_m": 96.2,
+     "fresnel_inf_m": 92.9
+    },
+    {
+     "km": 7.117,
+     "terreno_m": 87.7,
+     "linea_m": 90.7,
+     "fresnel_inf_m": 90.7
+    }
+   ],
+   "despeje_fresnel": -1.0
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "d_km": 6.12,
+   "perdida_db": 5.7,
+   "linea_de_vista": false,
+   "rssi_dbm": -89.1,
+   "snr_db": 27.9,
+   "margen_db": 42.9,
+   "usado": true,
+   "cerrado": true,
+   "perfil": [
+    {
+     "km": 0.0,
+     "terreno_m": 587.4,
+     "linea_m": 593.4,
+     "fresnel_inf_m": 593.4
+    },
+    {
+     "km": 0.09,
+     "terreno_m": 573.7,
+     "linea_m": 587.4,
+     "fresnel_inf_m": 584.2
+    },
+    {
+     "km": 0.15,
+     "terreno_m": 561.9,
+     "linea_m": 583.4,
+     "fresnel_inf_m": 579.2
+    },
+    {
+     "km": 0.24,
+     "terreno_m": 545.8,
+     "linea_m": 577.3,
+     "fresnel_inf_m": 572.1
+    },
+    {
+     "km": 0.3,
+     "terreno_m": 528.9,
+     "linea_m": 573.3,
+     "fresnel_inf_m": 567.5
+    },
+    {
+     "km": 0.39,
+     "terreno_m": 491.8,
+     "linea_m": 567.3,
+     "fresnel_inf_m": 560.7
+    },
+    {
+     "km": 0.45,
+     "terreno_m": 475.6,
+     "linea_m": 563.2,
+     "fresnel_inf_m": 556.2
+    },
+    {
+     "km": 0.54,
+     "terreno_m": 458.9,
+     "linea_m": 557.2,
+     "fresnel_inf_m": 549.6
+    },
+    {
+     "km": 0.6,
+     "terreno_m": 436.9,
+     "linea_m": 553.2,
+     "fresnel_inf_m": 545.2
+    },
+    {
+     "km": 0.69,
+     "terreno_m": 391.8,
+     "linea_m": 547.1,
+     "fresnel_inf_m": 538.6
+    },
+    {
+     "km": 0.781,
+     "terreno_m": 367.6,
+     "linea_m": 541.1,
+     "fresnel_inf_m": 532.1
+    },
+    {
+     "km": 0.841,
+     "terreno_m": 377.0,
+     "linea_m": 537.1,
+     "fresnel_inf_m": 527.8
+    },
+    {
+     "km": 0.931,
+     "terreno_m": 386.7,
+     "linea_m": 531.1,
+     "fresnel_inf_m": 521.4
+    },
+    {
+     "km": 0.991,
+     "terreno_m": 383.3,
+     "linea_m": 527.0,
+     "fresnel_inf_m": 517.1
+    },
+    {
+     "km": 1.081,
+     "terreno_m": 361.6,
+     "linea_m": 521.0,
+     "fresnel_inf_m": 510.7
+    },
+    {
+     "km": 1.141,
+     "terreno_m": 345.4,
+     "linea_m": 517.0,
+     "fresnel_inf_m": 506.5
+    },
+    {
+     "km": 1.231,
+     "terreno_m": 327.5,
+     "linea_m": 510.9,
+     "fresnel_inf_m": 500.2
+    },
+    {
+     "km": 1.291,
+     "terreno_m": 321.6,
+     "linea_m": 506.9,
+     "fresnel_inf_m": 495.9
+    },
+    {
+     "km": 1.381,
+     "terreno_m": 313.0,
+     "linea_m": 500.9,
+     "fresnel_inf_m": 489.6
+    },
+    {
+     "km": 1.441,
+     "terreno_m": 307.8,
+     "linea_m": 496.8,
+     "fresnel_inf_m": 485.4
+    },
+    {
+     "km": 1.531,
+     "terreno_m": 300.3,
+     "linea_m": 490.8,
+     "fresnel_inf_m": 479.2
+    },
+    {
+     "km": 1.621,
+     "terreno_m": 292.6,
+     "linea_m": 484.8,
+     "fresnel_inf_m": 472.9
+    },
+    {
+     "km": 1.681,
+     "terreno_m": 289.4,
+     "linea_m": 480.7,
+     "fresnel_inf_m": 468.7
+    },
+    {
+     "km": 1.771,
+     "terreno_m": 289.2,
+     "linea_m": 474.7,
+     "fresnel_inf_m": 462.5
+    },
+    {
+     "km": 1.831,
+     "terreno_m": 284.2,
+     "linea_m": 470.7,
+     "fresnel_inf_m": 458.4
+    },
+    {
+     "km": 1.921,
+     "terreno_m": 273.8,
+     "linea_m": 464.6,
+     "fresnel_inf_m": 452.2
+    },
+    {
+     "km": 1.981,
+     "terreno_m": 266.6,
+     "linea_m": 460.6,
+     "fresnel_inf_m": 448.0
+    },
+    {
+     "km": 2.071,
+     "terreno_m": 262.7,
+     "linea_m": 454.6,
+     "fresnel_inf_m": 441.9
+    },
+    {
+     "km": 2.132,
+     "terreno_m": 266.9,
+     "linea_m": 450.6,
+     "fresnel_inf_m": 437.8
+    },
+    {
+     "km": 2.222,
+     "terreno_m": 262.4,
+     "linea_m": 444.5,
+     "fresnel_inf_m": 431.6
+    },
+    {
+     "km": 2.282,
+     "terreno_m": 255.9,
+     "linea_m": 440.5,
+     "fresnel_inf_m": 427.5
+    },
+    {
+     "km": 2.372,
+     "terreno_m": 247.5,
+     "linea_m": 434.5,
+     "fresnel_inf_m": 421.4
+    },
+    {
+     "km": 2.462,
+     "terreno_m": 243.0,
+     "linea_m": 428.4,
+     "fresnel_inf_m": 415.2
+    },
+    {
+     "km": 2.522,
+     "terreno_m": 239.4,
+     "linea_m": 424.4,
+     "fresnel_inf_m": 411.2
+    },
+    {
+     "km": 2.612,
+     "terreno_m": 233.6,
+     "linea_m": 418.4,
+     "fresnel_inf_m": 405.1
+    },
+    {
+     "km": 2.672,
+     "terreno_m": 229.7,
+     "linea_m": 414.3,
+     "fresnel_inf_m": 401.0
+    },
+    {
+     "km": 2.762,
+     "terreno_m": 225.6,
+     "linea_m": 408.3,
+     "fresnel_inf_m": 394.9
+    },
+    {
+     "km": 2.822,
+     "terreno_m": 221.7,
+     "linea_m": 404.3,
+     "fresnel_inf_m": 390.9
+    },
+    {
+     "km": 2.912,
+     "terreno_m": 216.0,
+     "linea_m": 398.2,
+     "fresnel_inf_m": 384.8
+    },
+    {
+     "km": 2.972,
+     "terreno_m": 215.1,
+     "linea_m": 394.2,
+     "fresnel_inf_m": 380.8
+    },
+    {
+     "km": 3.062,
+     "terreno_m": 217.2,
+     "linea_m": 388.2,
+     "fresnel_inf_m": 374.7
+    },
+    {
+     "km": 3.152,
+     "terreno_m": 221.1,
+     "linea_m": 382.1,
+     "fresnel_inf_m": 368.7
+    },
+    {
+     "km": 3.212,
+     "terreno_m": 220.8,
+     "linea_m": 378.1,
+     "fresnel_inf_m": 364.7
+    },
+    {
+     "km": 3.302,
+     "terreno_m": 219.9,
+     "linea_m": 372.1,
+     "fresnel_inf_m": 358.7
+    },
+    {
+     "km": 3.362,
+     "terreno_m": 220.5,
+     "linea_m": 368.1,
+     "fresnel_inf_m": 354.7
+    },
+    {
+     "km": 3.452,
+     "terreno_m": 221.4,
+     "linea_m": 362.0,
+     "fresnel_inf_m": 348.7
+    },
+    {
+     "km": 3.512,
+     "terreno_m": 221.4,
+     "linea_m": 358.0,
+     "fresnel_inf_m": 344.7
+    },
+    {
+     "km": 3.603,
+     "terreno_m": 221.4,
+     "linea_m": 352.0,
+     "fresnel_inf_m": 338.7
+    },
+    {
+     "km": 3.663,
+     "terreno_m": 219.3,
+     "linea_m": 347.9,
+     "fresnel_inf_m": 334.8
+    },
+    {
+     "km": 3.753,
+     "terreno_m": 203.3,
+     "linea_m": 341.9,
+     "fresnel_inf_m": 328.8
+    },
+    {
+     "km": 3.813,
+     "terreno_m": 200.7,
+     "linea_m": 337.9,
+     "fresnel_inf_m": 324.8
+    },
+    {
+     "km": 3.903,
+     "terreno_m": 192.6,
+     "linea_m": 331.8,
+     "fresnel_inf_m": 318.9
+    },
+    {
+     "km": 3.993,
+     "terreno_m": 193.3,
+     "linea_m": 325.8,
+     "fresnel_inf_m": 313.0
+    },
+    {
+     "km": 4.053,
+     "terreno_m": 199.2,
+     "linea_m": 321.8,
+     "fresnel_inf_m": 309.1
+    },
+    {
+     "km": 4.143,
+     "terreno_m": 209.5,
+     "linea_m": 315.7,
+     "fresnel_inf_m": 303.2
+    },
+    {
+     "km": 4.203,
+     "terreno_m": 217.6,
+     "linea_m": 311.7,
+     "fresnel_inf_m": 299.2
+    },
+    {
+     "km": 4.293,
+     "terreno_m": 219.4,
+     "linea_m": 305.7,
+     "fresnel_inf_m": 293.4
+    },
+    {
+     "km": 4.353,
+     "terreno_m": 218.3,
+     "linea_m": 301.7,
+     "fresnel_inf_m": 289.5
+    },
+    {
+     "km": 4.443,
+     "terreno_m": 216.5,
+     "linea_m": 295.6,
+     "fresnel_inf_m": 283.6
+    },
+    {
+     "km": 4.503,
+     "terreno_m": 215.6,
+     "linea_m": 291.6,
+     "fresnel_inf_m": 279.7
+    },
+    {
+     "km": 4.593,
+     "terreno_m": 203.5,
+     "linea_m": 285.6,
+     "fresnel_inf_m": 273.9
+    },
+    {
+     "km": 4.683,
+     "terreno_m": 198.5,
+     "linea_m": 279.5,
+     "fresnel_inf_m": 268.1
+    },
+    {
+     "km": 4.743,
+     "terreno_m": 204.5,
+     "linea_m": 275.5,
+     "fresnel_inf_m": 264.3
+    },
+    {
+     "km": 4.833,
+     "terreno_m": 209.8,
+     "linea_m": 269.5,
+     "fresnel_inf_m": 258.5
+    },
+    {
+     "km": 4.893,
+     "terreno_m": 209.8,
+     "linea_m": 265.4,
+     "fresnel_inf_m": 254.7
+    },
+    {
+     "km": 4.984,
+     "terreno_m": 207.9,
+     "linea_m": 259.4,
+     "fresnel_inf_m": 248.9
+    },
+    {
+     "km": 5.044,
+     "terreno_m": 205.8,
+     "linea_m": 255.4,
+     "fresnel_inf_m": 245.1
+    },
+    {
+     "km": 5.134,
+     "terreno_m": 202.9,
+     "linea_m": 249.3,
+     "fresnel_inf_m": 239.4
+    },
+    {
+     "km": 5.194,
+     "terreno_m": 207.5,
+     "linea_m": 245.3,
+     "fresnel_inf_m": 235.7
+    },
+    {
+     "km": 5.284,
+     "terreno_m": 211.6,
+     "linea_m": 239.3,
+     "fresnel_inf_m": 230.0
+    },
+    {
+     "km": 5.344,
+     "terreno_m": 213.3,
+     "linea_m": 235.3,
+     "fresnel_inf_m": 226.3
+    },
+    {
+     "km": 5.434,
+     "terreno_m": 214.0,
+     "linea_m": 229.2,
+     "fresnel_inf_m": 220.7
+    },
+    {
+     "km": 5.524,
+     "terreno_m": 213.3,
+     "linea_m": 223.2,
+     "fresnel_inf_m": 215.2
+    },
+    {
+     "km": 5.584,
+     "terreno_m": 212.7,
+     "linea_m": 219.2,
+     "fresnel_inf_m": 211.5
+    },
+    {
+     "km": 5.674,
+     "terreno_m": 204.5,
+     "linea_m": 213.1,
+     "fresnel_inf_m": 206.1
+    },
+    {
+     "km": 5.734,
+     "terreno_m": 194.3,
+     "linea_m": 209.1,
+     "fresnel_inf_m": 202.5
+    },
+    {
+     "km": 5.824,
+     "terreno_m": 184.9,
+     "linea_m": 203.1,
+     "fresnel_inf_m": 197.3
+    },
+    {
+     "km": 5.884,
+     "terreno_m": 185.4,
+     "linea_m": 199.0,
+     "fresnel_inf_m": 193.8
+    },
+    {
+     "km": 5.974,
+     "terreno_m": 185.5,
+     "linea_m": 193.0,
+     "fresnel_inf_m": 188.8
+    },
+    {
+     "km": 6.034,
+     "terreno_m": 179.1,
+     "linea_m": 189.0,
+     "fresnel_inf_m": 185.7
+    },
+    {
+     "km": 6.124,
+     "terreno_m": 179.9,
+     "linea_m": 182.9,
+     "fresnel_inf_m": 182.9
+    }
+   ],
+   "despeje_fresnel": 0.51
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "d_km": 5.92,
+   "perdida_db": 16.2,
+   "linea_de_vista": false,
+   "rssi_dbm": -99.3,
+   "snr_db": 17.7,
+   "margen_db": 32.7,
+   "usado": true,
+   "cerrado": true,
+   "perfil": [
+    {
+     "km": 0.0,
+     "terreno_m": 587.4,
+     "linea_m": 593.4,
+     "fresnel_inf_m": 593.4
+    },
+    {
+     "km": 0.06,
+     "terreno_m": 573.9,
+     "linea_m": 588.3,
+     "fresnel_inf_m": 585.7
+    },
+    {
+     "km": 0.15,
+     "terreno_m": 523.0,
+     "linea_m": 580.7,
+     "fresnel_inf_m": 576.5
+    },
+    {
+     "km": 0.21,
+     "terreno_m": 483.4,
+     "linea_m": 575.6,
+     "fresnel_inf_m": 570.7
+    },
+    {
+     "km": 0.301,
+     "terreno_m": 436.7,
+     "linea_m": 567.9,
+     "fresnel_inf_m": 562.1
+    },
+    {
+     "km": 0.361,
+     "terreno_m": 411.6,
+     "linea_m": 562.8,
+     "fresnel_inf_m": 556.5
+    },
+    {
+     "km": 0.451,
+     "terreno_m": 378.5,
+     "linea_m": 555.2,
+     "fresnel_inf_m": 548.1
+    },
+    {
+     "km": 0.511,
+     "terreno_m": 361.6,
+     "linea_m": 550.0,
+     "fresnel_inf_m": 542.6
+    },
+    {
+     "km": 0.601,
+     "terreno_m": 374.6,
+     "linea_m": 542.4,
+     "fresnel_inf_m": 534.4
+    },
+    {
+     "km": 0.662,
+     "terreno_m": 396.9,
+     "linea_m": 537.3,
+     "fresnel_inf_m": 529.0
+    },
+    {
+     "km": 0.752,
+     "terreno_m": 392.3,
+     "linea_m": 529.6,
+     "fresnel_inf_m": 520.8
+    },
+    {
+     "km": 0.812,
+     "terreno_m": 386.4,
+     "linea_m": 524.5,
+     "fresnel_inf_m": 515.4
+    },
+    {
+     "km": 0.902,
+     "terreno_m": 413.4,
+     "linea_m": 516.9,
+     "fresnel_inf_m": 507.4
+    },
+    {
+     "km": 0.962,
+     "terreno_m": 390.4,
+     "linea_m": 511.8,
+     "fresnel_inf_m": 502.0
+    },
+    {
+     "km": 1.022,
+     "terreno_m": 408.8,
+     "linea_m": 506.7,
+     "fresnel_inf_m": 496.7
+    },
+    {
+     "km": 1.113,
+     "terreno_m": 402.7,
+     "linea_m": 499.0,
+     "fresnel_inf_m": 488.7
+    },
+    {
+     "km": 1.173,
+     "terreno_m": 387.0,
+     "linea_m": 493.9,
+     "fresnel_inf_m": 483.4
+    },
+    {
+     "km": 1.263,
+     "terreno_m": 426.9,
+     "linea_m": 486.3,
+     "fresnel_inf_m": 475.4
+    },
+    {
+     "km": 1.323,
+     "terreno_m": 447.7,
+     "linea_m": 481.1,
+     "fresnel_inf_m": 470.1
+    },
+    {
+     "km": 1.413,
+     "terreno_m": 482.3,
+     "linea_m": 473.5,
+     "fresnel_inf_m": 462.2
+    },
+    {
+     "km": 1.473,
+     "terreno_m": 475.5,
+     "linea_m": 468.4,
+     "fresnel_inf_m": 457.0
+    },
+    {
+     "km": 1.564,
+     "terreno_m": 450.5,
+     "linea_m": 460.7,
+     "fresnel_inf_m": 449.1
+    },
+    {
+     "km": 1.624,
+     "terreno_m": 431.2,
+     "linea_m": 455.6,
+     "fresnel_inf_m": 443.8
+    },
+    {
+     "km": 1.714,
+     "terreno_m": 399.6,
+     "linea_m": 448.0,
+     "fresnel_inf_m": 436.0
+    },
+    {
+     "km": 1.774,
+     "terreno_m": 389.0,
+     "linea_m": 442.9,
+     "fresnel_inf_m": 430.8
+    },
+    {
+     "km": 1.864,
+     "terreno_m": 372.6,
+     "linea_m": 435.2,
+     "fresnel_inf_m": 422.9
+    },
+    {
+     "km": 1.925,
+     "terreno_m": 359.4,
+     "linea_m": 430.1,
+     "fresnel_inf_m": 417.7
+    },
+    {
+     "km": 1.985,
+     "terreno_m": 327.5,
+     "linea_m": 425.0,
+     "fresnel_inf_m": 412.5
+    },
+    {
+     "km": 2.075,
+     "terreno_m": 289.4,
+     "linea_m": 417.3,
+     "fresnel_inf_m": 404.7
+    },
+    {
+     "km": 2.135,
+     "terreno_m": 268.7,
+     "linea_m": 412.2,
+     "fresnel_inf_m": 399.6
+    },
+    {
+     "km": 2.225,
+     "terreno_m": 244.2,
+     "linea_m": 404.6,
+     "fresnel_inf_m": 391.8
+    },
+    {
+     "km": 2.285,
+     "terreno_m": 233.4,
+     "linea_m": 399.5,
+     "fresnel_inf_m": 386.6
+    },
+    {
+     "km": 2.376,
+     "terreno_m": 221.2,
+     "linea_m": 391.8,
+     "fresnel_inf_m": 378.9
+    },
+    {
+     "km": 2.436,
+     "terreno_m": 214.1,
+     "linea_m": 386.7,
+     "fresnel_inf_m": 373.7
+    },
+    {
+     "km": 2.526,
+     "terreno_m": 203.4,
+     "linea_m": 379.1,
+     "fresnel_inf_m": 366.0
+    },
+    {
+     "km": 2.586,
+     "terreno_m": 196.5,
+     "linea_m": 374.0,
+     "fresnel_inf_m": 360.9
+    },
+    {
+     "km": 2.676,
+     "terreno_m": 189.5,
+     "linea_m": 366.3,
+     "fresnel_inf_m": 353.2
+    },
+    {
+     "km": 2.736,
+     "terreno_m": 186.9,
+     "linea_m": 361.2,
+     "fresnel_inf_m": 348.0
+    },
+    {
+     "km": 2.827,
+     "terreno_m": 182.8,
+     "linea_m": 353.6,
+     "fresnel_inf_m": 340.3
+    },
+    {
+     "km": 2.887,
+     "terreno_m": 179.9,
+     "linea_m": 348.4,
+     "fresnel_inf_m": 335.2
+    },
+    {
+     "km": 2.947,
+     "terreno_m": 177.1,
+     "linea_m": 343.3,
+     "fresnel_inf_m": 330.1
+    },
+    {
+     "km": 3.037,
+     "terreno_m": 174.4,
+     "linea_m": 335.7,
+     "fresnel_inf_m": 322.5
+    },
+    {
+     "km": 3.097,
+     "terreno_m": 172.8,
+     "linea_m": 330.6,
+     "fresnel_inf_m": 317.4
+    },
+    {
+     "km": 3.187,
+     "terreno_m": 170.6,
+     "linea_m": 322.9,
+     "fresnel_inf_m": 309.7
+    },
+    {
+     "km": 3.248,
+     "terreno_m": 168.6,
+     "linea_m": 317.8,
+     "fresnel_inf_m": 304.7
+    },
+    {
+     "km": 3.338,
+     "terreno_m": 165.3,
+     "linea_m": 310.2,
+     "fresnel_inf_m": 297.1
+    },
+    {
+     "km": 3.398,
+     "terreno_m": 163.6,
+     "linea_m": 305.1,
+     "fresnel_inf_m": 292.0
+    },
+    {
+     "km": 3.488,
+     "terreno_m": 160.8,
+     "linea_m": 297.4,
+     "fresnel_inf_m": 284.4
+    },
+    {
+     "km": 3.548,
+     "terreno_m": 158.8,
+     "linea_m": 292.3,
+     "fresnel_inf_m": 279.3
+    },
+    {
+     "km": 3.639,
+     "terreno_m": 156.4,
+     "linea_m": 284.7,
+     "fresnel_inf_m": 271.8
+    },
+    {
+     "km": 3.699,
+     "terreno_m": 156.2,
+     "linea_m": 279.5,
+     "fresnel_inf_m": 266.7
+    },
+    {
+     "km": 3.789,
+     "terreno_m": 156.8,
+     "linea_m": 271.9,
+     "fresnel_inf_m": 259.2
+    },
+    {
+     "km": 3.849,
+     "terreno_m": 156.2,
+     "linea_m": 266.8,
+     "fresnel_inf_m": 254.2
+    },
+    {
+     "km": 3.939,
+     "terreno_m": 154.1,
+     "linea_m": 259.1,
+     "fresnel_inf_m": 246.7
+    },
+    {
+     "km": 3.999,
+     "terreno_m": 153.4,
+     "linea_m": 254.0,
+     "fresnel_inf_m": 241.6
+    },
+    {
+     "km": 4.059,
+     "terreno_m": 153.8,
+     "linea_m": 248.9,
+     "fresnel_inf_m": 236.6
+    },
+    {
+     "km": 4.15,
+     "terreno_m": 154.2,
+     "linea_m": 241.3,
+     "fresnel_inf_m": 229.2
+    },
+    {
+     "km": 4.21,
+     "terreno_m": 154.5,
+     "linea_m": 236.2,
+     "fresnel_inf_m": 224.2
+    },
+    {
+     "km": 4.3,
+     "terreno_m": 153.8,
+     "linea_m": 228.5,
+     "fresnel_inf_m": 216.7
+    },
+    {
+     "km": 4.36,
+     "terreno_m": 154.0,
+     "linea_m": 223.4,
+     "fresnel_inf_m": 211.8
+    },
+    {
+     "km": 4.45,
+     "terreno_m": 145.2,
+     "linea_m": 215.8,
+     "fresnel_inf_m": 204.3
+    },
+    {
+     "km": 4.511,
+     "terreno_m": 129.4,
+     "linea_m": 210.6,
+     "fresnel_inf_m": 199.4
+    },
+    {
+     "km": 4.601,
+     "terreno_m": 119.2,
+     "linea_m": 203.0,
+     "fresnel_inf_m": 192.0
+    },
+    {
+     "km": 4.661,
+     "terreno_m": 116.1,
+     "linea_m": 197.9,
+     "fresnel_inf_m": 187.1
+    },
+    {
+     "km": 4.751,
+     "terreno_m": 105.7,
+     "linea_m": 190.2,
+     "fresnel_inf_m": 179.7
+    },
+    {
+     "km": 4.811,
+     "terreno_m": 100.8,
+     "linea_m": 185.1,
+     "fresnel_inf_m": 174.8
+    },
+    {
+     "km": 4.901,
+     "terreno_m": 100.7,
+     "linea_m": 177.5,
+     "fresnel_inf_m": 167.5
+    },
+    {
+     "km": 4.962,
+     "terreno_m": 99.2,
+     "linea_m": 172.4,
+     "fresnel_inf_m": 162.6
+    },
+    {
+     "km": 5.022,
+     "terreno_m": 98.9,
+     "linea_m": 167.3,
+     "fresnel_inf_m": 157.8
+    },
+    {
+     "km": 5.112,
+     "terreno_m": 98.1,
+     "linea_m": 159.6,
+     "fresnel_inf_m": 150.5
+    },
+    {
+     "km": 5.172,
+     "terreno_m": 97.4,
+     "linea_m": 154.5,
+     "fresnel_inf_m": 145.7
+    },
+    {
+     "km": 5.262,
+     "terreno_m": 96.4,
+     "linea_m": 146.9,
+     "fresnel_inf_m": 138.5
+    },
+    {
+     "km": 5.322,
+     "terreno_m": 97.9,
+     "linea_m": 141.7,
+     "fresnel_inf_m": 133.8
+    },
+    {
+     "km": 5.413,
+     "terreno_m": 111.6,
+     "linea_m": 134.1,
+     "fresnel_inf_m": 126.7
+    },
+    {
+     "km": 5.473,
+     "terreno_m": 121.3,
+     "linea_m": 129.0,
+     "fresnel_inf_m": 122.0
+    },
+    {
+     "km": 5.563,
+     "terreno_m": 115.7,
+     "linea_m": 121.3,
+     "fresnel_inf_m": 115.0
+    },
+    {
+     "km": 5.623,
+     "terreno_m": 114.9,
+     "linea_m": 116.2,
+     "fresnel_inf_m": 110.4
+    },
+    {
+     "km": 5.713,
+     "terreno_m": 99.3,
+     "linea_m": 108.6,
+     "fresnel_inf_m": 103.7
+    },
+    {
+     "km": 5.774,
+     "terreno_m": 100.1,
+     "linea_m": 103.5,
+     "fresnel_inf_m": 99.3
+    },
+    {
+     "km": 5.864,
+     "terreno_m": 88.6,
+     "linea_m": 95.8,
+     "fresnel_inf_m": 93.2
+    },
+    {
+     "km": 5.924,
+     "terreno_m": 87.7,
+     "linea_m": 90.7,
+     "fresnel_inf_m": 90.7
+    }
+   ],
+   "despeje_fresnel": -0.47
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "d_km": 6.58,
+   "perdida_db": 58.1,
+   "linea_de_vista": false,
+   "rssi_dbm": -144.1,
+   "snr_db": -27.1,
+   "margen_db": -12.1,
+   "usado": false,
+   "cerrado": false
+  }
+ ],
+ "cobertura": {
+  "Quebrada Santa Gracia": [
+   {
+    "id": 1,
+    "posicion": "cabecera",
+    "cubierto": true,
+    "via": [],
+    "gateway": 0,
+    "saltos": 1,
+    "margen_min_db": 40.4,
+    "via_respaldo": [
+     2
+    ],
+    "margen_respaldo_db": 42.9
+   },
+   {
+    "id": 3,
+    "posicion": "salida",
+    "cubierto": true,
+    "via": [],
+    "gateway": 0,
+    "saltos": 1,
+    "margen_min_db": 20.7,
+    "via_respaldo": [
+     2
+    ],
+    "margen_respaldo_db": 32.7
+   }
+  ]
+ },
+ "fuentes": [
+  "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto bajo COPERNICUS por la Unión Europea y la ESA",
+  "© colaboradores de OpenStreetMap (ODbL): cauces y cerros",
+  "CEAZA-Met: ubicación de la estación Cerro Grande"
+ ]
+}

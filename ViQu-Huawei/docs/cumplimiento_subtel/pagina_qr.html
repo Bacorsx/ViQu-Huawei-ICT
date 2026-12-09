@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{MODELO}} · Información técnica (SUBTEL Res. 737)</title>
+<style>
+  :root { --texto:#1b1f23; --suave:#57606a; --borde:#d0d7de; --fondo:#ffffff; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:32px 0 8px; border-bottom:1px solid var(--borde); padding-bottom:4px; }
+  p.suave { color:var(--suave); margin:0; }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--borde); }
+  th { width:40%; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{MODELO}}</h1>
+  <p class="suave">{{ROL}} · Plataforma de telemetría hidrometeorológica complementaria (apoyo a la decisión)</p>
+
+  <h2>1. Información comercial</h2>
+  <table>
+    <tr><th>Fabricante o integrador</th><td>{{FABRICANTE}}</td></tr>
+    <tr><th>RUT</th><td>{{RUT}}</td></tr>
+    <tr><th>Importador o representante legal en Chile</th><td>{{IMPORTADOR}}</td></tr>
+    <tr><th>Domicilio en Chile</th><td>{{DOMICILIO}}</td></tr>
+    <tr><th>Contacto</th><td>{{CONTACTO}}</td></tr>
+  </table>
+
+  <h2>2. Características técnicas</h2>
+  <table>
+    <tr><th>Marca y modelo</th><td>{{MODELO}}</td></tr>
+    <tr><th>Módulo de radiofrecuencia</th><td>{{MODULO_RF}}</td></tr>
+    <tr><th>Modulación</th><td>{{MODULACION}}</td></tr>
+    <tr><th>Frecuencia de operación</th><td>{{FRECUENCIA}}</td></tr>
+    <tr><th>Ancho de banda del canal</th><td>{{ANCHO_BANDA}}</td></tr>
+    <tr><th>Potencia del transmisor</th><td>{{POTENCIA}}</td></tr>
+    <tr><th>Antena</th><td>{{ANTENA}}</td></tr>
+    <tr><th>Potencia isótropa radiada equivalente (p.i.r.e.)</th><td>{{PIRE}}</td></tr>
+    <tr><th>Norma técnica aplicable</th><td>{{NORMA}}</td></tr>
+  </table>
+
+  <h2>3. Documentos</h2>
+  <table>
+    <tr><th>Informe de ensayo (Test Report, PDF)</th><td>{{TEST_REPORT}} · laboratorio acreditado: {{LABORATORIO}}</td></tr>
+    <tr><th>Declaración de Conformidad (PDF)</th><td>{{DECLARACION}}</td></tr>
+  </table>
+  <p class="suave" style="margin-top:24px">Dirección permanente de esta página: {{URL}}</p>
+</main>
+</body>
+</html>

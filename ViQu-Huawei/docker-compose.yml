@@ -1,0 +1,33 @@
+# ViQu en la nube (o en un servidor Linux) con Docker. Ver docs/PUBLICACION.md.
+#   cp .env.ejemplo .env   (y cambia VIQU_DB_CLAVE)
+#   docker compose up -d postgres
+#   docker compose run --rm historia        # primera vez: historia + Silver/Gold + modelo (o cargar paquete/)
+#   docker compose up -d api                # servidor + visualizador en 127.0.0.1:8000 (delante: proxy HTTPS o túnel)
+# Ningún servicio se publica hacia afuera: solo 127.0.0.1 del servidor.
+x-base: &base
+  build: .
+  environment:
+    EDGE_DB_URL: postgresql://vigia:${VIQU_DB_CLAVE:?define VIQU_DB_CLAVE en .env}@postgres:5432/viqu
+    VIQU_DESPLIEGUE: nube
+    VIQU_SITIO: ${VIQU_SITIO:-santa-gracia}            # variables del sitio (docs/MANUAL_SITIOS.md)
+    VIQU_REDIS_URL: ${VIQU_REDIS_URL:-}                # Huawei Cloud DCS for Redis (opcional, docs/HUAWEI_CLOUD.md)
+  depends_on: [postgres]
+  volumes: ["./datos:/app/datos"]
+
+services:
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_USER: vigia, POSTGRES_PASSWORD: "${VIQU_DB_CLAVE}", POSTGRES_DB: viqu}
+    volumes: ["./datos/pg:/var/lib/postgresql/data"]
+    # sin «ports»: solo la red interna de Docker la ve
+
+  historia:
+    <<: *base
+    command: python -m central.pipeline historia
+    profiles: ["lote"]
+
+  api:
+    <<: *base
+    command: uvicorn central.api:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped

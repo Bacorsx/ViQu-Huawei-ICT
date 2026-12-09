@@ -1,0 +1,21 @@
+{
+  "id": "maqueta-economica",
+  "nombre": "Maqueta económica (envase plástico y bomba USB 5 V)",
+  "tipo": "maqueta",
+  "region": "laboratorio",
+  "escala_tiempo": 0.03333333333333333,
+  "escala_nivel": 0.15,
+  "escala_lluvia": 0.1,
+  "umbral_rojo_cm": 12.0,
+  "descripcion": "Versión de bajo costo de la maqueta (docs/PROTOTIPO_ECONOMICO.md): canaleta de PVC, poza de 15 × 10 cm en un envase plástico con orificio de 8 mm, bomba sumergible USB de 5 V (≈ 3 L/min) alimentada por un powerbank y botella de 2 L como aluvión. Todo a 5 V: nada de 220 V cerca del agua. Mismos umbrales (6 / 12 cm) que la maqueta completa.",
+  "geometria": {
+    "area_m2": 0.015,
+    "orificio_mm": 8.0,
+    "cd": 0.6,
+    "rebalse_cm": 20.0,
+    "caudal_bomba_max_l_s": 0.05,
+    "altura_radar_cm": 45.0,
+    "balde_l": 2.0,
+    "balde_tau_s": 6.0
+  }
+}

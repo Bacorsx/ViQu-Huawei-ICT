@@ -1,0 +1,104 @@
+{
+  "_ayuda": "Catástrofes documentadas que la simulación reproduce paso a paso (simulacion/catastrofes.py). La lluvia es la REAL medida por CEAZA-Met (esquema historico de la base, vistas *_valida) cerca del lugar, aplicada a la quebrada piloto. La cronología viene solo de las fuentes citadas: cuando la fuente da el día o una parte del día ('la mañana', 'la noche') y no la hora, se marca con 'precision' y se ubica en una hora representativa de esa parte del día. No se agregan hechos sin fuente.",
+  "eventos": [
+    {
+      "id": "2026-07-santa-gracia",
+      "nombre": "Aluvión de la Quebrada Santa Gracia (julio de 2026)",
+      "lugar": "Quebrada Santa Gracia y El Islón, La Serena",
+      "comunas": ["La Serena", "Coquimbo"],
+      "lat": -29.85, "lon": -71.15, "radio_km": 20,
+      "inicio": "2026-07-17T18:00:00-04:00", "fin": "2026-07-21T12:00:00-04:00",
+      "piloto": true,
+      "resumen": "Sistema frontal del 18 al 21 de julio de 2026. La Quebrada Santa Gracia (la quebrada piloto de este proyecto) se activó el sábado 18 y volvió a bajar la noche del domingo 19 sobre El Islón. Es el evento que la red piloto habría vigilado.",
+      "cronologia": [
+        {"t": "2026-07-18T09:00:00-04:00", "precision": "la mañana del sábado 18", "tipo": "activacion",
+         "hecho": "Se activa la Quebrada Santa Gracia en medio de lluvias intensas: la Ruta D-201 queda cortada y hay hogares aislados.",
+         "fuentes": ["mega-18-07-2026"]},
+        {"t": "2026-07-19T22:00:00-04:00", "precision": "la noche del domingo 19", "tipo": "aluvion",
+         "hecho": "El aluvión pasa por El Islón: la Quebrada Santa Gracia se reactiva; vecinos describen marcas de agua de hasta dos metros.",
+         "fuentes": ["mega-21-07-2026", "imago-islon"]},
+        {"t": "2026-07-20T02:00:00-04:00", "precision": "la madrugada del lunes 20", "tipo": "evacuacion",
+         "hecho": "Al menos 200 personas refugiadas en el Colegio Islón; Bomberos no puede ingresar y SENAPRED envía mensajes SAE para evacuar el sector por aluvión.",
+         "fuentes": ["24h-colegio-islon"]},
+        {"t": "2026-07-20T10:00:00-04:00", "precision": "la mañana del lunes 20", "tipo": "victimas",
+         "hecho": "Se encuentra el cuerpo de una mujer en el sector Cajón El Romero: al menos dos fallecidos por la activación de quebradas en la parte alta de La Serena.",
+         "fuentes": ["24h-cajon-el-romero"]},
+        {"t": "2026-07-20T12:00:00-04:00", "precision": "el lunes 20", "tipo": "informe",
+         "hecho": "Sernageomin indica probabilidad 'Muy Alta' de aluviones y derrumbes en toda la región; hasta 287 mm de lluvia en algunos sectores.",
+         "fuentes": ["emol-20-07-2026"]}
+      ],
+      "despues": [
+        {"fecha": "2026-07-23", "hecho": "Se decreta estado de catástrofe para La Serena.", "fuentes": ["imago-catastrofe"]},
+        {"fecha": "2026-07-30", "hecho": "En El Islón: más de 100 personas damnificadas y 200 casas afectadas, algunas destruidas. En 1997 el mismo sector ya había quedado aislado (14 familias).", "fuentes": ["desconcierto-30-07-2026"]}
+      ]
+    },
+    {
+      "id": "2017-05-coquimbo",
+      "nombre": "Temporal y activación de quebradas (mayo de 2017)",
+      "lugar": "La Serena, Coquimbo, Vicuña y Paihuano",
+      "comunas": ["La Serena", "Coquimbo", "Vicuña", "Paihuano"],
+      "lat": -29.904, "lon": -71.249, "radio_km": 20,
+      "inicio": "2017-05-11T00:00:00-03:00", "fin": "2017-05-14T00:00:00-03:00",
+      "piloto": false,
+      "resumen": "Precipitaciones inusuales entre el 11 y el 13 de mayo de 2017 activaron quebradas con mucho material detrítico. Alerta roja en cuatro comunas. La lluvia que se reproduce es la medida en La Serena, aplicada a la quebrada piloto.",
+      "cronologia": [
+        {"t": "2017-05-11T12:00:00-03:00", "precision": "el jueves 11", "tipo": "lluvia",
+         "hecho": "Comienzan precipitaciones inusuales en la zona norte del país (11, 12 y 13 de mayo).",
+         "fuentes": ["onemi-2017"]},
+        {"t": "2017-05-12T04:00:00-03:00", "precision": "'casi a las 4 de la mañana' del viernes 12", "tipo": "activacion",
+         "hecho": "Se empieza a ver la afectación por activación de quebradas en La Serena, Coquimbo, Vicuña y Paihuano.",
+         "fuentes": ["latercera-alerta-roja"]},
+        {"t": "2017-05-12T08:00:00-03:00", "precision": "el viernes 12", "tipo": "alerta",
+         "hecho": "ONEMI declara alerta roja para La Serena, Coquimbo, Vicuña y Paihuano por el sistema frontal.",
+         "fuentes": ["latercera-alerta-roja"]},
+        {"t": "2017-05-13T12:00:00-03:00", "precision": "el sábado 13", "tipo": "danos",
+         "hecho": "Los territorios más complicados tras los aluviones: Viñita Alta (Vicuña) y la Quebrada de Paihuano y Cochiguaz (Paihuano).",
+         "fuentes": ["subdere-2017"]}
+      ],
+      "despues": [
+        {"fecha": "2017-05-15", "hecho": "Balance en Atacama y Coquimbo: al menos 2 fallecidos y unas 3.000 personas evacuadas.", "fuentes": ["watchers-2017"]}
+      ]
+    },
+    {
+      "id": "2015-03-vicuna",
+      "nombre": "Aluviones de marzo de 2015 en el Valle del Elqui",
+      "lugar": "Vicuña y Paihuano (Ruta 41)",
+      "comunas": ["Vicuña", "Paihuano"],
+      "lat": -30.032, "lon": -70.71, "radio_km": 20,
+      "inicio": "2015-03-24T00:00:00-03:00", "fin": "2015-03-27T00:00:00-03:00",
+      "piloto": false,
+      "resumen": "Tormenta del 24 al 26 de marzo de 2015 sobre Antofagasta, Atacama y Coquimbo. En la región, flujos de barro y detritos en Vicuña y Paihuano cortaron la Ruta 41, el tramo vial más afectado de la región por remoción en masa. La lluvia que se reproduce es la medida en Vicuña, aplicada a la quebrada piloto.",
+      "cronologia": [
+        {"t": "2015-03-24T12:00:00-03:00", "precision": "el martes 24", "tipo": "lluvia",
+         "hecho": "Comienza la tormenta que dará lluvias abundantes en Coquimbo, Atacama y Antofagasta (24 al 26 de marzo).",
+         "fuentes": ["sernageomin-2015"]},
+        {"t": "2015-03-25T12:00:00-03:00", "precision": "el miércoles 25", "tipo": "activacion",
+         "hecho": "En Vicuña se activan dos quebradas sobre la Ruta 41: personas quedan varadas en sus vehículos.",
+         "fuentes": ["elmostrador-25-03-2015"]},
+        {"t": "2015-03-25T20:00:00-03:00", "precision": "el miércoles 25", "tipo": "danos",
+         "hecho": "Balance en Vicuña: 120 damnificados y más de 80 casas afectadas.",
+         "fuentes": ["elmostrador-25-03-2015"]}
+      ],
+      "despues": [
+        {"fecha": "2015-2025", "hecho": "El tramo de la Ruta 41 dentro de Vicuña es el más afectado de la región por remoción en masa (registro SIEMOP del MOP, 2015–2025: 228 eventos hidrometeorológicos en la región).", "fuentes": ["mop-2015-2025"]}
+      ]
+    }
+  ],
+  "fuentes": {
+    "mega-18-07-2026": {"medio": "Meganoticias", "fecha": "2026-07-18", "titulo": "Video muestra corte de ruta por activación de quebrada en La Serena", "url": "https://www.meganoticias.cl/nacional/527252-video-corte-de-ruta-activacion-de-quebrada-la-serena-coquimbo-18-07-2026.html"},
+    "mega-21-07-2026": {"medio": "Meganoticias", "fecha": "2026-07-21", "titulo": "Vecinos de El Islón alertaron a Gustavo Huerta para que no quedara atrapado", "url": "https://www.meganoticias.cl/nacional/527492-gustavo-huerta-alerta-vecinos-el-islon-aluvion-despacho-meganoticias-21-07-2026.html"},
+    "imago-islon": {"medio": "Imago Images (agencia)", "fecha": "2026-07", "titulo": "Floods in Chile: scenes from across the country", "url": "https://www.imago-images.com/en/collections/stock/747850/floods-in-chile-scenes-from-across-the-country"},
+    "imago-catastrofe": {"medio": "Imago Images (agencia)", "fecha": "2026-07-23", "titulo": "Chile: flooding following severe weather in La Serena", "url": "https://www.imago-images.com/en/collections/stock/748429/chile-flooding-following-severe-weather-in-la-serena"},
+    "24h-colegio-islon": {"medio": "24horas", "fecha": "2026-07-20", "titulo": "Al menos 200 personas refugiadas en el Colegio Islón de La Serena", "url": "https://www.24horas.cl/regiones/zona-norte/coquimbo/al-menos-200-personas-refugiadas-en-el-colegio-islon-la-serena"},
+    "24h-cajon-el-romero": {"medio": "24horas", "fecha": "2026-07-20", "titulo": "Encuentran cuerpo de mujer tras aluvión en Cajón El Romero", "url": "https://www.24horas.cl/regiones/zona-norte/coquimbo/encuentran-cuerpo-mujer-aluvion-cajon-el-romero"},
+    "emol-20-07-2026": {"medio": "Emol", "fecha": "2026-07-20", "titulo": "En Coquimbo 'no había pasado nunca': el agua caída región por región", "url": "https://www.emol.com/noticias/Nacional/2026/07/20/1206114/coquimbo-compleja-afectacion-sistema-frontal.html"},
+    "desconcierto-30-07-2026": {"medio": "El Desconcierto", "fecha": "2026-07-30", "titulo": "El Niño 1997: temporales en el norte de Chile recuerdan lluvias destructivas de hace 30 años", "url": "https://eldesconcierto.cl/medio-ambiente/el-nino-1997-temporales-el-norte-chile-recuerdan-lluvias-destructivas-hace-30-anos-n5460887"},
+    "onemi-2017": {"medio": "ONEMI (repositorio digital)", "fecha": "2017-05", "titulo": "Informe del evento hidrometeorológico de mayo de 2017", "url": "https://repositoriodigitalonemi.cl/web/handle/2012/1783"},
+    "latercera-alerta-roja": {"medio": "La Tercera", "fecha": "2017-05-12", "titulo": "Onemi declara alerta roja para La Serena, Coquimbo, Vicuña y Paihuano por sistema frontal", "url": "https://www.latercera.com/nacional/noticia/onemi-declara-alerta-roja-para-la-serena-coquimbo-vicuna-y-paihuano-por-sistema-frontal/MPCOEVZKVBC7HPJMQLT53ZAFVA/"},
+    "subdere-2017": {"medio": "SUBDERE", "fecha": "2017-05", "titulo": "Recursos para comunas afectadas por los aluviones en Coquimbo", "url": "https://www.subdere.gov.cl/node/75692"},
+    "watchers-2017": {"medio": "The Watchers", "fecha": "2017-05-15", "titulo": "Deadly floods hit Atacama and Coquimbo, Chile", "url": "https://watchers.news/2017/05/15/chile-floods-may-2017/"},
+    "sernageomin-2015": {"medio": "SERNAGEOMIN", "fecha": "2015-05", "titulo": "Efectos geológicos del evento meteorológico de marzo de 2015", "url": "https://research.csiro.au/gestion-copiapo/wp-content/uploads/sites/216/2018/01/103-Efectos-geologicos-del-evento-meteorologico-de-marzo-de-2015-SERNAGEOMIN-2015.pdf"},
+    "elmostrador-25-03-2015": {"medio": "El Mostrador", "fecha": "2015-03-25", "titulo": "Lluvias en Vicuña dejan 120 damnificados y más de 80 casas afectadas", "url": "https://www.elmostrador.cl/noticias/pais/2015/03/25/lluvias-en-vicuna-dejan-120-damnificados-y-mas-de-80-casas-afectadas/"},
+    "mop-2015-2025": {"medio": "MOP, Dirección de Planeamiento", "fecha": "2026-01", "titulo": "Región de Coquimbo: análisis histórico de afectaciones 2015–2025 (SIEMOP)", "url": "https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/Coquimbo_Analisis-Historico-de-afectaciones-2015-2025.pdf"}
+  }
+}

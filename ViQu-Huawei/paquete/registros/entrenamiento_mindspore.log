@@ -1,0 +1,9 @@
+# python -m central.modelo_borde --motor mindspore --datos paquete/datos/borde_export/borde_entrenamiento.parquet
+# 2026-12-09T12:42:10-03:00 · Python 3.12.10 · MindSpore 2.11.0 · NumPy 1.26.4 · CPU
+   15 min | MAE 0.30 cm · rojo: precisión 98.0% [0%–100%], detección 93.7% [0%–99%], CSI 0.919 (optimista: 98.8% / 95.1%)
+   30 min | MAE 0.34 cm · rojo: precisión 97.6% [0%–100%], detección 91.8% [0%–98%], CSI 0.898 (optimista: 97.7% / 94.4%)
+   60 min | MAE 0.43 cm · rojo: precisión 96.7% [91%–99%], detección 86.6% [0%–91%], CSI 0.841 (optimista: 96.7% / 87.3%)
+  120 min | MAE 0.67 cm · rojo: precisión 78.2% [0%–98%], detección 68.3% [0%–73%], CSI 0.574 (optimista: 81.6% / 71.3%)
+  por crecida: 4/6 anticipadas (mediana 22.5 min); falsas alarmas en 0/112 bloques sin rojo
+  modelo de borde (MindSpore 2.11.0) en <carpeta temporal>/borde: borde.npz, borde.mindir y metricas.json
+# fin 2026-12-09T12:46:05-03:00

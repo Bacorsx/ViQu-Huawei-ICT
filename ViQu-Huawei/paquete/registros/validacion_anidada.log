@@ -1,0 +1,14 @@
+# python -m central.modelo_borde --anidada --datos paquete/datos/borde_export/borde_entrenamiento.parquet
+# 2026-12-09T12:34:39-03:00 · Python 3.15.0
+  pliegue 1/5: 0 con crecida · umbrales 15 min 79 cm, 30 min 80 cm, 60 min 77 cm, 120 min 75 cm · 61 s
+  pliegue 2/5: 0 con crecida · umbrales 15 min 79 cm, 30 min 79 cm, 60 min 81 cm, 120 min 78 cm · 111 s
+  pliegue 3/5: 1 con crecida · umbrales 15 min 80 cm, 30 min 80 cm, 60 min 78 cm, 120 min 62 cm · 195 s
+  pliegue 4/5: 1 con crecida · umbrales 15 min 75 cm, 30 min 77 cm, 60 min 68 cm, 120 min 69 cm · 271 s
+  pliegue 5/5: 1 con crecida · umbrales 15 min 77 cm, 30 min 81 cm, 60 min 66 cm, 120 min 58 cm · 322 s
+   15 min | anidada: precisión 93.6% [50%–95%], detección 98.1% [17%–100%], CSI 0.920 · otros pliegues 97.7% / 96.6% · optimista 97.8% / 97.8%
+   30 min | anidada: precisión 96.6% [96%–99%], detección 94.4% [0%–97%], CSI 0.913 · otros pliegues 98.5% / 95.1% · optimista 98.5% / 95.5%
+   60 min | anidada: precisión 84.5% [0%–88%], detección 97.4% [0%–100%], CSI 0.826 · otros pliegues 93.5% / 91.8% · optimista 94.1% / 94.4%
+  120 min | anidada: precisión 69.2% [0%–87%], detección 84.0% [0%–91%], CSI 0.611 · otros pliegues 84.3% / 74.3% · optimista 87.4% / 75.4%
+  por crecida: 4/6 anticipadas (mediana 62.5 min); falsas alarmas en 0/112 bloques sin rojo
+  → <carpeta temporal>/borde/metricas_anidada.json (igual a paquete/datos/modelos/borde/metricas_anidada.json salvo la fecha)
+# fin 2026-12-09T12:40:10-03:00

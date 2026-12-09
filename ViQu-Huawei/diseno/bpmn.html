@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViQu-Huawei: procesos BPMN</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/diagram-js.css">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/bpmn-js.css">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/bpmn-font/css/bpmn-embedded.css">
+<style>
+/* VOICE: carpeta técnica, igual que la página de diseño.
+   IDEA: el cuaderno de procesos BPMN, uno por hoja.
+   PICTURE: el diagrama renderizado ocupa casi toda la pantalla.
+   COLOUR and TYPE: blanco, tinta #101418, azul para lo seleccionado; Manrope.
+   LAYOUT: lista de procesos agrupada arriba, lienzo grande debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#55606b,#9aa6b2);--line:light-dark(#d5dbe1,#2c343c);--card:light-dark(#f5f7f9,#171d23);--acc:light-dark(#0b63c4,#6db3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1600px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+p{margin:0 0 10px;max-width:80ch}.mut{color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+.groups{display:grid;gap:10px;margin-top:14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp b{font-size:13px;color:var(--mut);width:110px;flex:none}
+.grp button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:6px 12px;min-height:36px;cursor:pointer}
+.grp button:hover,.grp button:focus-visible{border-color:var(--acc);outline:none}
+.grp button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin:18px 0 8px}
+.bar h2{margin:0;font-size:22px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.tools button:focus-visible{outline:2px solid var(--acc)}
+#desc{color:var(--mut);font-size:14.5px;max-width:100ch}
+.est{display:inline-block;font-size:12.5px;font-weight:700;border-radius:12px;padding:2px 10px;margin-right:8px;border:1px solid currentColor}
+.est-implementado{color:light-dark(#1d7a3a,#6fd08f)}.est-parcial{color:light-dark(#8a5a00,#f0b84a)}
+.est-propuesto{color:light-dark(#0b63c4,#6db3ff)}.est-hipotesis{color:light-dark(#a1312b,#ff8f85)}
+#canvas{height:min(72vh,760px);min-height:420px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px;position:relative}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#55606b;font-size:15px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:600px){.grp b{width:100%}}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>ViQu-Huawei: procesos BPMN</h1>
+<p>Los 23 procesos de ViQu-Huawei: cómo se avisa hoy una crecida, el ciclo de la alerta con ViQu, el campo y la nube, el acceso, la pantalla principal de cada rol y la mantención de los datos maestros. Arrastra para moverte y usa la rueda del mouse o los botones para el zoom. <a href="index.html">Volver al diseño general</a>.</p>
+<p class="mut">Archivos BPMN 2.0 estándar en <code>ViQu-Huawei/diseno/bpmn/</code>, generados por <code>_generar_bpmn.py</code>. Se abren en bpmn.io o Camunda Modeler y se pueden importar en Bizagi Modeler. Cada proceso indica si está implementado, si es parcial, si es una propuesta o si es una hipótesis a validar.</p>
+<div class="groups" id="groups"></div>
+<div class="bar"><h2 id="ttl">Cargando…</h2>
+<div class="tools"><button id="zin" type="button">Acercar</button><button id="zout" type="button">Alejar</button><button id="fit" type="button">Ajustar</button><button id="copy" type="button">Copiar XML</button></div></div>
+<p id="desc"></p>
+<div id="canvas"><div id="msg">Cargando diagrama…</div></div>
+<div class="legend"><span>Ícono de persona: tarea de una persona</span><span>Engranaje: tarea automática del sistema</span><span>Signo +: subproceso con su propio diagrama</span><span>Rombo: decisión</span><span>Reloj: temporizador</span><span>Sobre: mensaje o evento</span></div>
+</div>
+<script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"></script>
+<script>
+{
+const G=[
+ ["Hoy y con ViQu",["00","01"]],
+ ["Campo y nube",["02","03","04","05","20","21"]],
+ ["Acceso",["06","07","08"]],
+ ["Principal por rol",["09","10","11","12","13","14"]],
+ ["Datos maestros",["15","16","17","18"]],
+ ["Registro y entrega",["19","22"]]
+];
+const EST={implementado:"Implementado",parcial:"Parcial",propuesto:"Propuesto",hipotesis:"Hipótesis a validar"};
+const $=id=>document.getElementById(id);
+const msg=$("msg");
+let viewer=null, list=[], cur=null, xmlCur="";
+try{ viewer=new BpmnJS({container:"#canvas"}); }catch(e){ msg.textContent="No se pudo cargar el visor BPMN."; }
+function btns(){
+  const by=Object.fromEntries(list.map(x=>[x.file.slice(0,2),x]));
+  $("groups").innerHTML=G.map(([g,ids])=>'<div class="grp"><b>'+g+'</b>'+ids.filter(i=>by[i]).map(i=>{
+    const t=by[i].title.replace(/^(Principal|CRUD) /,"").replace(/\s*\(.*\)$/,"");
+    return '<button type="button" data-id="'+i+'" aria-pressed="false">'+i+' · '+esc(t)+'</button>'}).join("")+'</div>').join("");
+  $("groups").addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash="bpmn-"+b.dataset.id;});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function show(id){
+  const it=list.find(x=>x.file.startsWith(id))||list[0]; if(!it||!viewer)return;
+  cur=it; $("ttl").textContent=it.file.slice(0,2)+" · "+it.title;
+  $("desc").innerHTML='<span class="est est-'+esc(it.estado)+'">'+esc(EST[it.estado]||it.estado)+'</span>'+esc(it.nota||"");
+  document.querySelectorAll(".grp button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===it.file.slice(0,2)));
+  msg.textContent="Cargando diagrama…"; msg.style.display="grid";
+  try{
+    const r=await fetch("bpmn/"+it.file); xmlCur=await r.text();
+    await viewer.importXML(xmlCur); viewer.get("canvas").zoom("fit-viewport"); msg.style.display="none";
+  }catch(e){ msg.textContent="No se pudo abrir "+it.file; }
+}
+function route(){const m=/^#bpmn-(\d\d)$/.exec(location.hash);show(m?m[1]:"01");}
+$("zin").onclick=()=>viewer&&viewer.get("zoomScroll").stepZoom(1);
+$("zout").onclick=()=>viewer&&viewer.get("zoomScroll").stepZoom(-1);
+$("fit").onclick=()=>viewer&&viewer.get("canvas").zoom("fit-viewport");
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(xmlCur);$("copy").textContent="Copiado";}catch(e){$("copy").textContent="No se pudo copiar";}setTimeout(()=>$("copy").textContent="Copiar XML",1500);};
+addEventListener("hashchange",route);
+fetch("bpmn/index.json").then(r=>r.json()).then(j=>{list=j;btns();route();}).catch(()=>{msg.textContent="No se pudo cargar la lista de procesos.";$("ttl").textContent="Error";});
+}
+</script>
+</body>
+</html>

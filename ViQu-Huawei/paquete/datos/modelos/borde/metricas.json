@@ -1,0 +1,155 @@
+{
+  "motor": "MindSpore 2.11.0",
+  "equivalencia_numpy_max_cm": 7.152557373046875e-07,
+  "entrenado": "2026-11-20T17:38:05+00:00",
+  "filas": 149567,
+  "validacion": "GroupKFold(5) por bloques de eventos; umbral F-beta (beta = 1.0) elegido sin fuga (con los otros pliegues); IC 95 % por remuestreo de bloques",
+  "metricas": {
+    "15min": {
+      "MAE_cm": 0.29537616209396766,
+      "MAE_eventos_cm": 0.4711750482983635,
+      "umbral_cm": 80.63151040904259,
+      "umbrales_por_pliegue_cm": [
+        80.63151040904259,
+        80.63151040904259,
+        79.51156812623329,
+        81.84176464655886,
+        80.63151040904259
+      ],
+      "precision": 0.98046875,
+      "deteccion": 0.9365671641791045,
+      "CSI": 0.9194139194139194,
+      "pr_auc": 0.9861421818638079,
+      "instantes_rojo": 268,
+      "ic95": {
+        "precision": [
+          0.0,
+          1.0
+        ],
+        "deteccion": [
+          0.0,
+          0.9885057471264368
+        ],
+        "bloques": 59
+      },
+      "optimista": {
+        "precision": 0.9883720930232558,
+        "deteccion": 0.9514925373134329,
+        "CSI": 0.940959409594096
+      }
+    },
+    "30min": {
+      "MAE_cm": 0.34200834372691624,
+      "MAE_eventos_cm": 0.6788886853831052,
+      "umbral_cm": 79.36850921710133,
+      "umbrales_por_pliegue_cm": [
+        79.36850921710133,
+        79.36850921710133,
+        78.17854997290483,
+        83.07047305995812,
+        79.36850921710133
+      ],
+      "precision": 0.9761904761904762,
+      "deteccion": 0.917910447761194,
+      "CSI": 0.8978102189781022,
+      "pr_auc": 0.9830472407017931,
+      "instantes_rojo": 268,
+      "ic95": {
+        "precision": [
+          0.0,
+          1.0
+        ],
+        "deteccion": [
+          0.0,
+          0.9770114942528736
+        ],
+        "bloques": 59
+      },
+      "optimista": {
+        "precision": 0.9768339768339769,
+        "deteccion": 0.9440298507462687,
+        "CSI": 0.9233576642335767
+      }
+    },
+    "60min": {
+      "MAE_cm": 0.43338017203478013,
+      "MAE_eventos_cm": 1.2747306173929158,
+      "umbral_cm": 79.58861064435872,
+      "umbrales_por_pliegue_cm": [
+        79.58861064435872,
+        79.58861064435872,
+        79.58861064435872,
+        80.09300303307373,
+        79.58861064435872
+      ],
+      "precision": 0.9666666666666667,
+      "deteccion": 0.8656716417910447,
+      "CSI": 0.8405797101449275,
+      "pr_auc": 0.9590273895165274,
+      "instantes_rojo": 268,
+      "ic95": {
+        "precision": [
+          0.9125,
+          0.99375
+        ],
+        "deteccion": [
+          0.0,
+          0.9085714285714286
+        ],
+        "bloques": 59
+      },
+      "optimista": {
+        "precision": 0.9669421487603306,
+        "deteccion": 0.8731343283582089,
+        "CSI": 0.8478260869565217
+      }
+    },
+    "120min": {
+      "MAE_cm": 0.674788726854169,
+      "MAE_eventos_cm": 2.6427512223020235,
+      "umbral_cm": 73.92073105967259,
+      "umbrales_por_pliegue_cm": [
+        73.92073105967259,
+        73.92073105967259,
+        69.7054612488817,
+        77.57655022719307,
+        73.73564916251394
+      ],
+      "precision": 0.782051282051282,
+      "deteccion": 0.6828358208955224,
+      "CSI": 0.5736677115987461,
+      "pr_auc": 0.8474770547073108,
+      "instantes_rojo": 268,
+      "ic95": {
+        "precision": [
+          0.0,
+          0.9846153846153847
+        ],
+        "deteccion": [
+          0.0,
+          0.7314285714285714
+        ],
+        "bloques": 59
+      },
+      "optimista": {
+        "precision": 0.8162393162393162,
+        "deteccion": 0.7126865671641791,
+        "CSI": 0.6141479099678456
+      }
+    }
+  },
+  "por_evento": {
+    "crecidas": 6,
+    "crecidas_anticipadas": 4,
+    "anticipacion_mediana_min": 22.5,
+    "bloques_sin_rojo": 112,
+    "bloques_con_falsa_alarma": 0
+  },
+  "perfil_base": {
+    "id": "quebrada",
+    "rojo_cm": 80,
+    "unidades": "cm, mm y minutos de la quebrada piloto (comun/perfiles.py)"
+  },
+  "segundos_entrenamiento_final": 51.0,
+  "nota": "Nivel simulado salvo que la Gold traiga datos de terreno (config.MODO = 'terreno')."
+}

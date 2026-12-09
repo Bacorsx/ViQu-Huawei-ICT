@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_p07" targetNamespace="http://inacap.cl/ficha-del-vecino" exporter="Ficha del Vecino - generador" exporterVersion="1.0">
+  <bpmn:collaboration id="col_p07">
+    <bpmn:participant id="pool_p07" name="Cerrar sesión" processRef="proc_p07" />
+  </bpmn:collaboration>
+  <bpmn:process id="proc_p07" name="Cerrar sesión" isExecutable="false">
+    <bpmn:laneSet id="ls_p07">
+      <bpmn:lane id="p07_lane0" name="Usuario">
+        <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>u1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="p07_lane1" name="Central ViQu">
+        <bpmn:flowNodeRef>c1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="p07_lane2" name="Visualizador">
+        <bpmn:flowNodeRef>v1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>e</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s" name="">
+      <bpmn:outgoing>p07_f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="u1" name="Elegir «Salir»">
+      <bpmn:incoming>p07_f1</bpmn:incoming>
+      <bpmn:outgoing>p07_f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="c1" name="Invalidar la sesión (POST /sesion/salir)">
+      <bpmn:incoming>p07_f2</bpmn:incoming>
+      <bpmn:outgoing>p07_f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="v1" name="Volver a la portada sin datos en pantalla">
+      <bpmn:incoming>p07_f3</bpmn:incoming>
+      <bpmn:outgoing>p07_f4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="e" name="">
+      <bpmn:incoming>p07_f4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="p07_f1" name="" sourceRef="s" targetRef="u1" />
+    <bpmn:sequenceFlow id="p07_f2" name="" sourceRef="u1" targetRef="c1" />
+    <bpmn:sequenceFlow id="p07_f3" name="" sourceRef="c1" targetRef="v1" />
+    <bpmn:sequenceFlow id="p07_f4" name="" sourceRef="v1" targetRef="e" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia_p07">
+    <bpmndi:BPMNPlane id="pl_p07" bpmnElement="col_p07">
+      <bpmndi:BPMNShape id="pool_p07_di" bpmnElement="pool_p07" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="950" height="480" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p07_lane0_di" bpmnElement="p07_lane0" isHorizontal="true">
+        <dc:Bounds x="50" y="20" width="920" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p07_lane1_di" bpmnElement="p07_lane1" isHorizontal="true">
+        <dc:Bounds x="50" y="180" width="920" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p07_lane2_di" bpmnElement="p07_lane2" isHorizontal="true">
+        <dc:Bounds x="50" y="340" width="920" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s_di" bpmnElement="s">
+        <dc:Bounds x="177" y="92" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="u1_di" bpmnElement="u1">
+        <dc:Bounds x="305" y="80" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c1_di" bpmnElement="c1">
+        <dc:Bounds x="475" y="240" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="v1_di" bpmnElement="v1">
+        <dc:Bounds x="645" y="400" width="120" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e_di" bpmnElement="e">
+        <dc:Bounds x="857" y="412" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="p07_f1_di" bpmnElement="p07_f1">
+        <di:waypoint x="213" y="110" />
+        <di:waypoint x="305" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p07_f2_di" bpmnElement="p07_f2">
+        <di:waypoint x="425" y="110" />
+        <di:waypoint x="450" y="110" />
+        <di:waypoint x="450" y="270" />
+        <di:waypoint x="475" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p07_f3_di" bpmnElement="p07_f3">
+        <di:waypoint x="595" y="270" />
+        <di:waypoint x="620" y="270" />
+        <di:waypoint x="620" y="430" />
+        <di:waypoint x="645" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="p07_f4_di" bpmnElement="p07_f4">
+        <di:waypoint x="765" y="430" />
+        <di:waypoint x="857" y="430" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

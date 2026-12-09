@@ -1,0 +1,24 @@
+# Central de ViQu-Huawei: API + visualizador, SOLO en 127.0.0.1:8000. Desde afuera se entra por nginx (HTTPS, con
+# usuario y clave por rol) o por un túnel SSH; central/seguridad.py trata como remoto todo lo que llega reenviado.
+[Unit]
+Description=ViQu-Huawei - API y visualizador (127.0.0.1:8000)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=@USUARIO@
+Group=@USUARIO@
+WorkingDirectory=@APP@
+EnvironmentFile=@ETC@/viqu.env
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+ExecStart=@PY@ -m uvicorn central.api:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1 --log-level warning
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=@APP@
+
+[Install]
+WantedBy=multi-user.target

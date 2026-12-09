@@ -1,0 +1,15 @@
+ViQu-Huawei · Ravine Watch (Vigía de Quebrada)
+Copyright 2026 Team ViQu, INACAP La Serena (Coquimbo Region, Chile)
+
+Source code: Apache License 2.0 (see LICENSE).
+Documents (Markdown, Word and PowerPoint files, diagrams): Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+Third-party software keeps its own license: see ViQu-Huawei/THIRD_PARTY_NOTICES.md.
+
+Data included in ViQu-Huawei/paquete/:
+- Rainfall records from the CEAZA-Met network (Centro de Estudios Avanzados en Zonas Áridas, https://www.ceazamet.cl).
+  Cite CEAZA-Met as the source; reuse follows CEAZA's data policy.
+- Water levels are simulated from that rainfall; they are not field measurements.
+
+The competition templates in plantillas/ belong to Huawei ICT Competition and are included only to fill them in.

@@ -1,0 +1,12 @@
+# python -m herramientas.demo_borde --backend numpy   (modelo paquete/datos/modelos/borde)
+# 2026-12-09T12:34:44-03:00 · Python 3.15.0
+Backend: numpy · ROJO = 80.0 cm · pronóstico 60 min antes de que cada crecida cruce el rojo
+  crecida 1 (sensor 1, 2000-06-09 18:15): ahora 26 cm → +15 min 33 cm, +30 min 38 cm, +60 min 43 cm, +120 min 36 cm · sin aviso (0.117 ms)
+  crecida 2 (sensor 3, 2000-06-09 18:35): ahora 25 cm → +15 min 30 cm, +30 min 34 cm, +60 min 38 cm, +120 min 38 cm · sin aviso (0.057 ms)
+  crecida 3 (sensor 1, 2000-09-18 11:05): ahora 60 cm → +15 min 64 cm, +30 min 66 cm, +60 min 79 cm, +120 min 100 cm · sin aviso (0.055 ms)
+  crecida 4 (sensor 3, 2000-09-18 09:55): ahora 57 cm → +15 min 60 cm, +30 min 62 cm, +60 min 72 cm, +120 min 87 cm · sin aviso (0.061 ms)
+  crecida 5 (sensor 1, 2001-03-08 01:30): ahora 49 cm → +15 min 61 cm, +30 min 72 cm, +60 min 85 cm, +120 min 89 cm · AVISO ROJO a 60 min (0.072 ms)
+      A 60 min se prevén 85 cm (ahora 49 cm): lluvia 15 min–1 h +23.7 cm (24 %); umbral regional de lluvia +22.6 cm (23 %); lluvia antecedente (24–72 h) −20.7 cm (21 %).
+  crecida 6 (sensor 3, 2001-03-08 01:15): ahora 43 cm → +15 min 50 cm, +30 min 56 cm, +60 min 83 cm, +120 min 132 cm · AVISO ROJO a 60 min (0.068 ms)
+      A 60 min se prevén 83 cm (ahora 43 cm): nivel hace 15–60 min +11.8 cm (17 %); umbral regional de lluvia +11.4 cm (16 %); lluvia antecedente (24–72 h) −11.3 cm (16 %).
+Avisadas 60 min antes: 2 de 6 (crecidas simuladas; ver REPRODUCE_EN.md)

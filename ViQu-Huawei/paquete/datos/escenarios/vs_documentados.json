@@ -1,0 +1,14 @@
+{
+ "lluvias_reales": 54,
+ "documentados": 1,
+ "documentados_reproducidos": 1,
+ "aluviones_sin_registro": 0,
+ "eventos": [
+  {
+   "evento": "2026-07-16",
+   "estacion": "LSC",
+   "documentado": true,
+   "aluvion_simulado": true
+  }
+ ]
+}

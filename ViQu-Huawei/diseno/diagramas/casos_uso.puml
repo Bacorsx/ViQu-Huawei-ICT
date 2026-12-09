@@ -1,0 +1,53 @@
+@startuml
+title ViQu-Huawei - Casos de uso
+left to right direction
+actor "Operador COGRID" as Op
+actor "Jefatura" as Jef
+actor "Científico" as Cie
+actor "Analista" as Ana
+actor "Tesista" as Tes
+actor "Técnico de terreno" as Tec
+actor "Administrador del equipo" as Adm
+actor "Gateway de borde" as Gw
+actor "Huawei Cloud IoTDA" as Iot
+actor "Otra institución" as Ext
+rectangle "ViQu-Huawei" {
+  usecase "Ver semáforo, mapa y pronóstico" as UC1
+  usecase "Seguir el protocolo sugerido" as UC2
+  usecase "Registrar acción en el acta" as UC3
+  usecase "Pedir verificación en terreno\n(propuesto)" as UC4
+  usecase "Gestionar escenarios y beneficio" as UC5
+  usecase "Revisar auditoría y trazabilidad" as UC6
+  usecase "Revisar métricas del modelo de borde" as UC7
+  usecase "Configurar sitio y nodos" as UC8
+  usecase "Cambiar el sitio a distancia" as UC9
+  usecase "Enviar tramas y estados" as UC10
+  usecase "Pronosticar en el borde" as UC11
+  usecase "Gestionar usuarios y el servidor" as UC12
+  usecase "Consultar series y alertas con clave" as UC13
+  usecase "Iniciar sesión" as UC0
+}
+Op --> UC1
+Op --> UC2
+Op --> UC3
+Op --> UC4
+Jef --> UC1
+Jef --> UC3
+Jef --> UC5
+Cie --> UC6
+Cie --> UC7
+Ana --> UC6
+Tes --> UC6
+Tec --> UC8
+Tec --> UC9
+Tec --> UC4
+Gw --> UC10
+Gw --> UC11
+UC9 --> Iot
+Adm --> UC12
+Ext --> UC13
+UC1 ..> UC0 : <<include>>
+UC3 ..> UC0 : <<include>>
+UC5 ..> UC0 : <<include>>
+UC6 ..> UC0 : <<include>>
+@enduml

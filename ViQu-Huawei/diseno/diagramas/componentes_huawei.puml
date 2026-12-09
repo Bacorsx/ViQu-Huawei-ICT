@@ -1,0 +1,56 @@
+@startuml
+title ViQu-Huawei - Componentes (con las piezas de Huawei)
+package "Gateway de borde (Orange Pi AIpro)" {
+  [rns_gateway] --> [ingesta]
+  [ingesta] --> [capa_critica]
+  [capa_critica] --> [inferencia_borde]
+  [capa_critica] --> [semaforo_local]
+  [rns_gateway] --> [reenvio]
+  [rns_gateway] --> [enlace (Iridium)]
+  [rns_gateway] --> [huawei_iotda]
+}
+package "comun" {
+  [telemetria]
+  [kalman]
+  [reglas]
+  [auditoria]
+  [sitio / perfiles]
+  [mlp_numpy]
+  [cache]
+}
+package "Central" {
+  [api (FastAPI)] --> [api_v1]
+  [api (FastAPI)] --> [api_datos]
+  [api_v1] --> [oro]
+  [api_v1] --> [protocolo]
+  [carga] --> [silver]
+  [silver] --> [gold]
+  [gold] --> [modelo (XGBoost)]
+  [modelo_borde (MindSpore / sklearn)]
+}
+package "Visualizador (React)" {
+  [vistas por rol] --> [servicios/fuente]
+}
+cloud "Huawei Cloud" {
+  [IoTDA]
+  [DCS for Redis]
+  [ModelArts]
+  [OBS]
+}
+database "PostgreSQL 17 / RDS" as PG
+[ingesta] --> [telemetria]
+[capa_critica] --> [kalman]
+[capa_critica] --> [reglas]
+[capa_critica] --> [auditoria]
+[inferencia_borde] --> [mlp_numpy]
+[inferencia_borde] --> [sitio / perfiles]
+[huawei_iotda] --> [IoTDA] : MQTT/TLS
+[huawei_iotda] --> [sitio / perfiles] : sombra validada
+[reenvio] --> [api (FastAPI)] : HTTPS mTLS 1.3
+[carga] --> PG
+[cache] ..> [DCS for Redis]
+[modelo_borde (MindSpore / sklearn)] ..> [ModelArts] : entrena
+[modelo_borde (MindSpore / sklearn)] --> [inferencia_borde] : borde.npz / borde.mindir
+[carga] ..> [OBS] : respaldo Bronce
+[servicios/fuente] --> [api_v1] : HTTP + SSE
+@enduml

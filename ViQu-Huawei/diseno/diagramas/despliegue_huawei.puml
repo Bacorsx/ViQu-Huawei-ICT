@@ -1,0 +1,42 @@
+@startuml
+title ViQu-Huawei - Despliegue (piloto Santa Gracia y Huawei Cloud LA-Santiago)
+node "Quebrada Santa Gracia" {
+  node "Nodo sensor N01\nESP32-S3 + SX1262" as N1
+  node "Nodo sensor N03" as N3
+  node "Repetidor N02\nReticulum" as N2
+}
+node "Gateway Cerro Grande\nOrange Pi AIpro (Ascend 310B)" as GW {
+  artifact "gateway/ (Python)" as GA
+  artifact "borde.mindir / borde.npz" as BM
+  node "NPU Ascend 310B" as NPU
+  node "Semáforo LED" as LED
+  node "T-Beam RNode (USB)" as RN
+  node "Módem Iridium SBD" as IR
+}
+cloud "Huawei Cloud LA-Santiago (presupuesto cero, se enciende para la demo)" {
+  node "ECS Ubuntu\nDocker: API + visualizador" as ECS
+  database "RDS for PostgreSQL" as RDS
+  database "DCS for Redis" as DCS
+  node "IoTDA\ndispositivo ViQuEstado" as IOT
+  storage "OBS\nrespaldos" as OBS
+  node "ModelArts\nMindSpore" as MA
+}
+node "PC INACAP (alternativa local)\nPostgreSQL 17 + iniciador" as PC
+node "Equipo del usuario\nnavegador por rol" as USR
+N1 --> N2 : LoRa 915 MHz
+N3 --> N2 : LoRa 915 MHz
+N2 --> RN : LoRa 11,4 km
+RN --> GA : USB serie
+GA --> BM
+BM --> NPU : MindSpore Lite + CANN
+GA --> LED
+GA --> IR : estado urgente
+GA --> ECS : HTTPS mTLS 1.3 (4G)
+GA --> PC : HTTPS mTLS 1.3 (alternativa)
+GA ..> IOT : MQTT/TLS 8883
+ECS --> RDS
+ECS --> DCS
+ECS ..> OBS
+MA ..> BM : borde.mindir
+USR --> ECS : HTTPS
+@enduml

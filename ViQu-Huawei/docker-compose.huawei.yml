@@ -1,0 +1,15 @@
+# Huawei Cloud: la central en un ECS, con la base en RDS for PostgreSQL y la caché en DCS for Redis (docs/HUAWEI_CLOUD.md).
+#   docker compose -f docker-compose.yml -f docker-compose.huawei.yml run --rm historia
+#   docker compose -f docker-compose.yml -f docker-compose.huawei.yml up -d api
+# En .env: VIQU_DB_URL (RDS) y VIQU_REDIS_URL (DCS), ambas con la IP PRIVADA de la VPC. No se levanta el contenedor postgres.
+x-huawei: &huawei
+  environment:
+    EDGE_DB_URL: ${VIQU_DB_URL:?define VIQU_DB_URL (RDS for PostgreSQL) en .env}
+    VIQU_REDIS_URL: ${VIQU_REDIS_URL:-}
+  depends_on: !reset []
+
+services:
+  historia:
+    <<: *huawei
+  api:
+    <<: *huawei

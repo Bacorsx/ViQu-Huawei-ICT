@@ -1,0 +1,140 @@
+[
+ {
+  "file": "00_aviso_hoy_sin_viqu.bpmn",
+  "title": "Aviso de crecida hoy, sin ViQu (hipótesis a validar)",
+  "estado": "hipotesis",
+  "nota": "El aviso llega cuando alguien ve el agua. Entre la lluvia en la cabecera y la verificación no hay datos de la quebrada: ese es el hueco que cubre ViQu."
+ },
+ {
+  "file": "01_ciclo_de_la_alerta.bpmn",
+  "title": "Ciclo de la alerta con ViQu (de la medición al cierre del evento)",
+  "estado": "parcial",
+  "nota": "ViQu sugiere y registra; no declara alertas ni ordena evacuaciones (Ley 21.364). Hasta el registro en el acta está implementado; la coordinación con SENAPRED y el cierre formal deben acordarse con el COGRID comunal."
+ },
+ {
+  "file": "02_envio_de_trama.bpmn",
+  "title": "Envío de una trama del nodo a la central (con y sin enlace)",
+  "estado": "implementado",
+  "nota": "gateway/ingesta.py, gateway/reenvio.py, gateway/enlace.py y central/carga.py."
+ },
+ {
+  "file": "03_pronostico_de_borde.bpmn",
+  "title": "Pronóstico en el borde con Ascend (y respaldo sin NPU)",
+  "estado": "parcial",
+  "nota": "gateway/inferencia_borde.py y gateway/huawei_iotda.py. La ruta Ascend no se ha probado en una placa: si falla, vuelve a numpy."
+ },
+ {
+  "file": "04_perdida_de_senal.bpmn",
+  "title": "Pérdida de señal como evidencia",
+  "estado": "implementado",
+  "nota": "gateway/capa_critica.py."
+ },
+ {
+  "file": "05_verificacion_en_terreno.bpmn",
+  "title": "Verificación en terreno de un ROJO sin confirmar (check-in del técnico)",
+  "estado": "propuesto",
+  "nota": "Idea tomada de FichaDelVecino. Da evidencia de terreno para validar el modelo (crítica del evaluador externo)."
+ },
+ {
+  "file": "06_inicio_de_sesion.bpmn",
+  "title": "Inicio de sesión por rol",
+  "estado": "implementado",
+  "nota": "POST /api/v1/sesion (central/api_v1.py, comun/usuarios.py)."
+ },
+ {
+  "file": "07_cerrar_sesion.bpmn",
+  "title": "Cerrar sesión",
+  "estado": "implementado",
+  "nota": ""
+ },
+ {
+  "file": "08_instalacion.bpmn",
+  "title": "Instalación en un equipo nuevo",
+  "estado": "implementado",
+  "nota": "Instalar ViQu-Huawei.cmd, lanzador/verificar.py y lanzador/instalar.py."
+ },
+ {
+  "file": "09_principal_jefatura.bpmn",
+  "title": "Principal Jefatura",
+  "estado": "implementado",
+  "nota": "Vistas: jefatura, cogrid y gestión."
+ },
+ {
+  "file": "10_principal_cogrid.bpmn",
+  "title": "Principal COGRID",
+  "estado": "parcial",
+  "nota": "La verificación en terreno (proceso 05) es propuesta."
+ },
+ {
+  "file": "11_principal_cientifico.bpmn",
+  "title": "Principal Científico",
+  "estado": "implementado",
+  "nota": ""
+ },
+ {
+  "file": "12_principal_analista.bpmn",
+  "title": "Principal Analista",
+  "estado": "implementado",
+  "nota": ""
+ },
+ {
+  "file": "13_principal_tesista.bpmn",
+  "title": "Principal Tesista",
+  "estado": "implementado",
+  "nota": ""
+ },
+ {
+  "file": "14_principal_administrador.bpmn",
+  "title": "Principal Administrador del equipo",
+  "estado": "implementado",
+  "nota": "lanzador/iniciador.py; la API de sistema solo responde desde 127.0.0.1."
+ },
+ {
+  "file": "15_crud_usuario_rol.bpmn",
+  "title": "CRUD Usuario y rol",
+  "estado": "parcial",
+  "nota": "Crear, listar y clave nueva existen (python -m comun.usuarios); desactivar es propuesto."
+ },
+ {
+  "file": "16_crud_sitio.bpmn",
+  "title": "CRUD Sitio (variables de la quebrada)",
+  "estado": "parcial",
+  "nota": "Se edita el archivo sitios/<id>.json y se valida (docs/MANUAL_SITIOS.md); no hay pantalla."
+ },
+ {
+  "file": "17_crud_nodo.bpmn",
+  "title": "CRUD Nodo sensor",
+  "estado": "parcial",
+  "nota": "El aprovisionamiento de claves existe (gateway/aprovisionar.py); el resto es propuesto."
+ },
+ {
+  "file": "18_crud_escenario.bpmn",
+  "title": "CRUD Escenario de gestión",
+  "estado": "parcial",
+  "nota": "Guardar escenarios existe (POST /gestion/escenarios); la regla de bloqueo es propuesta."
+ },
+ {
+  "file": "19_registrar_acta.bpmn",
+  "title": "Registrar una acción en el acta del COGRID",
+  "estado": "implementado",
+  "nota": "POST /api/v1/protocolo/acta (central/protocolo.py)."
+ },
+ {
+  "file": "20_sitio_a_distancia.bpmn",
+  "title": "Cambiar las variables del sitio a distancia (sombra de IoTDA)",
+  "estado": "implementado",
+  "nota": "gateway/huawei_iotda.py y comun/sitio.py; requiere crear el producto en IoTDA."
+ },
+ {
+  "file": "21_reentrenar_modelo_borde.bpmn",
+  "title": "Reentrenar y validar el modelo de borde",
+  "estado": "parcial",
+  "nota": "central/modelo_borde.py; la corrida en ModelArts y la prueba en la placa están pendientes."
+ },
+ {
+  "file": "22_entrega_a_otra_institucion.bpmn",
+  "title": "Entrega de datos a otra institución",
+  "estado": "implementado",
+  "nota": "central/api_datos.py."
+ }
+]

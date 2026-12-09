@@ -1,0 +1,19 @@
+@startuml
+title ViQu-Huawei - Estados de la alerta (capa crítica del gateway)
+hide empty description
+[*] --> VERDE
+VERDE --> AMARILLO : nivel >= 40 cm, subida >= 10 cm en 15 min,\nlluvia >= 5 mm en 1 h o geófono sobre umbral
+AMARILLO --> ROJO : nivel >= 80 cm, subida >= 25 cm en 15 min,\nlluvia >= 12 mm en 1 h o cable de ruptura
+VERDE --> ROJO : cable de ruptura o salto con respaldo
+AMARILLO --> ROJO_SC : rojo sin evidencia física\n(o pérdida de señal con el repetidor también callado)
+ROJO_SC --> ROJO : aparece la evidencia\n(o la confirma el técnico: propuesto)
+ROJO --> AMARILLO : baja con histéresis
+AMARILLO --> VERDE : baja con histéresis
+ROJO_SC --> AMARILLO : baja con histéresis
+VERDE --> GRIS : sin dato confiable
+AMARILLO --> GRIS : sin dato confiable
+ROJO --> GRIS : sin dato confiable
+GRIS --> VERDE : vuelve un dato confiable
+state "ROJO sin confirmar" as ROJO_SC
+note "El pronóstico de borde no mueve estos estados:\nanticipa y explica. Umbrales en config.ALERTA\ny en el archivo del sitio." as N1
+@enduml

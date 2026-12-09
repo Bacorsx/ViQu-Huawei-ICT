@@ -1,0 +1,697 @@
+{
+ "generado": "2026-12-05T17:33:05+00:00",
+ "fuentes": [
+  "OpenStreetMap (Overpass, ODbL)",
+  "geo/sitio.json",
+  "geo/hidro.json"
+ ],
+ "quebradas": [
+  {
+   "id": "santa-gracia",
+   "nombre": "Quebrada Santa Gracia",
+   "comuna": "La Serena",
+   "region": "Coquimbo",
+   "fase": 1,
+   "largo_km": 64.49,
+   "area_km2": 1075.1,
+   "tc_min": 452,
+   "tc_rango_min": [
+    452,
+    990
+   ],
+   "melton": 0.08,
+   "tipo_evento": "crecida",
+   "caja": [
+    -71.191624,
+    -29.906153,
+    -70.876665,
+    -29.557589
+   ],
+   "tramos": [
+    {
+     "id": "santa-gracia-descarga",
+     "nombre": "Descarga (hasta Islón)",
+     "posicion": "descarga",
+     "km_desde": 0.0,
+     "km_hasta": 3.1
+    },
+    {
+     "id": "santa-gracia-medio",
+     "nombre": "Tramo medio (Islón – Valle Lambert)",
+     "posicion": "medio",
+     "km_desde": 3.1,
+     "km_hasta": 10.1
+    },
+    {
+     "id": "santa-gracia-cabecera",
+     "nombre": "Cabecera (aguas arriba de Valle Lambert)",
+     "posicion": "cabecera",
+     "km_desde": 10.1,
+     "km_hasta": 64.49
+    }
+   ],
+   "puntos_impacto": [
+    {
+     "id": "osm-w1116320487",
+     "nombre": "Ruta D-201",
+     "tipo": "camino",
+     "lat": -29.897853,
+     "lon": -71.17996,
+     "km_desembocadura": 1.81,
+     "distancia_cauce_m": 42,
+     "fuente": "OpenStreetMap way/1116320487 (ODbL)"
+    },
+    {
+     "id": "osm-n214224591",
+     "nombre": "Islón",
+     "tipo": "poblado",
+     "lat": -29.897063,
+     "lon": -71.185284,
+     "km_desembocadura": 2.07,
+     "distancia_cauce_m": 411,
+     "fuente": "OpenStreetMap node/214224591 (ODbL)"
+    },
+    {
+     "id": "osm-w834821177",
+     "nombre": "Zona industrial",
+     "tipo": "industria",
+     "lat": -29.895632,
+     "lon": -71.181505,
+     "km_desembocadura": 2.07,
+     "distancia_cauce_m": 15,
+     "fuente": "OpenStreetMap way/834821177 (ODbL)"
+    },
+    {
+     "id": "osm-w994897157",
+     "nombre": "Colegio F-33 Islón 1905",
+     "tipo": "infraestructura",
+     "lat": -29.897557,
+     "lon": -71.185318,
+     "km_desembocadura": 2.07,
+     "distancia_cauce_m": 439,
+     "fuente": "OpenStreetMap way/994897157 (ODbL)"
+    },
+    {
+     "id": "osm-n5296891839",
+     "nombre": "San Roque",
+     "tipo": "poblado",
+     "lat": -29.899126,
+     "lon": -71.170908,
+     "km_desembocadura": 3.4,
+     "distancia_cauce_m": 575,
+     "fuente": "OpenStreetMap node/5296891839 (ODbL)"
+    },
+    {
+     "id": "osm-n13038839164",
+     "nombre": "Nueva Esperanza",
+     "tipo": "poblado",
+     "lat": -29.89881,
+     "lon": -71.161816,
+     "km_desembocadura": 3.99,
+     "distancia_cauce_m": 562,
+     "fuente": "OpenStreetMap node/13038839164 (ODbL)"
+    },
+    {
+     "id": "osm-n1059519691",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.893638,
+     "lon": -71.162169,
+     "km_desembocadura": 4.26,
+     "distancia_cauce_m": 13,
+     "fuente": "OpenStreetMap node/1059519691 (ODbL)"
+    },
+    {
+     "id": "osm-n2822008523",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.892945,
+     "lon": -71.159436,
+     "km_desembocadura": 4.57,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/2822008523 (ODbL)"
+    },
+    {
+     "id": "osm-n5296891840",
+     "nombre": "Villa Santa Ana",
+     "tipo": "poblado",
+     "lat": -29.895545,
+     "lon": -71.150268,
+     "km_desembocadura": 5.04,
+     "distancia_cauce_m": 632,
+     "fuente": "OpenStreetMap node/5296891840 (ODbL)"
+    },
+    {
+     "id": "osm-n214189706",
+     "nombre": "Nuevo Renacer",
+     "tipo": "poblado",
+     "lat": -29.892317,
+     "lon": -71.145809,
+     "km_desembocadura": 5.57,
+     "distancia_cauce_m": 575,
+     "fuente": "OpenStreetMap node/214189706 (ODbL)"
+    },
+    {
+     "id": "osm-n13038839165",
+     "nombre": "San Antonio",
+     "tipo": "poblado",
+     "lat": -29.887574,
+     "lon": -71.14642,
+     "km_desembocadura": 5.92,
+     "distancia_cauce_m": 220,
+     "fuente": "OpenStreetMap node/13038839165 (ODbL)"
+    },
+    {
+     "id": "osm-n214220891",
+     "nombre": "El Romero",
+     "tipo": "poblado",
+     "lat": -29.888653,
+     "lon": -71.140144,
+     "km_desembocadura": 6.25,
+     "distancia_cauce_m": 721,
+     "fuente": "OpenStreetMap node/214220891 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675110",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.870089,
+     "lon": -71.134323,
+     "km_desembocadura": 8.2,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/11476675110 (ODbL)"
+    },
+    {
+     "id": "osm-w1236097017",
+     "nombre": "Zona industrial",
+     "tipo": "industria",
+     "lat": -29.862099,
+     "lon": -71.127173,
+     "km_desembocadura": 9.4,
+     "distancia_cauce_m": 106,
+     "fuente": "OpenStreetMap way/1236097017 (ODbL)"
+    },
+    {
+     "id": "osm-n5511947593",
+     "nombre": "Valle Lambert",
+     "tipo": "poblado",
+     "lat": -29.862566,
+     "lon": -71.116857,
+     "km_desembocadura": 9.72,
+     "distancia_cauce_m": 963,
+     "fuente": "OpenStreetMap node/5511947593 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675108",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.85818,
+     "lon": -71.125221,
+     "km_desembocadura": 9.72,
+     "distancia_cauce_m": 79,
+     "fuente": "OpenStreetMap node/11476675108 (ODbL)"
+    },
+    {
+     "id": "osm-w28380938",
+     "nombre": "Ruta D-255",
+     "tipo": "camino",
+     "lat": -29.845544,
+     "lon": -71.116908,
+     "km_desembocadura": 11.36,
+     "distancia_cauce_m": 116,
+     "fuente": "OpenStreetMap way/28380938 (ODbL)"
+    },
+    {
+     "id": "osm-n214185758",
+     "nombre": "Lambert",
+     "tipo": "poblado",
+     "lat": -29.843259,
+     "lon": -71.12044,
+     "km_desembocadura": 11.65,
+     "distancia_cauce_m": 255,
+     "fuente": "OpenStreetMap node/214185758 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675107",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.843067,
+     "lon": -71.117801,
+     "km_desembocadura": 11.65,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/11476675107 (ODbL)"
+    },
+    {
+     "id": "osm-w277830376",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.843067,
+     "lon": -71.117801,
+     "km_desembocadura": 11.65,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap way/277830376 (ODbL)"
+    },
+    {
+     "id": "osm-w553338851",
+     "nombre": "Colegio Lambert",
+     "tipo": "infraestructura",
+     "lat": -29.84317,
+     "lon": -71.118661,
+     "km_desembocadura": 11.65,
+     "distancia_cauce_m": 84,
+     "fuente": "OpenStreetMap way/553338851 (ODbL)"
+    },
+    {
+     "id": "osm-w948241206",
+     "nombre": "PMGD Parque Fotovoltaico Las Rojas",
+     "tipo": "industria",
+     "lat": -29.841614,
+     "lon": -71.110767,
+     "km_desembocadura": 12.43,
+     "distancia_cauce_m": 674,
+     "fuente": "OpenStreetMap way/948241206 (ODbL)"
+    },
+    {
+     "id": "osm-w1236097018",
+     "nombre": "Planta San Lorenzo",
+     "tipo": "industria",
+     "lat": -29.832683,
+     "lon": -71.104753,
+     "km_desembocadura": 13.4,
+     "distancia_cauce_m": 305,
+     "fuente": "OpenStreetMap way/1236097018 (ODbL)"
+    },
+    {
+     "id": "osm-n8642695808",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.813683,
+     "lon": -71.094137,
+     "km_desembocadura": 15.8,
+     "distancia_cauce_m": 37,
+     "fuente": "OpenStreetMap node/8642695808 (ODbL)"
+    },
+    {
+     "id": "osm-w932450500",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.803346,
+     "lon": -71.078995,
+     "km_desembocadura": 17.72,
+     "distancia_cauce_m": 55,
+     "fuente": "OpenStreetMap way/932450500 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709007",
+     "nombre": "Llano de los Pequenes",
+     "tipo": "poblado",
+     "lat": -29.787984,
+     "lon": -71.069495,
+     "km_desembocadura": 19.83,
+     "distancia_cauce_m": 448,
+     "fuente": "OpenStreetMap node/5917709007 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997024",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.781855,
+     "lon": -71.072692,
+     "km_desembocadura": 20.34,
+     "distancia_cauce_m": 83,
+     "fuente": "OpenStreetMap node/12470997024 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675106",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.774173,
+     "lon": -71.060316,
+     "km_desembocadura": 21.94,
+     "distancia_cauce_m": 96,
+     "fuente": "OpenStreetMap node/11476675106 (ODbL)"
+    },
+    {
+     "id": "osm-w1448539755",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.774254,
+     "lon": -71.060364,
+     "km_desembocadura": 21.94,
+     "distancia_cauce_m": 104,
+     "fuente": "OpenStreetMap way/1448539755 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709008",
+     "nombre": "Los Corralitos",
+     "tipo": "poblado",
+     "lat": -29.77424,
+     "lon": -71.045483,
+     "km_desembocadura": 23.3,
+     "distancia_cauce_m": 482,
+     "fuente": "OpenStreetMap node/5917709008 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675105",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.769952,
+     "lon": -71.046213,
+     "km_desembocadura": 23.3,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/11476675105 (ODbL)"
+    },
+    {
+     "id": "osm-w1448539756",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.769952,
+     "lon": -71.046213,
+     "km_desembocadura": 23.3,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap way/1448539756 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675104",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.765708,
+     "lon": -71.039903,
+     "km_desembocadura": 24.13,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/11476675104 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675103",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.766753,
+     "lon": -71.032506,
+     "km_desembocadura": 24.81,
+     "distancia_cauce_m": 70,
+     "fuente": "OpenStreetMap node/11476675103 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675102",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.753567,
+     "lon": -71.028363,
+     "km_desembocadura": 26.45,
+     "distancia_cauce_m": 52,
+     "fuente": "OpenStreetMap node/11476675102 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709009",
+     "nombre": "Las Añañucas",
+     "tipo": "poblado",
+     "lat": -29.751154,
+     "lon": -71.026444,
+     "km_desembocadura": 26.72,
+     "distancia_cauce_m": 113,
+     "fuente": "OpenStreetMap node/5917709009 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675099",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.746919,
+     "lon": -71.024038,
+     "km_desembocadura": 27.9,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/11476675099 (ODbL)"
+    },
+    {
+     "id": "osm-w1360647073",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.746919,
+     "lon": -71.024038,
+     "km_desembocadura": 27.9,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap way/1360647073 (ODbL)"
+    },
+    {
+     "id": "osm-n12594340772",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.741191,
+     "lon": -71.02046,
+     "km_desembocadura": 29.36,
+     "distancia_cauce_m": 113,
+     "fuente": "OpenStreetMap node/12594340772 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675096",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.735513,
+     "lon": -71.016682,
+     "km_desembocadura": 29.94,
+     "distancia_cauce_m": 54,
+     "fuente": "OpenStreetMap node/11476675096 (ODbL)"
+    },
+    {
+     "id": "osm-n214185901",
+     "nombre": "Agua Grande",
+     "tipo": "poblado",
+     "lat": -29.733885,
+     "lon": -71.017304,
+     "km_desembocadura": 30.24,
+     "distancia_cauce_m": 161,
+     "fuente": "OpenStreetMap node/214185901 (ODbL)"
+    },
+    {
+     "id": "osm-w1360485469",
+     "nombre": "Obra de agua",
+     "tipo": "bocatoma",
+     "lat": -29.732999,
+     "lon": -71.017705,
+     "km_desembocadura": 30.24,
+     "distancia_cauce_m": 207,
+     "fuente": "OpenStreetMap way/1360485469 (ODbL)"
+    },
+    {
+     "id": "osm-w277830377",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.731298,
+     "lon": -71.015276,
+     "km_desembocadura": 30.5,
+     "distancia_cauce_m": 30,
+     "fuente": "OpenStreetMap way/277830377 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675093",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.72545,
+     "lon": -71.011894,
+     "km_desembocadura": 31.13,
+     "distancia_cauce_m": 116,
+     "fuente": "OpenStreetMap node/11476675093 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997570",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.707178,
+     "lon": -71.005424,
+     "km_desembocadura": 33.65,
+     "distancia_cauce_m": 0,
+     "fuente": "OpenStreetMap node/12470997570 (ODbL)"
+    },
+    {
+     "id": "osm-n12594426147",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.700995,
+     "lon": -70.999505,
+     "km_desembocadura": 35.86,
+     "distancia_cauce_m": 37,
+     "fuente": "OpenStreetMap node/12594426147 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709010",
+     "nombre": "La Llanca",
+     "tipo": "poblado",
+     "lat": -29.653994,
+     "lon": -70.979523,
+     "km_desembocadura": 44.28,
+     "distancia_cauce_m": 69,
+     "fuente": "OpenStreetMap node/5917709010 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709012",
+     "nombre": "Los Lilios",
+     "tipo": "poblado",
+     "lat": -29.64261,
+     "lon": -70.978208,
+     "km_desembocadura": 46.01,
+     "distancia_cauce_m": 826,
+     "fuente": "OpenStreetMap node/5917709012 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997569",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.647479,
+     "lon": -70.972247,
+     "km_desembocadura": 46.01,
+     "distancia_cauce_m": 53,
+     "fuente": "OpenStreetMap node/12470997569 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997567",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.645007,
+     "lon": -70.965769,
+     "km_desembocadura": 46.8,
+     "distancia_cauce_m": 82,
+     "fuente": "OpenStreetMap node/12470997567 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709013",
+     "nombre": "Rincón Azul Alto",
+     "tipo": "poblado",
+     "lat": -29.643039,
+     "lon": -70.960452,
+     "km_desembocadura": 47.71,
+     "distancia_cauce_m": 54,
+     "fuente": "OpenStreetMap node/5917709013 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709014",
+     "nombre": "Pocitos",
+     "tipo": "poblado",
+     "lat": -29.639887,
+     "lon": -70.950319,
+     "km_desembocadura": 48.52,
+     "distancia_cauce_m": 489,
+     "fuente": "OpenStreetMap node/5917709014 (ODbL)"
+    },
+    {
+     "id": "osm-w227956448",
+     "nombre": "Ruta D-205",
+     "tipo": "camino",
+     "lat": -29.637781,
+     "lon": -70.958973,
+     "km_desembocadura": 49.04,
+     "distancia_cauce_m": 60,
+     "fuente": "OpenStreetMap way/227956448 (ODbL)"
+    },
+    {
+     "id": "osm-n214191605",
+     "nombre": "Almirante Latorre",
+     "tipo": "poblado",
+     "lat": -29.636651,
+     "lon": -70.956316,
+     "km_desembocadura": 49.29,
+     "distancia_cauce_m": 104,
+     "fuente": "OpenStreetMap node/214191605 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675089",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.636052,
+     "lon": -70.956673,
+     "km_desembocadura": 49.29,
+     "distancia_cauce_m": 66,
+     "fuente": "OpenStreetMap node/11476675089 (ODbL)"
+    },
+    {
+     "id": "osm-w1178145843",
+     "nombre": "Escuela Almirante Latorre",
+     "tipo": "infraestructura",
+     "lat": -29.636544,
+     "lon": -70.957018,
+     "km_desembocadura": 49.29,
+     "distancia_cauce_m": 40,
+     "fuente": "OpenStreetMap way/1178145843 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709015",
+     "nombre": "El Ratón",
+     "tipo": "poblado",
+     "lat": -29.634086,
+     "lon": -70.948468,
+     "km_desembocadura": 50.11,
+     "distancia_cauce_m": 168,
+     "fuente": "OpenStreetMap node/5917709015 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709017",
+     "nombre": "Huerto Doña María",
+     "tipo": "poblado",
+     "lat": -29.634632,
+     "lon": -70.946086,
+     "km_desembocadura": 50.41,
+     "distancia_cauce_m": 293,
+     "fuente": "OpenStreetMap node/5917709017 (ODbL)"
+    },
+    {
+     "id": "osm-n5917709016",
+     "nombre": "El Gallo",
+     "tipo": "poblado",
+     "lat": -29.628416,
+     "lon": -70.947803,
+     "km_desembocadura": 51.07,
+     "distancia_cauce_m": 91,
+     "fuente": "OpenStreetMap node/5917709016 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675084",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.627091,
+     "lon": -70.943288,
+     "km_desembocadura": 51.33,
+     "distancia_cauce_m": 146,
+     "fuente": "OpenStreetMap node/11476675084 (ODbL)"
+    },
+    {
+     "id": "osm-n214212414",
+     "nombre": "La Matanza",
+     "tipo": "poblado",
+     "lat": -29.624049,
+     "lon": -70.932116,
+     "km_desembocadura": 52.21,
+     "distancia_cauce_m": 596,
+     "fuente": "OpenStreetMap node/214212414 (ODbL)"
+    },
+    {
+     "id": "osm-n11476675081",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.622939,
+     "lon": -70.940189,
+     "km_desembocadura": 52.47,
+     "distancia_cauce_m": 4,
+     "fuente": "OpenStreetMap node/11476675081 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997238",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.57317,
+     "lon": -70.894245,
+     "km_desembocadura": 61.74,
+     "distancia_cauce_m": 34,
+     "fuente": "OpenStreetMap node/12470997238 (ODbL)"
+    },
+    {
+     "id": "osm-n12470997237",
+     "nombre": "Vado sin nombre",
+     "tipo": "vado",
+     "lat": -29.55706,
+     "lon": -70.87626,
+     "km_desembocadura": 64.49,
+     "distancia_cauce_m": 71,
+     "fuente": "OpenStreetMap node/12470997237 (ODbL)"
+    }
+   ]
+  }
+ ]
+}

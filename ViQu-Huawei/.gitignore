@@ -1,0 +1,17 @@
+/datos/
+firmware/build/
+firmware/.pio/
+__pycache__/
+.venv/
+.pytest_cache/
+
+# claves de acceso: nunca al repositorio
+credenciales.json
+.env
+
+# frontend: las dependencias no se suben; el build (frontend/dist) SÍ, para instalar sin Node
+frontend/node_modules/
+# el .gitignore de la raíz excluye todo dist/ (paquetes de Release); este sí va
+!frontend/dist/
+frontend/.vite/
+*.tsbuildinfo

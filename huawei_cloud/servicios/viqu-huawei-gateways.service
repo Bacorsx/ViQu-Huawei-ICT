@@ -1,0 +1,24 @@
+# Recepción de los gateways (POST /central/bronze y /central/borde) con mTLS 1.3 en 8443: sin un certificado de gateway
+# emitido por la CA del proyecto (huawei_cloud/certificados.sh) la conexión no se acepta. Docs: docs/RETICULUM.md §4.
+[Unit]
+Description=ViQu-Huawei - recepción de gateways con mTLS (8443)
+After=network-online.target viqu-huawei-api.service
+Wants=network-online.target
+
+[Service]
+User=@USUARIO@
+Group=@USUARIO@
+WorkingDirectory=@APP@
+EnvironmentFile=@ETC@/viqu.env
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+ExecStart=@PY@ -m uvicorn central.api:app --host 0.0.0.0 --port 8443 --ssl-certfile @ETC@/pki/central.crt --ssl-keyfile @ETC@/pki/central.key --ssl-ca-certs @ETC@/pki/ca_proyecto.crt --ssl-cert-reqs 2 --log-level warning
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=@APP@
+
+[Install]
+WantedBy=multi-user.target

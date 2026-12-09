@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ViQu · Tactical Operational Dark UI.
+   Tokens en :root (oscuro por omisión, es una sala de operación) y variante clara para proyector.
+   Severidad: SIEMPRE color + ícono + texto (nunca solo color). Números tabulares para que no bailen al actualizar. */
+:root {
+  --fondo: #070b14;
+  --superficie: #0d1422;
+  --superficie-2: #131c2e;
+  --superficie-3: #1a2539;
+  --borde: #22304a;
+  --borde-fuerte: #2f4166;
+  --texto: #e6edf6;
+  --texto-2: #9fb0c9;
+  --texto-3: #6b7d99;
+  --acento: #22d3ee;
+  --acento-2: #3b82f6;
+  --verde: #22c55e;
+  --amarillo: #facc15;
+  --rojo: #f43f5e;
+  --rojo-sc: #fb923c;
+  --gris: #64748b;
+  --sim: #a855f7;
+  --demo: #f59e0b;
+  --agua: #38bdf8;
+  --tierra: #a16207;
+  --sombra: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+/* Modo día «papel pizarra»: nada en blanco puro (cansa la vista). Fondo gris azulado medio, paneles un tono más
+   claro, textos azul tinta en vez de negro y acentos algo apagados; el contraste de texto sigue sobre AA. */
+:root[data-theme="light"] {
+  --fondo: #c9d3df;
+  --superficie: #dde4ec;
+  --superficie-2: #d3dbe5;
+  --superficie-3: #c3cedb;
+  --borde: #b2bfcf;
+  --borde-fuerte: #95a5ba;
+  --texto: #15202f;
+  --texto-2: #33445c;
+  --texto-3: #536680;
+  --acento: #0b6577;
+  --acento-2: #2547a8;
+  --verde: #17703a;
+  --amarillo: #8a5a06;
+  --rojo: #a8173b;
+  --rojo-sc: #a93e0e;
+  --gris: #5b6b80;
+  --sim: #6b2fb3;
+  --demo: #9a4d07;
+  --agua: #145f8f;
+  --tierra: #7c4a12;
+  --sombra: 0 1px 2px rgb(21 32 47 / 0.10), 0 6px 16px rgb(21 32 47 / 0.08);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-sup: var(--superficie);
+  --color-sup2: var(--superficie-2);
+  --color-sup3: var(--superficie-3);
+  --color-borde: var(--borde);
+  --color-borde2: var(--borde-fuerte);
+  --color-tx: var(--texto);
+  --color-tx2: var(--texto-2);
+  --color-tx3: var(--texto-3);
+  --color-acento: var(--acento);
+  --color-acento2: var(--acento-2);
+  --color-verde: var(--verde);
+  --color-amarillo: var(--amarillo);
+  --color-rojo: var(--rojo);
+  --color-rojosc: var(--rojo-sc);
+  --color-gris: var(--gris);
+  --color-sim: var(--sim);
+  --color-demo: var(--demo);
+  --color-agua: var(--agua);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+
+html, body, #raiz { height: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); letter-spacing: -0.01em; }
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+.etiqueta { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-3); font-weight: 600; }
+.viejo { opacity: 0.55; filter: saturate(0.4); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--borde-fuerte); border-radius: 8px; border: 2px solid var(--fondo); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* franja de modo (SIMULACIÓN / DEMO) con rayas diagonales: imposible confundirla con operación real */
+.franja-modo {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 10px, rgb(0 0 0 / 0.18) 10px 20px);
+}
+@keyframes latido { 0%, 100% { opacity: 1 } 50% { opacity: 0.35 } }
+.latido { animation: latido 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .latido { animation: none; } }
+
+/* MapLibre: controles con el tema */
+.maplibregl-ctrl-group { background: var(--superficie) !important; border: 1px solid var(--borde) !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(var(--invertir, 0.85)); }
+:root[data-theme="light"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: none; }
+.maplibregl-ctrl-attrib { background: rgb(0 0 0 / 0.45) !important; color: var(--texto-3) !important; font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: var(--texto-2) !important; }
+.maplibregl-popup-content { background: var(--superficie-2) !important; color: var(--texto); border: 1px solid var(--borde-fuerte); border-radius: 8px !important; padding: 10px 12px !important; box-shadow: var(--sombra) !important; }
+.maplibregl-popup-tip { border-top-color: var(--borde-fuerte) !important; border-bottom-color: var(--borde-fuerte) !important; }
+.maplibregl-popup-close-button { color: var(--texto-2); font-size: 16px; padding: 2px 6px; }
+
+/* Monitoreo y análisis: dibujos de equipos (features/monitoreo/DibujosEquipo.tsx) y diagramas del camino del dato. */
+.equipo-dibujo, .diagrama { font-family: var(--font-sans); }
+.equipo-dibujo text.t, .diagrama text.t { fill: var(--texto); font-size: 13px; font-weight: 600; }
+.equipo-dibujo text.s, .diagrama text.s { fill: var(--texto-2); font-size: 11.5px; }
+.equipo-dibujo text.v, .diagrama text.v { fill: var(--acento); font-size: 12px; font-weight: 600; font-family: var(--font-mono); }
+.equipo-dibujo .linea, .diagrama .linea { stroke: var(--texto-3); stroke-width: 2; fill: none; }
+.equipo-dibujo .caja { fill: var(--superficie-2); stroke: var(--texto); stroke-width: 1.8; }
+.equipo-dibujo .bus { stroke: var(--acento-2); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+.equipo-dibujo .haz { stroke-width: 1.6; stroke-dasharray: 3 4; }
+.equipo-dibujo .equipo.off { opacity: 0.3; filter: grayscale(1); }
+.equipo-dibujo .agua { transition: d 1.2s ease; }
+.equipo-dibujo .gota { stroke: var(--agua); stroke-width: 1.3; opacity: 0.55; animation: caer 0.9s linear infinite; }
+@keyframes caer { from { transform: translateY(-12px); } to { transform: translateY(250px); opacity: 0; } }
+.equipo-dibujo .ondas path { animation: latido 1.4s ease-in-out infinite; }
+@keyframes vibrar { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+.equipo-dibujo .vibra { animation: vibrar 0.18s linear infinite; transform-box: fill-box; stroke: var(--rojo-sc); }
+/* «flujo»: el trazo avanza en el sentido del dato */
+@keyframes flujo { to { stroke-dashoffset: -24; } }
+.flujo { stroke-dasharray: 7 5; animation: flujo 0.9s linear infinite; }
+.diagrama .flecha { stroke-width: 2.4; fill: none; }
+.diagrama .etapa { cursor: pointer; }
+.diagrama .etapa:hover rect.fondo, .diagrama .etapa:focus-visible rect.fondo { fill: var(--superficie-3); }
+@media (prefers-reduced-motion: reduce) {
+  .flujo, .equipo-dibujo .gota, .equipo-dibujo .ondas path, .equipo-dibujo .vibra { animation: none; }
+  .equipo-dibujo .gota { display: none; }
+  .paquete { display: none; }
+}
