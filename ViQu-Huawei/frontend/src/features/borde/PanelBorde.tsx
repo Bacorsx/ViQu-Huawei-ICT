@@ -6,7 +6,7 @@
 // Solo presenta: el semáforo lo deciden las reglas del gateway y el pronóstico lo calcula el modelo de borde.
 import { BrainCircuit, Cpu, WifiOff } from "lucide-react";
 import { useBorde } from "@/app/datos";
-import { useT } from "@/app/idioma";
+import { type ClaveTexto, useT } from "@/app/idioma";
 import { PildoraSeveridad, SEV, cx, formato } from "@/components/base";
 import type { EstadoGateway, SensorBorde } from "@/types/borde";
 import type { Severidad } from "@/types/dominio";
@@ -165,7 +165,7 @@ export function VistaGateway() {
     <div className="h-full overflow-auto p-4 space-y-3">
       <div className="rounded-xl p-4 flex items-center justify-between gap-4 flex-wrap"
            style={{ background: `color-mix(in srgb, ${SEV[peor].color} 28%, transparent)`, border: `2px solid ${SEV[peor].color}` }}>
-        <span className="text-4xl font-black" style={{ color: SEV[peor].color }}>{SEV[peor].texto.toUpperCase()}</span>
+        <span className="text-4xl font-black" style={{ color: SEV[peor].color }}>{t(`sev.${peor}` as ClaveTexto).toUpperCase()}</span>
         {!b.vigente && <span className="text-amarillo font-semibold">{t("gw.viejo")} ({Math.round(b.edad_s ?? 0)} s)</span>}
         <Encabezado b={b} grande />
       </div>

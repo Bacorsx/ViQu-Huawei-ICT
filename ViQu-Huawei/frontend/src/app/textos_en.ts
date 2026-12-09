@@ -41,6 +41,16 @@ export const EN: Record<string, string> = {
   "Normal": "Normal",
   "SIN SEÑAL": "NO SIGNAL",
   "· calibrado": "· calibrated",
+  // grupos de variables de la explicación del modelo de borde (gateway/inferencia_borde.py, GRUPOS_BORDE)
+  "Nivel actual": "Current level",
+  "Nivel hace 15–60 min": "Level 15–60 min ago",
+  "Subida 15–30 min": "Rise over 15–30 min",
+  "Lluvia 15 min–1 h": "Rain 15 min–1 h",
+  "Lluvia 3–6 h": "Rain 3–6 h",
+  "Lluvia antecedente (24–72 h)": "Antecedent rain (24–72 h)",
+  "Umbral regional de lluvia": "Regional rain threshold",
+  "Vibración del suelo": "Ground vibration",
+  "Sensor aguas arriba": "Upstream sensor",
   "No se pudo ingresar": "Could not sign in",
   "· Vigía de Quebrada": "· Ravine Watch",
   "Vigía de Quebrada": "Ravine Watch",
@@ -1052,6 +1062,9 @@ export const PATRONES: [string, string][] = [
   ["No se pudo cargar {}", "Could not load {1}"],
   ["Isoterma 0 °C (modelo, no medición): {}", "0 °C freezing level (model, not a measurement): {1}"],
   ["{} m s.n.m.", "{1} m a.s.l."],
+  // explicación del modelo de borde (gateway/inferencia_borde.py): los grupos se traducen con FRAGMENTOS
+  ["A {} se prevén {} cm (ahora {} cm): {}.", "In {1}: {2} cm expected (now {3} cm): {4}."],
+  ["Ajuste del perfil «{}»", "Profile adjustment «{1}»"],
   ["km {} · {} m s.n.m.", "km {1} · {2} m a.s.l."],
 ];
 
@@ -1060,4 +1073,15 @@ export const FRAGMENTOS: [RegExp, string][] = [
   [/\bnivel (\S+ cm ≥)/g, "level $1"],
   [/\blluvia (\S+ mm\/1 h ≥)/g, "rain $1"],
   [/\bsubida (\S+ cm\/15 min ≥)/g, "rise $1"],
+  // grupos de la explicación del modelo de borde, en minúscula dentro de la frase del «porqué»
+  [/\bnivel actual\b/g, "current level"],
+  [/\bnivel hace 15–60 min/g, "level 15–60 min ago"],
+  [/\bsubida 15–30 min/g, "rise over 15–30 min"],
+  [/\blluvia 15 min–1 h/g, "rain 15 min–1 h"],
+  [/\blluvia 3–6 h/g, "rain 3–6 h"],
+  [/\blluvia antecedente \(24–72 h\)/g, "antecedent rain (24–72 h)"],
+  [/\bumbral regional de lluvia/g, "regional rain threshold"],
+  [/(^|[\s;])vibración del suelo/g, "$1ground vibration"],
+  [/\bsensor aguas arriba/g, "upstream sensor"],
+  [/\bajuste del perfil «/g, "profile adjustment «"],
 ];

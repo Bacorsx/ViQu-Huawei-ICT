@@ -1,4 +1,4 @@
-import{c as d,j as a,e as c}from"./index-BGuk3gOc.js";import{a as i}from"./tablas-BvXnoLBM.js";/**
+import{c as d,j as a,e as c}from"./index-DJlTAd5s.js";import{a as i}from"./tablas-BvXnoLBM.js";/**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.

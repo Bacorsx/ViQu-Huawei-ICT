@@ -1,4 +1,4 @@
-import{c as B,j as e,l as V,p as W,V as g,S as w,R as H,y as G,e as L,n as S,g as R,T as b}from"./index-BGuk3gOc.js";import{a as f}from"./tablas-BvXnoLBM.js";import{a as P,c as p,b as N,t as Q,G as U}from"./Grafico-CQnMoA7Q.js";import{u as K,P as D}from"./Plegable-CKe2gF9O.js";import{A as Z}from"./database-Cn77MEEm.js";import{C as J}from"./cpu-DLsQA163.js";/**
+import{c as B,j as e,l as V,p as W,V as g,S as w,R as H,y as G,e as L,n as S,g as R,T as b}from"./index-DJlTAd5s.js";import{a as f}from"./tablas-BvXnoLBM.js";import{a as P,c as p,b as N,t as Q,G as U}from"./Grafico-GwUDD2sj.js";import{u as K,P as D}from"./Plegable-BOf-Lpqc.js";import{A as Z}from"./database-D04BKy-O.js";import{C as J}from"./cpu-DI_Fn-ef.js";/**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.

@@ -15,6 +15,7 @@ sent at each stage, and nothing else. Spanish guide for the team: [LEEME.md](LEE
 | [`ViQu-Huawei/REPRODUCE_EN.md`](ViQu-Huawei/REPRODUCE_EN.md) | Step-by-step reproduction of the results |
 | `Instalar ViQu-Huawei.cmd`, `Abrir ViQu-Huawei.exe` | Windows installer (first time) and launcher |
 | `instalar_huawei.sh`, `abrir_huawei.sh` | Linux installer and launcher |
+| [`.cloudbuild/build.yml`](.cloudbuild/build.yml) | CodeArts Build task (YAML 2.0): Python tests, web app type check and build, Docker image to SWR, JUnit report. Not yet run on CodeArts |
 | [`huawei_cloud/`](huawei_cloud/) | One-command deployment on a Huawei Cloud ECS (`desplegar_ecs.sh`) and operations (`viqu.sh`): new sites, new training data, retraining, OBS backup |
 | [`salida/`](salida/) | Documents submitted: entry form (Template 1), regional-stage slides (Template 2) and the software-engineering annex (Spanish) |
 

@@ -1,0 +1,64 @@
+# CodeArts Build: compilación y pruebas de ViQu-Huawei (formato YAML 2.0 de CodeArts Build).
+# Se usa al crear la tarea de compilación «por código» apuntando a este repositorio (CodeArts Repo o GitHub).
+# Guía paso a paso y evidencias: ver la guía de CodeArts del equipo (fuera del repositorio).
+#
+# Qué hace:
+#   1. Pruebas de Python (pytest) sin PostgreSQL: las pruebas que necesitan base se omiten solas.
+#      Resultado esperado (2026-12-09, mismo comando en Windows): 281 aprobadas, 13 omitidas.
+#   2. Revisión de tipos y compilación del visualizador (tsc + vite), si el entorno trae Node.
+#   3. Imagen Docker del servidor, publicada en SWR (opcional: requiere la organización de SWR).
+#   4. Informe de pruebas (JUnit XML) como artefacto de la compilación.
+version: 2.0
+
+params:
+  - name: swr_org          # organización de SWR (crearla antes en la consola de SWR)
+    value: viqu
+  - name: swr_region       # región de SWR; LA-Santiago = la-south-2
+    value: la-south-2
+
+env:
+  resource:
+    type: docker
+    arch: X86
+    class: 4U8G
+
+steps:
+  BUILD:
+    - sh:
+        name: pruebas-python
+        inputs:
+          command: |
+            set -e
+            cd ViQu-Huawei
+            python3 --version || true
+            python3 -m pip install --user --quiet uv
+            ~/.local/bin/uv venv --quiet -p 3.12 .venv-ci
+            ~/.local/bin/uv pip install --quiet -p .venv-ci/bin/python -r requirements.txt "pytest>=8.0" "paho-mqtt>=2.0" "redis>=5.0"
+            mkdir -p ../informes
+            .venv-ci/bin/python -m pytest pruebas -q -rs -p no:cacheprovider --junitxml=../informes/pruebas.xml
+    - sh:
+        name: visualizador
+        inputs:
+          command: |
+            set -e
+            cd ViQu-Huawei/frontend
+            if command -v npm >/dev/null 2>&1; then
+              npm ci --no-audit --no-fund
+              npm run build
+            else
+              echo "Este entorno no trae Node: se omite la compilación del visualizador (frontend/dist ya viene en el repositorio)."
+            fi
+    - build_image:
+        name: imagen-servidor
+        inputs:
+          regions: ["${swr_region}"]
+          organization: ${swr_org}
+          image_name: viqu-huawei
+          image_tag: ${GIT_COMMIT}
+          context_path: ViQu-Huawei
+          dockerfile_path: ViQu-Huawei/Dockerfile
+          ignore_fail: true
+    - upload_artifact:
+        inputs:
+          path: "informes/pruebas.xml"
+          name: pruebas.xml

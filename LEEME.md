@@ -14,6 +14,7 @@ Resumen en inglés para el jurado: [README.md](README.md).
 | `Instalar ViQu-Huawei.cmd`, `Abrir ViQu-Huawei.exe` | Instalador (primera vez) y lanzador en Windows |
 | `instalar_huawei.sh`, `abrir_huawei.sh` | Instalador y lanzador en Linux |
 | `huawei_cloud/` | Despliegue en un ECS de Huawei Cloud en un comando (`desplegar_ecs.sh`) y operación (`viqu.sh`): sitios nuevos, datos nuevos, reentrenar, respaldo en OBS. Ver `huawei_cloud/LEEME.md` |
+| `.cloudbuild/build.yml` | Compilación en CodeArts Build: pruebas, visualizador, imagen Docker a SWR e informe de pruebas |
 | `salida/` | Lo que se envía (ver abajo) |
 | `LICENSE`, `NOTICE` | Apache-2.0 para el código, CC BY 4.0 para documentos, fuentes de datos y plantillas |
 
