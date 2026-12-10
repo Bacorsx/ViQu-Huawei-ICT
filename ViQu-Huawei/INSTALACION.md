@@ -105,6 +105,8 @@ en cualquier momento, dentro de `ViQu-Huawei/`: `.venv\Scripts\python -m lanzado
 | `postgres.url_prueba apunta a la misma base que postgres.url` | Corregir `credenciales.json`: la base de prueba debe ser otra (por ejemplo `viqu_huawei_prueba`) |
 | `La base no tiene la historia procesada pero sí datos históricos cargados a mano` | El instalador no pisa esos datos: borrar la base `viqu_huawei` y volver a ejecutar, o generar la historia con `python -m central.pipeline historia` (~25 min) |
 | `El paquete de datos está dañado` o `Faltan partes del paquete` | Volver a descargar el repositorio |
+|`Error de direccionamiento de PostgreSQL`|Modificar en ...PostgreSQL\17\data: el archivo postgresql.conf y remplazar en # - Connection Settings -
+` listen_addresses = 'localhost'# (antes '*')` y despues reiniciar el servicio de PostgreSQL|
 
 ### Al abrir ViQu
 
