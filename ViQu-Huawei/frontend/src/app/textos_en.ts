@@ -6,6 +6,18 @@
 // {1}, {2}… en la traducción ({n} = solo un número).
 
 export const EN: Record<string, string> = {
+  "anidada: StratifiedGroupKFold(5) externo × StratifiedGroupKFold(3) interno por bloques de eventos; umbral F-beta (beta = 1.0) elegido solo con pliegues internos; sin rojo para aprender → umbral físico; IC 95 % por remuestreo de bloques":
+    "nested: outer StratifiedGroupKFold(5) × inner StratifiedGroupKFold(3) by event blocks; F-beta threshold (beta = 1.0) chosen only on inner folds; no red to learn from → physical threshold; 95 % CI by resampling blocks",
+  "Nivel simulado salvo que la Gold traiga datos de terreno (config.MODO = 'terreno'). Con pocas crecidas los IC son anchos: informar la cifra junto a su intervalo.":
+    "Simulated level unless the Gold layer holds field data (config.MODO = 'terreno'). With few floods the CIs are wide: report each figure with its interval.",
+  "Misma ejecución, por crecida": "Same run, per flood",
+  "Aviso previo": "Early warning",
+  "Mediana": "Median",
+  "Falsas alarmas": "False alarms",
+  "Reglas solas (rojo)": "Rules only (red)",
+  "Reglas solas (amarillo o más)": "Rules only (yellow or above)",
+  "Pronóstico (15–60 min)": "Forecast (15–60 min)",
+  "Reglas + pronóstico": "Rules + forecast",
   // ---- Generales, rutas y portada ----
   "Científico": "Scientist",
   "Gestión": "Management",
@@ -984,6 +996,11 @@ export const EN: Record<string, string> = {
 
 /** Textos con valores que cambian: {} en el español, {1}, {2}… en el inglés. */
 export const PATRONES: [string, string][] = [
+  ["Cifras informadas: {}", "Reported figures: {1}"],
+  ["Otra medida (no es la informada): el modelo publicado, validación simple por bloques, da a 15 min precisión {} y detección {}; mediana {} min por crecida.",
+   "Another measure (not the reported one): the published model, simple block validation, gives at 15 min precision {1} and recall {2}; median {3} min per flood."],
+  ["Otra medida (no es la informada): el modelo publicado, validación simple por bloques, da a 15 min precisión {} y detección {}.",
+   "Another measure (not the reported one): the published model, simple block validation, gives at 15 min precision {1} and recall {2}."],
   ["{} · ViQu", "{1} · ViQu"],
   ["{} · cabecera", "{1} · headwaters"],
   ["{} · tramo medio", "{1} · middle reach"],
@@ -1070,6 +1087,8 @@ export const PATRONES: [string, string][] = [
 
 /** Trozos que se reemplazan dentro de textos más largos (motivos de alerta del gateway, unidades). */
 export const FRAGMENTOS: [RegExp, string][] = [
+  [/validación del modelo publicado/g, "published model's validation"],
+  [/validación anidada/g, "nested validation"],
   [/\bnivel (\S+ cm ≥)/g, "level $1"],
   [/\blluvia (\S+ mm\/1 h ≥)/g, "rain $1"],
   [/\bsubida (\S+ cm\/15 min ≥)/g, "rise $1"],

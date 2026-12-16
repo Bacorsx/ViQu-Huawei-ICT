@@ -15,6 +15,7 @@ Resumen en inglés para el jurado: [README.md](README.md).
 | `instalar_huawei.sh`, `abrir_huawei.sh` | Instalador y lanzador en Linux |
 | `huawei_cloud/` | Despliegue en un ECS de Huawei Cloud en un comando (`desplegar_ecs.sh`) y operación (`viqu.sh`): sitios nuevos, datos nuevos, reentrenar, respaldo en OBS. Ver `huawei_cloud/LEEME.md` |
 | `.cloudbuild/build.yml` | Compilación en CodeArts Build: pruebas, visualizador, imagen Docker a SWR e informe de pruebas |
+| `literatura/` | Registro de la revisión: 625 estudios leídos enteros, con DOI y juicio por pieza |
 | `salida/` | Lo que se envía (ver abajo) |
 | `LICENSE`, `NOTICE` | Apache-2.0 para el código, CC BY 4.0 para documentos, fuentes de datos y plantillas |
 
@@ -65,7 +66,7 @@ Deben coincidir con la documentación de ingeniería (`ViQu-Huawei/docs/INGENIER
 | Dato | Valor | Fuente |
 |---|---|---|
 | Madurez | TRL 3, validado en simulación | `config.py` (`VIQU_TRL`) |
-| Pruebas | 293 aprobadas, 1 omitida | Corrida del 2026-12-09 |
+| Pruebas | 296 aprobadas, 1 omitida | Corrida del 2026-12-15 |
 | Modelo de borde, rojo a 15 min | Precisión 93,6 %, detección 98,1 % (validación anidada, 3 crecidas simuladas, 6 series de sensor) | `metricas_anidada.json` |
 | Latencia en CPU | 0,27 ms con MindSpore, 0,011 ms con numpy; Ascend pendiente | `benchmark_cpu.json` |
 | MindSpore frente a numpy | Diferencia máxima de 7 × 10⁻⁷ cm | `metricas.json` |

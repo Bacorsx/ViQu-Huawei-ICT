@@ -2,7 +2,7 @@
 
 Por qué: si la central queda sin enlace, el gateway sigue dando el semáforo (capa crítica), pero hoy pierde el
 pronóstico. Con este modelo el gateway también pronostica, y la vigilancia de silencio puede cruzar «el modelo decía
-rojo» con «el sensor calló» (evaluación externa, P7). Es además la pieza de IA en el borde con Ascend que pide la línea
+rojo» con «el sensor calló» (reunión Ledezma, P7). Es además la pieza de IA en el borde con Ascend que pide la línea
 Innovation de Huawei ICT Competition (Investigacion/08_Huawei).
 
 Qué es: un perceptrón multicapa (config.HUAWEI["capas_ocultas"]) con una salida por horizonte (Δnivel en cm), con las
@@ -196,7 +196,7 @@ def _bloques_con_rojo(df: pd.DataFrame, rojo_cm: float) -> np.ndarray:
 
 
 def validar_anidado(df: pd.DataFrame | None = None, motor: str = "sklearn", n_pliegues: int = 5, n_internos: int = 3,
-                    verbose: bool = True) -> dict:
+                    verbose: bool = True, detalle: bool = False) -> dict:
     """Validación ANIDADA por eventos del modelo de borde (lo que faltaba para que las métricas no sean optimistas).
 
     Pliegues externos: StratifiedGroupKFold por bloques (los bloques con crecida se reparten entre pliegues). En cada
@@ -275,7 +275,8 @@ def validar_anidado(df: pd.DataFrame | None = None, motor: str = "sklearn", n_pl
         print(f"  por crecida: {por_evento['crecidas_anticipadas']}/{por_evento['crecidas']} anticipadas (mediana "
               f"{por_evento['anticipacion_mediana_min']} min); falsas alarmas en {por_evento['bloques_con_falsa_alarma']}"
               f"/{por_evento['bloques_sin_rojo']} bloques sin rojo")
-    return {"motor": motor if motor != "sklearn" else "scikit-learn MLPRegressor",
+    extra = {"detalle": {"alarmas": alarmas, "pronostico_cm": nivel[:, None] + externo}} if detalle else {}
+    return {**extra, "motor": motor if motor != "sklearn" else "scikit-learn MLPRegressor",
             "calculado": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
             "validacion": f"anidada: StratifiedGroupKFold({k}) externo × StratifiedGroupKFold({n_internos}) interno por "
                           f"bloques de eventos; umbral F-beta (beta = {C.MODELO_UMBRAL['beta']}) elegido solo con "
@@ -414,6 +415,13 @@ if __name__ == "__main__":
     main()
 
 
+def _leer_json(ruta) -> dict | None:
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def estado(repeticiones: int = 200) -> dict:
     """Estado del modelo de borde para el visualizador (Científico / Tesista): motor, métricas, formatos exportados,
     backends disponibles en ESTE equipo y latencia de una inferencia + explicación en numpy (CPU)."""
@@ -436,9 +444,21 @@ def estado(repeticiones: int = 200) -> dict:
         m.atribuciones(x, 1)
     ms_exp = (time.perf_counter() - t0) * 1000 / max(1, repeticiones // 20)
     from comun import perfiles as PF
+    # Cifras que se informan (formulario, presentación, video): las de la validación ANIDADA, si está calculada. La
+    # validación simple del modelo publicado (umbral con los otros pliegues) es otra medida: se muestra aparte, rotulada.
+    anidada = _leer_json(d / "metricas_anidada.json")
+    publicado = {"validacion": m.meta.get("validacion"), "metricas": m.meta.get("metricas"),
+                 "por_evento": m.meta.get("por_evento")}
+    informe = anidada or publicado
     return out | {"motor": m.meta.get("motor"), "entrenado": m.meta.get("entrenado"), "filas": m.meta.get("filas"),
-                  "validacion": m.meta.get("validacion"), "metricas": m.meta.get("metricas"),
-                  "por_evento": m.meta.get("por_evento"), "perfil_activo": PF.obtener().id,
+                  "validacion": informe.get("validacion"), "metricas": informe.get("metricas"),
+                  "por_evento": informe.get("por_evento"),
+                  "cifras": ({"fuente": "validación anidada", "motor": anidada.get("motor"),
+                              "calculado": anidada.get("calculado")} if anidada else
+                             {"fuente": "validación del modelo publicado"}),
+                  "modelo_publicado": publicado if anidada else None,
+                  "comparacion_reglas": (_leer_json(d / "comparacion_reglas.json") or {}).get("por_metodo"),
+                  "perfil_activo": PF.obtener().id,
                   "perfiles": PF.resumen(),
                   "variables": m.features, "horizontes": m.horizontes, "umbrales_cm": m.umbrales_cm,
                   "parametros": int(sum(w.size for w in m.pesos) + sum(b.size for b in m.sesgos)),

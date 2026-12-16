@@ -37,7 +37,7 @@ low-cost solar nodes ──LoRa mesh (Reticulum)──► edge gateway (Orange P
 | Part | Status |
 |---|---|
 | System | **TRL 3**: validated in simulation (simulated sensors, radio and gateway; real CEAZA-Met rain) |
-| Software (central, gateway, visualizer) | working; 293 automated tests passed, 1 skipped (2026-12-09) |
+| Software (central, gateway, visualizer) | working; 296 automated tests passed, 1 skipped (2026-12-15) |
 | Nodes and radio | firmware compiles for all 4 variants (checked 2026-12-07); bench kit (TRL 4) and field test (TRL 5) planned for Jan–Apr 2027 |
 | Huawei Cloud | prepared (Docker, IoTDA client, Redis); **not deployed yet**, planned for December 2026. IoTDA tested only with simulated messages |
 | Sites and climates | only Santa Gracia (rain) has a site file; snowmelt, glacial lake and volcanic are in the code and its tests, with no site yet. The edge model learned from Coquimbo rain: another climate needs its own data |

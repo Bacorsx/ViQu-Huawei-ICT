@@ -134,7 +134,7 @@ cd frontend; npm run build                                    # dist/ (va en git
 
 | Parte | Estado |
 |---|---|
-| Software (central, gateway, visualizador) | Funciona; 293 pruebas aprobadas y 1 omitida (2026-12-09) |
+| Software (central, gateway, visualizador) | Funciona; 296 pruebas aprobadas y 1 omitida (2026-12-15) |
 | Modelo de borde | Entrenado con MindSpore 2.11.0 en CPU; validación anidada con 3 crecidas simuladas, vistas por 2 sensores (6 series); cifras en [docs/HUAWEI.md](docs/HUAWEI.md) §4 |
 | Ruta Ascend | Código listo; **sin probar** en una placa ni en ModelArts |
 | Huawei Cloud | Preparado (Docker, cliente IoTDA, Redis); **sin desplegar**, pendiente de cuenta y cupones. IoTDA solo se probó con mensajes simulados |

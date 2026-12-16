@@ -1,0 +1,23 @@
+# python -m herramientas.comparar_reglas --datos paquete/datos/borde_export/borde_entrenamiento.parquet
+# 2026-12-15T20:59:05-03:00 · Python 3.15.0 · código 4d1cddd · 149567 filas
+  pliegue 1/5: 0 con crecida · umbrales 15 min 79 cm, 30 min 80 cm, 60 min 77 cm, 120 min 75 cm · 70 s
+  pliegue 2/5: 0 con crecida · umbrales 15 min 79 cm, 30 min 79 cm, 60 min 81 cm, 120 min 78 cm · 138 s
+  pliegue 3/5: 1 con crecida · umbrales 15 min 80 cm, 30 min 80 cm, 60 min 78 cm, 120 min 62 cm · 222 s
+  pliegue 4/5: 1 con crecida · umbrales 15 min 75 cm, 30 min 77 cm, 60 min 68 cm, 120 min 69 cm · 299 s
+  pliegue 5/5: 1 con crecida · umbrales 15 min 77 cm, 30 min 81 cm, 60 min 66 cm, 120 min 58 cm · 352 s
+   15 min | anidada: precisión 93.6% [50%–95%], detección 98.1% [17%–100%], CSI 0.920 · otros pliegues 97.7% / 96.6% · optimista 97.8% / 97.8%
+   30 min | anidada: precisión 96.6% [96%–99%], detección 94.4% [0%–97%], CSI 0.913 · otros pliegues 98.5% / 95.1% · optimista 98.5% / 95.5%
+   60 min | anidada: precisión 84.5% [0%–88%], detección 97.4% [0%–100%], CSI 0.826 · otros pliegues 93.5% / 91.8% · optimista 94.1% / 94.4%
+  120 min | anidada: precisión 69.2% [0%–87%], detección 84.0% [0%–91%], CSI 0.611 · otros pliegues 84.3% / 74.3% · optimista 87.4% / 75.4%
+  por crecida: 4/6 anticipadas (mediana 62.5 min); falsas alarmas en 0/112 bloques sin rojo
+  reglas_rojo                  aviso previo en 1/6 series (mediana 5.0 min) · en el cruce 5 · sin aviso 0 · falsas alarmas 0/112
+  reglas_amarillo_o_mas        aviso previo en 6/6 series (mediana 92.5 min) · en el cruce 0 · sin aviso 0 · falsas alarmas 10/112
+  pronostico                   aviso previo en 4/6 series (mediana 62.5 min) · en el cruce 1 · sin aviso 1 · falsas alarmas 0/112
+  reglas_rojo_mas_pronostico   aviso previo en 5/6 series (mediana 60.0 min) · en el cruce 1 · sin aviso 0 · falsas alarmas 0/112
+  serie bloque 5 sensor 1: reglas rojo 5.0 min, amarillo 125.0 min, pronóstico 0.0 min · subida máx 37.6 cm/15 min · pronóstico máx {'15min': 77.4, '30min': 68.8, '60min': 59.6}
+  serie bloque 12 sensor 1: reglas rojo 0.0 min, amarillo 195.0 min, pronóstico 65.0 min · subida máx 6.5 cm/15 min · pronóstico máx {'15min': 83.4, '30min': 85.7, '60min': 98.4}
+  serie bloque 65 sensor 1: reglas rojo 0.0 min, amarillo 75.0 min, pronóstico 70.0 min · subida máx 10.3 cm/15 min · pronóstico máx {'15min': 111.0, '30min': 125.8, '60min': 104.4}
+  serie bloque 5 sensor 3: reglas rojo 0.0 min, amarillo 35.0 min, pronóstico None min · subida máx 5.8 cm/15 min · pronóstico máx {'15min': 71.9, '30min': 66.4, '60min': 63.1}
+  serie bloque 12 sensor 3: reglas rojo 0.0 min, amarillo 110.0 min, pronóstico 60.0 min · subida máx 7.8 cm/15 min · pronóstico máx {'15min': 82.9, '30min': 84.8, '60min': 98.7}
+  serie bloque 65 sensor 3: reglas rojo 0.0 min, amarillo 70.0 min, pronóstico 55.0 min · subida máx 11.8 cm/15 min · pronóstico máx {'15min': 86.7, '30min': 105.5, '60min': 135.4}
+  → D:\Proyectos\Tesis-iot\ViQu-Huawei\datos\modelos\borde\comparacion_reglas.json · 358 s

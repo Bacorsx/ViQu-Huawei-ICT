@@ -16,6 +16,7 @@ sent at each stage, and nothing else. Spanish guide for the team: [LEEME.md](LEE
 | `Instalar ViQu-Huawei.cmd`, `Abrir ViQu-Huawei.exe` | Windows installer (first time) and launcher |
 | `instalar_huawei.sh`, `abrir_huawei.sh` | Linux installer and launcher |
 | [`.cloudbuild/build.yml`](.cloudbuild/build.yml) | CodeArts Build task (YAML 2.0): Python tests, web app type check and build, Docker image to SWR, JUnit report. Not yet run on CodeArts |
+| [`literatura/`](literatura/) | Literature review record: 625 studies read in full, one row per study and component with DOI and judgement |
 | [`huawei_cloud/`](huawei_cloud/) | One-command deployment on a Huawei Cloud ECS (`desplegar_ecs.sh`) and operations (`viqu.sh`): new sites, new training data, retraining, OBS backup |
 | [`salida/`](salida/) | Documents submitted: entry form (Template 1), regional-stage slides (Template 2) and the software-engineering annex (Spanish) |
 
@@ -28,7 +29,7 @@ sent at each stage, and nothing else. Spanish guide for the team: [LEEME.md](LEE
   It installs Python, the libraries and PostgreSQL 17, and loads the shipped data and trained models.
   Details: [`ViQu-Huawei/INSTALACION.md`](ViQu-Huawei/INSTALACION.md).
 - **Linux:** `./instalar_huawei.sh`, then `./abrir_huawei.sh`.
-- **Tests:** from `ViQu-Huawei/`, `.venv\Scripts\python -m pytest -q` (293 passed, 1 skipped on 2026-12-09).
+- **Tests:** from `ViQu-Huawei/`, `.venv\Scripts\python -m pytest -q` (296 passed, 1 skipped on 2026-12-15).
 - **Edge model:** `python -m herramientas.demo_borde` (inference demo) and
   `python -m central.modelo_borde --anidada --datos paquete/datos/borde_export/borde_entrenamiento.parquet`
   (nested validation). Training and inference logs: [`ViQu-Huawei/paquete/registros/`](ViQu-Huawei/paquete/registros/).
@@ -38,7 +39,7 @@ sent at each stage, and nothing else. Spanish guide for the team: [LEEME.md](LEE
 | Part | Status |
 |---|---|
 | System | TRL 3: validated in simulation, with real CEAZA-Met rainfall and simulated water level |
-| Software | Working on a PC; 293 automated tests |
+| Software | Working on a PC; 297 automated tests |
 | Edge model | Trained with MindSpore 2.11 on CPU; validated on only 3 simulated flood events (6 sensor series), so intervals are wide |
 | Ascend gateway (Orange Pi AIpro) | Code ready, not yet tested on the board |
 | Huawei Cloud | One-command ECS deployment ready (`huawei_cloud/`), tested on a clean Ubuntu server; not yet deployed on a Huawei Cloud account |

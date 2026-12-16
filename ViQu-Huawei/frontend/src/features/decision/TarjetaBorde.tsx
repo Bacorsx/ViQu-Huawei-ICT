@@ -19,7 +19,17 @@ interface EstadoBorde {
   por_evento?: { crecidas: number; crecidas_anticipadas: number; anticipacion_mediana_min: number | null;
                  bloques_sin_rojo: number; bloques_con_falsa_alarma: number };
   perfil_activo?: string; aviso?: string; nota?: string;
+  cifras?: { fuente: string; motor?: string; calculado?: string };
+  modelo_publicado?: { validacion?: string; metricas?: Record<string, MetricaH>;
+                       por_evento?: { crecidas: number; crecidas_anticipadas: number; anticipacion_mediana_min: number | null } } | null;
+  comparacion_reglas?: Record<string, { series_con_aviso_previo: number; series_con_rojo: number;
+                       mediana_min_antes: number | null; series_sin_rojo_con_falsa_alarma: number; series_sin_rojo: number }> | null;
 }
+
+const NOMBRE_METODO: Record<string, string> = {
+  reglas_rojo: "Reglas solas (rojo)", reglas_amarillo_o_mas: "Reglas solas (amarillo o más)",
+  pronostico: "Pronóstico (15–60 min)", reglas_rojo_mas_pronostico: "Reglas + pronóstico",
+};
 
 const pct = (x?: number | null) => (x == null || Number.isNaN(x) ? "—" : `${(100 * x).toFixed(0)} %`);
 const ic = (v?: [number, number]) => (v && v[0] != null ? ` [${pct(v[0])}–${pct(v[1])}]` : "");
@@ -79,6 +89,11 @@ export function TarjetaBorde() {
             <div className="bg-sup2 rounded-md p-2"><div className="text-tx3">Inferencia (CPU, numpy)</div><b className="num text-base">{b.latencia_cpu_numpy_ms} ms</b></div>
             <div className="bg-sup2 rounded-md p-2"><div className="text-tx3">Explicación (grad. integrados)</div><b className="num text-base">{b.latencia_explicacion_cpu_ms} ms</b></div>
           </div>
+          {b.cifras && (
+            <div className="etiqueta">
+              {`Cifras informadas: ${b.cifras.fuente}${b.cifras.motor ? ` · ${b.cifras.motor}` : ""}${b.cifras.calculado ? ` · ${b.cifras.calculado.slice(0, 10)}` : ""}`}
+            </div>
+          )}
           {b.metricas && (
             <table className="w-full text-xs num">
               <thead><tr className="text-tx3"><th className="text-left font-normal">Horizonte</th><th className="text-right font-normal">Precisión [IC 95 %]</th><th className="text-right font-normal">Detección [IC 95 %]</th><th className="text-right font-normal">CSI</th></tr></thead>
@@ -99,7 +114,26 @@ export function TarjetaBorde() {
               falsas alarmas en {b.por_evento.bloques_con_falsa_alarma}/{b.por_evento.bloques_sin_rojo} bloques sin rojo
             </div>
           )}
+          {b.comparacion_reglas && (
+            <table className="w-full text-xs num">
+              <thead><tr className="text-tx3"><th className="text-left font-normal">Misma ejecución, por crecida</th><th className="text-right font-normal">Aviso previo</th><th className="text-right font-normal">Mediana</th><th className="text-right font-normal">Falsas alarmas</th></tr></thead>
+              <tbody>
+                {Object.entries(b.comparacion_reglas).map(([k, c]) => (
+                  <tr key={k}>
+                    <td>{NOMBRE_METODO[k] ?? k}</td><td className="text-right">{c.series_con_aviso_previo}/{c.series_con_rojo}</td>
+                    <td className="text-right">{c.mediana_min_antes != null ? `${c.mediana_min_antes} min` : "—"}</td>
+                    <td className="text-right">{c.series_sin_rojo_con_falsa_alarma}/{c.series_sin_rojo}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
           <div className="text-[11px] text-tx3">{b.validacion}. Nivel simulado: mide cuánto aprende del simulador. {b.nota}</div>
+          {b.modelo_publicado?.metricas?.["15min"] && (
+            <div className="text-[11px] text-tx3">
+              {`Otra medida (no es la informada): el modelo publicado, validación simple por bloques, da a 15 min precisión ${pct(b.modelo_publicado.metricas["15min"].precision)} y detección ${pct(b.modelo_publicado.metricas["15min"].deteccion)}${b.modelo_publicado.por_evento?.anticipacion_mediana_min != null ? `; mediana ${b.modelo_publicado.por_evento.anticipacion_mediana_min} min por crecida` : ""}.`}
+            </div>
+          )}
           {pf?.perfiles?.length ? <Perfiles perfiles={pf.perfiles} /> : null}
         </div>
       )}

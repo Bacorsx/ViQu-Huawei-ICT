@@ -1,4 +1,4 @@
-import{c as v,F as d,X as h,j as t,e as n,S as m,f as l,P as N,W as b}from"./index-DJlTAd5s.js";import{C as w}from"./cpu-DI_Fn-ef.js";import"./tablas-BvXnoLBM.js";/**
+import{c as v,F as d,X as h,j as t,e as n,S as m,f as l,P as N,W as b}from"./index-CWCj97Gj.js";import{C as w}from"./cpu-BeJoFDl9.js";import"./tablas-BvXnoLBM.js";/**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
